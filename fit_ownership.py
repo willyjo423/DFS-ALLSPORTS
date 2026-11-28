@@ -33,14 +33,31 @@ import pandas as pd
 from engine import ownership as OWN
 
 
+def contest_points(path: str) -> dict[str, float]:
+    """Each player's DraftKings points in that contest (the FPTS column)."""
+    df = pd.read_csv(path, encoding="utf-8-sig")
+    if "FPTS" not in df.columns:
+        return {}
+    df = df.dropna(subset=["Player", "FPTS"])
+    return {str(n).strip(): float(v) for n, v in zip(df["Player"], df["FPTS"])}
+
+
 def contest_ownership(path: str) -> dict[str, float]:
     df = pd.read_csv(path, encoding="utf-8-sig")
     if "Player" not in df.columns or "%Drafted" not in df.columns:
         sys.exit(f"{path}: not a DraftKings standings export (no Player / "
                  f"%Drafted columns)")
     df = df.dropna(subset=["Player", "%Drafted"])
-    return {str(n).strip(): float(str(v).rstrip("%")) / 100.0
-            for n, v in zip(df["Player"], df["%Drafted"])}
+    # The export lists a player once PER ROSTER SLOT he was drafted into
+    # (Jalen Suggs: PG 24.97%, G 11.74%, UTIL 2.39%). His ownership is the
+    # sum. Keeping one row per name kept only the last - the UTIL share -
+    # and understated every multi-slot player (all of NBA, NHL UTIL, CFB
+    # superflex).
+    out: dict[str, float] = {}
+    for n, v in zip(df["Player"], df["%Drafted"]):
+        k = str(n).strip()
+        out[k] = out.get(k, 0.0) + float(str(v).rstrip("%")) / 100.0
+    return out
 
 
 def slate_pool(path: str) -> tuple[pd.DataFrame, dict]:
@@ -67,22 +84,74 @@ def all_boards(sport: str) -> list[Path]:
         DOCS.glob(f"archive/*/{sport}_dk_classic_*.json"))
 
 
-def best_board(own: dict, sport: str):
-    """The published board this contest was played on: the one holding the
-    largest share of the contest's drafted players (latest copy wins ties)."""
+def _night_points(sport: str, d: dict) -> dict:
+    """{name key: DK points} for the night a board locked, cached or fetched."""
+    from datetime import datetime, timedelta, timezone
+    import grade_nightly as G
+    lk = d.get("locks") or d.get("lock")
+    if isinstance(lk, dict):
+        lk = min(lk.values())
+    if isinstance(lk, list):
+        lk = min(lk)
+    if not lk:
+        return {}
+    day = datetime.fromisoformat(lk).astimezone(timezone(timedelta(hours=-5))).date().isoformat()
+    cache = Path(__file__).resolve().parent / "data" / "actuals" / sport / f"{day}.json"
+    try:
+        if cache.exists():
+            return json.loads(cache.read_text())
+        act = G.nba_actuals(day) if sport == "nba" else G.nhl_actuals(day) if sport == "nhl" else {}
+        if act:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(json.dumps(act))
+        return act
+    except Exception:                                          # noqa: BLE001
+        return {}
+
+
+def best_board(own: dict, sport: str, pts: dict | None = None):
+    """The published board this contest was played on. Names alone do not
+    say which NIGHT: the same teams play twice a week, and a 2026-11-27
+    contest matched the 11-24 board at 100% of its players. So among boards
+    holding 90%+ of the drafted players, the one whose night's real box
+    scores agree with the contest's FPTS column wins; with no points to
+    compare, the latest copy of the best share."""
     from availability import name_keys
     want = {k for n in own for k in name_keys(n)}
-    best = None
+    cands = []
     for f in all_boards(sport):
         try:
             d = json.loads(f.read_text())
         except Exception:                                      # noqa: BLE001
             continue
         have = {k for p in d.get("players", []) for k in name_keys(p["name"])}
-        share = len(want & have) / max(len(want), 1)
-        if best is None or share >= best[0]:
-            best = (share, f, d)
-    return best
+        cands.append((len(want & have) / max(len(want), 1), f, d))
+    if not cands:
+        return None
+    top = max(c[0] for c in cands)
+    best = [c for c in cands if c[0] >= top] if top < 0.9 else [c for c in cands if c[0] >= 0.9]
+    if pts and sport in ("nba", "nhl") and len(best) > 1:
+        import grade_nightly as G
+        seen, scored = {}, []
+        for c in best:
+            act = seen.setdefault(str(c[1].stem) + str(c[2].get("locks")), _night_points(sport, c[2]))
+            hits = n = 0
+            for p in c[2].get("players", []):
+                v = next((pts[k] for k in [p["name"]] if k in pts), None)
+                if v is None:
+                    continue
+                m = G.match(sport, p, act) if act else None
+                if m is None:
+                    continue
+                n += 1
+                hits += abs(float(m.get("dk", 0)) - v) < 0.6
+            scored.append((hits / n if n >= 10 else -1, n, c))
+        good = max(scored, key=lambda x: (x[0], x[1]))
+        if good[0] >= 0.8:
+            return good[2]
+        print(f"  no board's night matches the contest's points (best {good[0]:.0%}); skipped")
+        return None
+    return best[-1]
 
 
 def board_pool(d: dict, sport: str) -> pd.DataFrame:
@@ -128,7 +197,7 @@ def fit(sport: str, files: list[Path]) -> dict | None:
     slates, used = [], []
     for csv_path in files:
         own = contest_ownership(str(csv_path))
-        hit = best_board(own, sport)
+        hit = best_board(own, sport, contest_points(str(csv_path)))
         if not hit or hit[0] < 0.6:
             print(f"{csv_path.name}: no published {sport} board holds 60% of its "
                   f"players (best {0 if not hit else hit[0]:.0%}) - skipped")

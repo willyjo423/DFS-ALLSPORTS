@@ -774,10 +774,19 @@ def chalk_adjust(payload: dict, solve_one=None) -> list[str]:
         new = np.where(raised, floor, own)
         # Hand the excess back from everyone not raised, in proportion, so the
         # board still sums to the roster's demand.
-        rest = ~raised
-        excess = new.sum() - total
-        if rest.any() and own[rest].sum() > 0:
-            new[rest] = np.maximum(own[rest] - excess * own[rest] / own[rest].sum(), 0.0)
+        # Where the roster states a per-position demand (college football's
+        # quarterbacks, 1.8 per lineup), the excess comes back from the SAME
+        # position, or raising one quarterback pushes the quarterback total
+        # past the stated demand (2.03 vs 1.80, which failed every CFB build
+        # from 2026-11-22). Everything else hands it back from the whole board.
+        pinned = set((payload.get("roster") or {}).get("position_demand") or {})
+        pos = np.array([str(p.get("pos") or "") for p in players])
+        groups = [pos == q for q in pinned] + [~np.isin(pos, list(pinned))]
+        for g in groups:
+            rest = g & ~raised
+            excess = new[g].sum() - own[g].sum()
+            if excess > 0 and rest.any() and own[rest].sum() > 0:
+                new[rest] = np.maximum(own[rest] - excess * own[rest] / own[rest].sum(), 0.0)
         own = new
     names = []
     for i, p in enumerate(players):

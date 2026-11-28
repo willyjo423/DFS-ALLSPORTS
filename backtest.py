@@ -482,6 +482,13 @@ def _floor93scen():
     SP_.V1_N = 120
 
 
+@variant("linepool")
+def _linepool():
+    """NHL, 10+ team slates: twice the full-line stacks, at five ownership weights."""
+    from engine import lineup_pool as LP
+    LP.LINE_STACK_MULT = 2
+
+
 @variant("bigdiverse")
 def _bigdiverse():
     _bigpool()

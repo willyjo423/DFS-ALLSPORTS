@@ -44,6 +44,12 @@ PER_OBJECTIVE = 12          # lineups per objective; 2 x 5 x 12 = 120 max
 MIN_UNIQUE = 2              # players each new lineup must not share
 STACKED_PER_OBJECTIVE = 6   # hockey: 3 shapes x 3 lam x 6 = 54
 TEAM_STACKS = 10            # hockey: a 4-stack of each of the top 10 teams
+# Hockey, big slates: extra full-line stacks. On 12+ team slates the lineups
+# with all three forwards of one line reached the top 5% about twice as often
+# as the rest (2026-11-17..25, 14 slates), and they were 29% of the pool.
+# 1 = off; the backtest variant "linepool" sets it to 2.
+LINE_STACK_MULT = 1
+LINE_STACK_MIN_TEAMS = 10
 PER_TEAM_STACK = 3
 SWAP_GOALIES = 6            # hockey: likely starters swapped into the pool
 SWAP_PER_GOALIE = 6
@@ -401,13 +407,16 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
                 units.setdefault(f"{p.get('team')}-PP1", np.zeros(n, bool))[i] = True
         lines = {k: v for k, v in lines.items() if v.sum() >= 3}
         units = {k: v for k, v in units.items() if v.sum() >= 3}
+        big = len(teams) >= LINE_STACK_MIN_TEAMS and LINE_STACK_MULT > 1
+        line_n = STACKED_PER_OBJECTIVE * (LINE_STACK_MULT if big else 1)
+        line_lams = (0.0, 0.5, 1.0, 1.5, 2.0) if big else (0.0, 1.0, 2.0)
         if lines:
-            for lam in (0.0, 1.0, 2.0):
+            for lam in line_lams:
                 families.append((f"line 3 lam={lam}", ceil, lam,
-                                 ("groups", [(lines, 3)]), STACKED_PER_OBJECTIVE))
+                                 ("groups", [(lines, 3)]), line_n))
                 families.append((f"line 3+2 lam={lam}", ceil, lam,
                                  ("groups", [(lines, 3), (lines, 2)]),
-                                 STACKED_PER_OBJECTIVE))
+                                 line_n))
         if units:
             for lam in (0.0, 1.0, 2.0):
                 families.append((f"pp1 3 lam={lam}", ceil, lam,
@@ -426,9 +435,9 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
             if m3.sum() >= 3 and t in dmask:
                 lined[lg + "+D"] = [(m3, 3), (dmask[t], 1)]
         if lined:
-            for lam in (0.0, 1.0, 2.0):
+            for lam in line_lams:
                 families.append((f"line+D lam={lam}", ceil, lam,
-                                 ("groups", [(lined, 4)]), STACKED_PER_OBJECTIVE))
+                                 ("groups", [(lined, 4)]), line_n))
                 if units:
                     families.append((f"line+D pp1 3 lam={lam}", ceil, lam,
                                      ("groups", [(lined, 4), (units, 3)]),

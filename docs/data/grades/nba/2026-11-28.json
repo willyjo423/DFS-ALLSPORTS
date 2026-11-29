@@ -1,0 +1,424 @@
+{
+ "sport": "nba",
+ "date": "2026-11-28",
+ "slate": "5:00pm \u00b7 441 contests",
+ "draft_group": 157365,
+ "players": 176,
+ "graded": 100,
+ "mae_final": 8.191,
+ "props": {
+  "n": 59,
+  "mae_model": 9.761,
+  "mae_props": 9.183,
+  "mae_final": 9.526,
+  "sxy": 1090.5281999999993,
+  "sxx": 1102.5633999999998,
+  "weight": 0.989
+ },
+ "minutes": {
+  "n": 100,
+  "mae": 6.09,
+  "bias": 2.53
+ },
+ "late_scratches": [
+  "Moussa Diabate",
+  "Braden Smith"
+ ],
+ "pool": {
+  "n": 189,
+  "avg": 247.6,
+  "best": 311.0,
+  "top5_cash": [
+   242.2,
+   207.2,
+   257.2,
+   293.5,
+   247.8
+  ],
+  "top5_top1": [
+   242.2,
+   207.2,
+   247.8,
+   293.5,
+   293.0
+  ],
+  "hindsight": 376.8
+ },
+ "hindsight_lineup": [
+  "Coby White",
+  "Buddy Hield",
+  "Ajay Mitchell",
+  "Julius Randle",
+  "Ousmane Dieng",
+  "Ryan Rollins",
+  "Kel'el Ware",
+  "Day'Ron Sharpe"
+ ],
+ "ceil_rows": [
+  [
+   71.06,
+   69.39,
+   43.5
+  ],
+  [
+   63.31,
+   63.79,
+   35.75
+  ],
+  [
+   69.97,
+   69.43,
+   37.0
+  ],
+  [
+   67.33,
+   65.14,
+   29.5
+  ],
+  [
+   52.0,
+   49.84,
+   36.0
+  ],
+  [
+   56.59,
+   57.18,
+   25.25
+  ],
+  [
+   50.41,
+   49.83,
+   41.0
+  ],
+  [
+   53.97,
+   54.23,
+   8.75
+  ],
+  [
+   50.15,
+   48.92,
+   24.5
+  ],
+  [
+   50.07,
+   50.82,
+   36.75
+  ],
+  [
+   54.91,
+   53.93,
+   35.75
+  ],
+  [
+   47.7,
+   47.47,
+   35.25
+  ],
+  [
+   48.85,
+   47.86,
+   25.75
+  ],
+  [
+   55.93,
+   55.33,
+   33.0
+  ],
+  [
+   48.73,
+   45.77,
+   24.0
+  ],
+  [
+   55.36,
+   55.63,
+   30.75
+  ],
+  [
+   48.0,
+   47.15,
+   40.0
+  ],
+  [
+   59.2,
+   59.0,
+   30.0
+  ],
+  [
+   53.28,
+   52.25,
+   18.75
+  ],
+  [
+   40.87,
+   39.63,
+   26.5
+  ],
+  [
+   45.78,
+   46.35,
+   31.25
+  ],
+  [
+   36.97,
+   36.0,
+   16.75
+  ],
+  [
+   42.8,
+   42.04,
+   56.75
+  ],
+  [
+   44.63,
+   45.36,
+   30.0
+  ],
+  [
+   43.61,
+   43.55,
+   26.25
+  ],
+  [
+   43.2,
+   44.86,
+   49.5
+  ],
+  [
+   43.54,
+   40.47,
+   33.75
+  ],
+  [
+   45.59,
+   49.1,
+   40.75
+  ],
+  [
+   46.54,
+   46.04,
+   40.5
+  ],
+  [
+   34.92,
+   33.78,
+   17.0
+  ],
+  [
+   39.97,
+   41.06,
+   44.5
+  ],
+  [
+   44.45,
+   47.33,
+   16.75
+  ],
+  [
+   31.83,
+   32.3,
+   14.5
+  ],
+  [
+   49.04,
+   52.4,
+   46.0
+  ],
+  [
+   41.42,
+   44.84,
+   36.5
+  ],
+  [
+   33.51,
+   32.25,
+   17.5
+  ],
+  [
+   32.25,
+   31.85,
+   31.5
+  ],
+  [
+   32.6,
+   32.3,
+   25.75
+  ],
+  [
+   31.06,
+   30.29,
+   26.0
+  ],
+  [
+   33.58,
+   33.88,
+   8.0
+  ],
+  [
+   27.21,
+   26.48,
+   23.75
+  ],
+  [
+   26.21,
+   24.17,
+   10.5
+  ],
+  [
+   32.19,
+   32.45,
+   10.25
+  ],
+  [
+   39.92,
+   39.75,
+   11.75
+  ],
+  [
+   34.16,
+   32.21,
+   25.5
+  ],
+  [
+   24.89,
+   23.73,
+   18.75
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Alexandre Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "salary": 5200,
+   "proj": 33.87,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 26.9,
+   "role_act": 0.0,
+   "lineups": 97,
+   "of": 189,
+   "top13": 9,
+   "own": 0.13779,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (confirmed); +8%/min with teammates out"
+  },
+  {
+   "name": "Moussa Diabate",
+   "team": "CHA",
+   "pos": "C",
+   "salary": 6300,
+   "proj": 31.15,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 29.8,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 189,
+   "top13": 0,
+   "own": 0.08766,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (expected); +4%/min with teammates out"
+  },
+  {
+   "name": "Khris Middleton",
+   "team": "WAS",
+   "pos": "SF/PF",
+   "salary": 3200,
+   "proj": 13.96,
+   "act": 1.5,
+   "reason": "minutes cut",
+   "role_proj": 19.2,
+   "role_act": 9.0,
+   "lineups": 1,
+   "of": 189,
+   "top13": 0,
+   "own": 0.0427,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "+8%/min with teammates out"
+  },
+  {
+   "name": "Ben Saraf",
+   "team": "BKN",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 9.92,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 15.6,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 189,
+   "top13": 0,
+   "own": 0.02896,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Brandon Miller",
+   40.0,
+   8.75
+  ],
+  [
+   "Desmond Bane",
+   38.4,
+   18.75
+  ],
+  [
+   "Tyrese Maxey",
+   49.0,
+   29.5
+  ],
+  [
+   "Pascal Siakam",
+   41.8,
+   25.25
+  ],
+  [
+   "Franz Wagner",
+   52.5,
+   37.0
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Coby White",
+   30.0,
+   56.75
+  ],
+  [
+   "Kel'el Ware",
+   33.2,
+   54.25
+  ],
+  [
+   "Hannes Steinbach",
+   6.6,
+   27.0
+  ],
+  [
+   "Jevon Carter",
+   10.2,
+   30.25
+  ],
+  [
+   "Day'Ron Sharpe",
+   30.6,
+   49.5
+  ]
+ ]
+}

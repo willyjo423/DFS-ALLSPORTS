@@ -384,20 +384,101 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-11-28": [
+   {
+    "name": "Alexandre Sarr",
+    "team": "WAS",
+    "pos": "C",
+    "salary": 5200,
+    "proj": 33.87,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 26.9,
+    "role_act": 0.0,
+    "lineups": 97,
+    "of": 189,
+    "top13": 9,
+    "own": 0.13779,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (confirmed); +8%/min with teammates out"
+   },
+   {
+    "name": "Moussa Diabate",
+    "team": "CHA",
+    "pos": "C",
+    "salary": 6300,
+    "proj": 31.15,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 29.8,
+    "role_act": 0.0,
+    "lineups": 3,
+    "of": 189,
+    "top13": 0,
+    "own": 0.08766,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected); +4%/min with teammates out"
+   },
+   {
+    "name": "Khris Middleton",
+    "team": "WAS",
+    "pos": "SF/PF",
+    "salary": 3200,
+    "proj": 13.96,
+    "act": 1.5,
+    "reason": "minutes cut",
+    "role_proj": 19.2,
+    "role_act": 9.0,
+    "lineups": 1,
+    "of": 189,
+    "top13": 0,
+    "own": 0.0427,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "+8%/min with teammates out"
+   },
+   {
+    "name": "Ben Saraf",
+    "team": "BKN",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 9.92,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 15.6,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 189,
+    "top13": 0,
+    "own": 0.02896,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 9,
-  "misses_in_lineups": 18,
-  "blind": 6,
-  "warned": 12,
+  "nights": 10,
+  "misses_in_lineups": 22,
+  "blind": 9,
+  "warned": 13,
   "by_reason": {
-   "did not play": 12,
-   "minutes cut": 6
+   "did not play": 15,
+   "minutes cut": 7
   },
   "warning_ignored": {
-   "no props posted": 12,
-   "chance": 3
+   "no props posted": 13,
+   "chance": 4
   },
   "repeat_players": [
    "Alexandre Sarr",
@@ -405,6 +486,7 @@
    "Devin Carter"
   ],
   "repeat_teams": [
+   "WAS",
    "OKC"
   ]
  }

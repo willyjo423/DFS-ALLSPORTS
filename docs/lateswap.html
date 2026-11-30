@@ -230,7 +230,7 @@ function go(){
   }
   const key = T != null ? (x => -x.prob) : (x => -x.mu);
   out.sort((x,y) => key(x) - key(y) || y.mu - x.mu);
-  const fmtP = p => p == null ? "-" : (100*p).toFixed(p < 0.1 ? 1 : 0) + "%";
+  const fmtP = p => p == null ? "-" : (100*p).toFixed(p < 0.01 ? 2 : p < 0.1 ? 1 : 0) + "%";
   $("current").innerHTML = `<p>Your lineup now: expected <b>${base.mu.toFixed(1)}</b>` +
     (T != null ? `, chance to beat ${T}: <span class="big">${fmtP(base.prob)}</span>` : "") +
     ` · salary left $${board.roster.salary_cap - base.sal}</p>`;

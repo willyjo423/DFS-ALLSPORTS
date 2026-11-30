@@ -805,3 +805,42 @@ def chalk_adjust(payload: dict, solve_one=None) -> list[str]:
     if names:
         log.info("chalk: raised %d player(s): %s", len(names), "; ".join(names[:6]))
     return names
+
+
+# NBA, small fields: the field piles onto the best points-per-dollar plays far
+# harder than the formula says (2026-11-28: Tre Jones 58% drafted vs 6% on the
+# board, Dybantsa 54% vs 14%). A tilt of the published ownership toward value,
+# fitted leave-one-contest-out on 5 DraftKings exports (picked 0.2 in every
+# fold): ownership error 4.24 -> 3.69 pts, chalk error 16.0 -> 15.3, rank
+# order unchanged. 0 = off.
+NBA_VALUE_TILT = 0.0
+
+
+def value_tilt(payload: dict, b: float, min_proj: float = 8.0) -> None:
+    """In place: own *= exp(b * z(points per $1k)), renormalised to the roster
+    size and capped at 95%; lineup ownership and duplication follow."""
+    if not b:
+        return
+    import math
+    pl = payload.get("players") or []
+    n_slots = len((payload.get("roster") or {}).get("slots") or []) or 8
+    pr = np.array([float(p.get("proj") or 0) for p in pl])
+    sal = np.array([float(p.get("salary") or 1) for p in pl])
+    o = np.array([float(p.get("own") or 0) for p in pl])
+    ok = pr > min_proj
+    if ok.sum() < 5:
+        return
+    val = np.where(ok, pr / sal * 1000, 0.0)
+    z = np.where(ok, (val - val[ok].mean()) / (val[ok].std() + 1e-9), 0.0)
+    w = o * np.exp(b * z)
+    total = o.sum() or n_slots
+    for _ in range(5):
+        w = np.minimum(w / w.sum() * total, 0.95)
+    for p, x in zip(pl, w):
+        p["own"] = round(float(x), 5)
+        p["chalk"] = bool(x >= CHALK_FLAG)
+    fs = float(payload.get("field_size") or 100_000)
+    for L in payload.get("lineups") or []:
+        oo = [pl[i]["own"] for i in L["p"]]
+        L["own"] = round(100 * sum(oo), 1)
+        L["dup"] = round(fs * math.prod(max(x, 1e-4) for x in oo), 4)

@@ -163,7 +163,7 @@ def rebuild(sport: str, b: dict, sims: int) -> dict | None:
     p = copy.deepcopy(b)
     if ROSTER_PATCH and sport == "nhl":
         p["roster"] = {**(p.get("roster") or {}), **ROSTER_PATCH}
-    if BOARD_HOOK is not None and sport == "nhl":
+    if BOARD_HOOK is not None and sport in ("nhl", "nba"):
         BOARD_HOOK(p)
     if sport == "nba":
         from engine import nba_pool as POOL, nba_sim as SIM
@@ -487,6 +487,14 @@ def _linepool():
     """NHL, 10+ team slates: twice the full-line stacks, at five ownership weights."""
     from engine import lineup_pool as LP
     LP.LINE_STACK_MULT = 2
+
+
+@variant("valuetilt")
+def _valuetilt():
+    """NBA: ownership tilted toward points-per-dollar (engine/ownership.value_tilt, b=0.2)."""
+    global BOARD_HOOK
+    from engine import ownership as OWN
+    BOARD_HOOK = lambda p: OWN.value_tilt(p, 0.2)
 
 
 @variant("bigdiverse")

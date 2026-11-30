@@ -306,6 +306,10 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         OWN.chalk_adjust(payload, POOL.optimal_lineup)
     except Exception as exc:                                   # noqa: BLE001
         log.warning("chalk check failed (%s)", str(exc)[:80])
+    try:
+        OWN.value_tilt(payload, OWN.NBA_VALUE_TILT)
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("value tilt failed (%s)", str(exc)[:80])
     from engine import scenario_pool as SP
     SP.safe_add(payload, "nba", log)
     try:

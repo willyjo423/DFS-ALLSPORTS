@@ -146,12 +146,17 @@ def best_board(own: dict, sport: str, pts: dict | None = None):
                 n += 1
                 hits += abs(float(m.get("dk", 0)) - v) < 0.6
             scored.append((hits / n if n >= 10 else -1, n, c))
-        good = max(scored, key=lambda x: (x[0], x[1]))
+        # ties (two copies of the same draft group): the one built last, i.e.
+        # the board as it stood at lock
+        good = max(scored, key=lambda x: (x[0], x[1], str(x[2][2].get("generated_at") or "")))
         if good[0] >= 0.8:
             return good[2]
-        print(f"  no board's night matches the contest's points (best {good[0]:.0%}); skipped")
-        return None
-    return best[-1]
+        if good[0] >= 0:
+            print(f"  no board's night matches the contest's points (best {good[0]:.0%}); skipped")
+            return None
+    # No points to compare (the night is not graded yet): the latest-built
+    # copy among the best matches, which is the board as it stood at lock.
+    return max(best, key=lambda c: (str(c[2].get("generated_at") or ""), str(c[1])))
 
 
 def board_pool(d: dict, sport: str) -> pd.DataFrame:

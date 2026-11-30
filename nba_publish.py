@@ -269,12 +269,32 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
     covered = {x["team"] for x in players if x["props"] is not None}
     for x in players:
         st = x.pop("_starter")
+        x["_was_starter"] = st
         if (x["props"] is None and x["team"] in covered and not st and x["status"] != "out"
                 and x["min"] is not None and x["min"] < BENCH_NO_PROPS_MIN and x["pp"] > 0):
             x["pp"] = round(x["pp"] * BENCH_NO_PROPS_PP, 2)
             x["proj"] = x["mean"] = round(x["med"] * x["pp"], 2)
             x["doubtful"] = x["doubtful"] or x["pp"] < 0.7
             x["news"] = "; ".join(v for v in (x["news"], "no props and a bench role - sits ~1 in 5 of these nights") if v)
+    # NO PROPS, PROJECTED FAR ABOVE HIS SEASON. A player the books did not
+    # price, projected at 3x+ his season DraftKings average, is the model
+    # reading one recent spike as a role. On the graded lock boards
+    # (2026-11-18..28) those players were projected 18.1 and scored 5.0, a
+    # third of them did not play (with props, the same gap is rare and holds
+    # up). Devin Carter: 2.5 a game on the season, projected 17.8, flagged as
+    # 60% chalk on 2026-11-30. Marked unlikely (under 50% to play), so he is
+    # capped to a few lineups and sorted last; a confirmed starter is exempt.
+    for x in players:
+        dk = x.get("dkppg")
+        if (x["props"] is None and dk is not None and x["status"] != "out" and x["pp"] > 0
+                and not x.get("_was_starter") and x["proj"] and x["proj"] >= 10
+                and x["proj"] >= 3.0 * max(float(dk), 0.5)):
+            x["pp"] = min(x["pp"], 0.45)
+            x["proj"] = x["mean"] = round(x["med"] * x["pp"], 2)
+            x["doubtful"] = True
+            x["news"] = "; ".join(v for v in (x["news"], f"no props and projected {x['med']:.0f} against a {float(dk):.1f} season average - role unconfirmed") if v)
+    for x in players:
+        x.pop("_was_starter", None)
     pl = pd.DataFrame(players)
     pool = pd.DataFrame({"position": "ALL", "salary": pl["salary"],
                          "mean": pl["mean"], "median": pl["med"],

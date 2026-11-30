@@ -813,7 +813,7 @@ def chalk_adjust(payload: dict, solve_one=None) -> list[str]:
 # fitted leave-one-contest-out on 5 DraftKings exports (picked 0.2 in every
 # fold): ownership error 4.24 -> 3.69 pts, chalk error 16.0 -> 15.3, rank
 # order unchanged. 0 = off.
-NBA_VALUE_TILT = 0.0
+NBA_VALUE_TILT = 0.2
 
 
 def value_tilt(payload: dict, b: float, min_proj: float = 8.0) -> None:

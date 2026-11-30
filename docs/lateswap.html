@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late swap</title>
+<style>
+  :root { --ink:#1c2127; --muted:#6b7480; --line:#e3e6ea; --accent:#1f6f78; --bg:#f6f7f9; --good:#1d7a3a; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .card h2 { font-size:15px; margin:0 0 10px; }
+  label.small { font-size:12px; color:var(--muted); display:block; margin-bottom:3px; }
+  select, input[type=number], input[type=text] { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:6px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric: tabular-nums; }
+  .games { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .games label { font-size:14px; white-space:nowrap; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  .row { display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; }
+  .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:#eef4f5; color:var(--accent); }
+  .muted { color:var(--muted); font-size:13px; }
+  .out { color:var(--bad); }
+  .in { color:var(--good); }
+  .err { color:var(--bad); font-weight:600; }
+  .big { font-size:20px; font-weight:700; }
+  select.player { width: 100%; max-width: 320px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Late swap</h1>
+  <p class="sub">After the early games: tell it your lineup, which games have started, and the score you need. It finds the swaps among players who haven't started that give you the best chance to get there.</p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label class="small">Slate</label>
+        <select id="slate"></select>
+      </div>
+      <div>
+        <label class="small">Score to beat (1st place, or the cash line)</label>
+        <input id="target" type="number" step="0.5" placeholder="e.g. 310" style="width:140px">
+      </div>
+      <div>
+        <label class="small">Swaps allowed</label>
+        <select id="maxswaps"><option value="1">1</option><option value="2" selected>up to 2</option><option value="3">up to 3</option></select>
+      </div>
+    </div>
+    <p class="muted" id="built"></p>
+  </div>
+
+  <div class="card">
+    <h2>1. Games that have already started</h2>
+    <div class="games" id="games"></div>
+    <p class="muted">Players in these games are locked: they stay in your lineup and can't be swapped in.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Your lineup</h2>
+    <table>
+      <thead><tr><th>Slot</th><th>Player</th><th class="num">Salary</th><th class="num">Proj</th><th>Status</th><th class="num">Points so far</th></tr></thead>
+      <tbody id="lineup"></tbody>
+    </table>
+    <p class="muted">For locked players, enter their points so far (live or final). Unlocked players use their projection.</p>
+  </div>
+
+  <div class="row" style="margin-bottom:14px">
+    <button id="go">Find best swaps</button>
+    <span class="muted" id="status"></span>
+  </div>
+
+  <div class="card" id="resultsCard" style="display:none">
+    <h2>3. Best options</h2>
+    <div id="current"></div>
+    <table>
+      <thead><tr><th>#</th><th>Swap</th><th class="num">Chance to beat target</th><th class="num">Expected total</th><th class="num">Salary left</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <p class="muted">Chances are from each player's projected range, treated as independent. Games in progress aren't modelled, so update "points so far" for live games.</p>
+  </div>
+</main>
+
+<script>
+"use strict";
+let board = null, manifest = null;
+const $ = id => document.getElementById(id);
+
+function erf(x){ // Abramowitz-Stegun
+  const s = Math.sign(x); x = Math.abs(x);
+  const t = 1/(1+0.3275911*x);
+  const y = 1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);
+  return s*y;
+}
+const Phi = z => 0.5*(1+erf(z/Math.SQRT2));
+
+function spread(p){
+  // standard deviation of a player's score, from the board's own range
+  if (Array.isArray(p.q) && board.quantiles) {
+    const qs = board.quantiles, i90 = qs.indexOf(0.9), i50 = qs.indexOf(0.5), i10 = qs.indexOf(0.1);
+    if (i90 >= 0 && i10 >= 0) return Math.max((p.q[i90]-p.q[i10])/2.563, 1);
+    if (i90 >= 0 && i50 >= 0) return Math.max((p.q[i90]-p.q[i50])/1.2816, 1);
+  }
+  const mean = p.proj ?? p.med ?? 0;
+  if (p.ceil != null && p.ceil > mean) return Math.max((p.ceil - mean)/1.2816, 1);
+  return Math.max(0.35*mean, 1);
+}
+const mean = p => (p.proj ?? p.med ?? 0);
+
+function eligible(p, slot){
+  const r = board.roster;
+  if (Array.isArray(p.elig)) return p.elig.includes(slot);
+  if (slot === "UTIL" || slot === "FLEX") return (r.flex_positions || []).includes(p.pos) || p.pos !== "G";
+  return p.pos === slot;
+}
+
+async function load(){
+  manifest = await (await fetch("data/manifest.json?" + Date.now())).json();
+  const now = Date.now();
+  const opts = manifest.slates.filter(s => ["nba","nhl"].includes(s.sport) && s.kind === "classic")
+    .filter(s => !s.locks || new Date(s.locks).getTime() > now - 8*3600e3)
+    .sort((a,b) => (a.locks||"").localeCompare(b.locks||""));
+  $("slate").innerHTML = opts.map((s,i) => `<option value="${i}">${s.sport.toUpperCase()} · ${s.label}</option>`).join("");
+  $("slate").onchange = () => pick(opts[+$("slate").value]);
+  if (opts.length) pick(opts[0]); else $("status").textContent = "No NBA/NHL classic slates on the page right now.";
+}
+
+async function pick(s){
+  board = await (await fetch(s.file.replace(/^data\//,"data/") + "?" + Date.now())).json();
+  $("built").textContent = "Board built " + new Date(board.generated_at).toLocaleString();
+  const games = [...new Set(board.players.map(p => p.game).filter(Boolean))].sort();
+  $("games").innerHTML = games.map((g,i) => `<label><input type="checkbox" class="gm" value="${g}"> ${g}</label>`).join("");
+  document.querySelectorAll(".gm").forEach(c => c.onchange = refresh);
+  const players = board.players.filter(p => p.status !== "out").sort((a,b) => mean(b)-mean(a));
+  $("lineup").innerHTML = board.roster.slots.map((slot,i) => {
+    const o = players.filter(p => eligible(p, slot))
+      .map(p => `<option value="${p.name}|${p.team}">${p.name} (${p.team}, $${p.salary})</option>`).join("");
+    return `<tr><td>${slot}</td><td><select class="player" data-i="${i}"><option value="">-</option>${o}</select></td>
+      <td class="num" id="sal${i}"></td><td class="num" id="pr${i}"></td><td id="st${i}"></td>
+      <td class="num"><input type="number" step="0.25" id="pts${i}" style="width:90px" disabled></td></tr>`;
+  }).join("");
+  document.querySelectorAll("select.player").forEach(s => s.onchange = refresh);
+  $("resultsCard").style.display = "none";
+  refresh();
+}
+
+function started(){ return new Set([...document.querySelectorAll(".gm:checked")].map(c => c.value)); }
+function find(v){ if (!v) return null; const [n,t] = v.split("|"); return board.players.find(p => p.name === n && p.team === t) || null; }
+
+function current(){
+  const st = started();
+  return board.roster.slots.map((slot,i) => {
+    const p = find(document.querySelector(`select.player[data-i="${i}"]`).value);
+    return { slot, p, locked: !!(p && st.has(p.game)), pts: parseFloat($("pts"+i).value) };
+  });
+}
+
+function refresh(){
+  const st = started();
+  current().forEach((r,i) => {
+    $("sal"+i).textContent = r.p ? "$" + r.p.salary : "";
+    $("pr"+i).textContent = r.p ? mean(r.p).toFixed(1) : "";
+    $("st"+i).innerHTML = r.p ? (r.locked ? '<span class="pill">locked</span>' : '<span class="muted">can swap</span>') : "";
+    $("pts"+i).disabled = !r.locked;
+  });
+}
+
+function evaluate(rows, target){
+  let mu = 0, v = 0, sal = 0;
+  for (const r of rows) {
+    sal += r.p.salary;
+    if (r.locked) { mu += isNaN(r.pts) ? 0 : r.pts; }
+    else { mu += mean(r.p); const s = spread(r.p); v += s*s; }
+  }
+  const sd = Math.sqrt(v);
+  const prob = target ? (sd > 0 ? 1 - Phi((target - mu)/sd) : (mu >= target ? 1 : 0)) : null;
+  return { mu, sd, prob, sal };
+}
+
+function legal(rows){
+  const sal = rows.reduce((a,r) => a + r.p.salary, 0);
+  if (sal > board.roster.salary_cap) return false;
+  const names = new Set(); for (const r of rows) { const k = r.p.name + r.p.team; if (names.has(k)) return false; names.add(k); }
+  const mpt = board.roster.max_per_team;
+  if (mpt) { const c = {}; for (const r of rows) if (r.p.pos !== "G") { c[r.p.team] = (c[r.p.team]||0)+1; if (c[r.p.team] > mpt) return false; } }
+  if (board.roster.min_skater_teams) { const t = new Set(rows.filter(r => r.p.pos !== "G").map(r => r.p.team)); if (t.size < board.roster.min_skater_teams) return false; }
+  return true;
+}
+
+function go(){
+  const rows = current();
+  if (rows.some(r => !r.p)) { $("status").innerHTML = '<span class="err">Fill in every slot first.</span>'; return; }
+  const target = parseFloat($("target").value);
+  const T = isNaN(target) ? null : target;
+  const st = started();
+  const base = evaluate(rows, T);
+  const inLineup = new Set(rows.map(r => r.p.name + r.p.team));
+  const open = rows.map((r,i) => r.locked ? null : i).filter(i => i !== null);
+  // candidates per open slot: unstarted, not already used, best by expected points and by upside
+  const pool = board.players.filter(p => p.status !== "out" && !st.has(p.game) && !inLineup.has(p.name + p.team));
+  const cands = {};
+  for (const i of open) {
+    const el = pool.filter(p => eligible(p, rows[i].slot));
+    const byMean = [...el].sort((a,b) => mean(b)-mean(a)).slice(0, 12);
+    const byUp = [...el].sort((a,b) => (mean(b)+1.28*spread(b))-(mean(a)+1.28*spread(a))).slice(0, 12);
+    cands[i] = [...new Map([...byMean, ...byUp].map(p => [p.name + p.team, p])).values()];
+  }
+  const maxS = +$("maxswaps").value, out = [];
+  const tryRows = (changes) => {
+    const nr = rows.map(r => ({...r}));
+    for (const [i,p] of changes) nr[i].p = p;
+    if (!legal(nr)) return;
+    const e = evaluate(nr, T);
+    out.push({ changes, ...e });
+  };
+  for (const i of open) for (const p of cands[i]) tryRows([[i,p]]);
+  if (maxS >= 2) for (let a = 0; a < open.length; a++) for (let b = a+1; b < open.length; b++)
+    for (const p of cands[open[a]]) for (const q of cands[open[b]]) if (p !== q) tryRows([[open[a],p],[open[b],q]]);
+  if (maxS >= 3 && open.length >= 3) {
+    const lim = 6;
+    for (let a = 0; a < open.length; a++) for (let b = a+1; b < open.length; b++) for (let c = b+1; c < open.length; c++)
+      for (const p of cands[open[a]].slice(0,lim)) for (const q of cands[open[b]].slice(0,lim)) for (const r of cands[open[c]].slice(0,lim))
+        if (p !== q && q !== r && p !== r) tryRows([[open[a],p],[open[b],q],[open[c],r]]);
+  }
+  const key = T != null ? (x => -x.prob) : (x => -x.mu);
+  out.sort((x,y) => key(x) - key(y) || y.mu - x.mu);
+  const fmtP = p => p == null ? "-" : (100*p).toFixed(p < 0.1 ? 1 : 0) + "%";
+  $("current").innerHTML = `<p>Your lineup now: expected <b>${base.mu.toFixed(1)}</b>` +
+    (T != null ? `, chance to beat ${T}: <span class="big">${fmtP(base.prob)}</span>` : "") +
+    ` · salary left $${board.roster.salary_cap - base.sal}</p>`;
+  const better = out.filter(o => T != null ? o.prob > base.prob + 1e-9 : o.mu > base.mu + 0.05).slice(0, 10);
+  $("results").innerHTML = better.length ? better.map((o,k) =>
+    `<tr><td>${k+1}</td><td>${o.changes.map(([i,p]) => `<span class="out">${rows[i].p.name}</span> → <span class="in">${p.name}</span> <span class="muted">(${rows[i].slot}, ${mean(p).toFixed(1)} proj)</span>`).join("<br>")}</td>
+      <td class="num">${fmtP(o.prob)}</td><td class="num">${o.mu.toFixed(1)}</td><td class="num">$${board.roster.salary_cap - o.sal}</td></tr>`).join("")
+    : `<tr><td colspan="5" class="muted">No swap improves your chances. Keep the lineup as it is.</td></tr>`;
+  $("resultsCard").style.display = "";
+  $("status").textContent = `Checked ${out.length.toLocaleString()} legal lineups.`;
+}
+$("go").onclick = go;
+load().catch(e => { $("status").innerHTML = '<span class="err">Could not load the boards: ' + e + '</span>'; });
+</script>
+</body>
+</html>

@@ -9,14 +9,14 @@
     ],
     "slates": 8,
     "own_lo": 87,
-    "own_hi": 127,
+    "own_hi": 118,
     "own_median": 101
    }
   ],
   "all": {
    "slates": 12,
    "own_lo": 57,
-   "own_hi": 135,
+   "own_hi": 124,
    "own_median": 98
   },
   "sort_by_entries": {
@@ -343,7 +343,7 @@
   }
  },
  "nhl": {
-  "slates": 59,
+  "slates": 60,
   "buckets": [
    {
     "games": [
@@ -372,20 +372,20 @@
      4,
      6
     ],
-    "slates": 17,
+    "slates": 18,
     "own_lo": 71,
-    "own_hi": 159,
-    "own_median": 110,
+    "own_hi": 158,
+    "own_median": 108,
     "stack": 3,
     "stack2": 2,
     "line": 0,
     "stack_shares": {
      "first>=2": 0.99,
-     "first>=3": 0.71,
+     "first>=3": 0.72,
      "first>=4": 0.21,
-     "first>=5": 0.04,
-     "second>=2": 0.87,
-     "line>=2": 0.08,
+     "first>=5": 0.03,
+     "second>=2": 0.88,
+     "line>=2": 0.12,
      "line>=3": 0.03
     }
    },
@@ -435,20 +435,20 @@
    }
   ],
   "all": {
-   "slates": 59,
+   "slates": 60,
    "own_lo": 40,
-   "own_hi": 193,
-   "own_median": 87,
+   "own_hi": 192,
+   "own_median": 89,
    "stack": 3,
    "stack2": 2,
    "line": 0,
    "stack_shares": {
     "first>=2": 0.97,
-    "first>=3": 0.53,
+    "first>=3": 0.54,
     "first>=4": 0.19,
     "first>=5": 0.02,
     "second>=2": 0.75,
-    "line>=2": 0.11,
+    "line>=2": 0.12,
     "line>=3": 0.02
    }
   },

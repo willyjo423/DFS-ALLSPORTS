@@ -1421,27 +1421,142 @@
     "line": "L4",
     "news": null
    }
+  ],
+  "2026-11-30": [
+   {
+    "name": "Logan Stankoven",
+    "team": "CAR",
+    "pos": "C",
+    "salary": 5700,
+    "proj": 9.68,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 16.18,
+    "role_act": 0.0,
+    "lineups": 6,
+    "of": 372,
+    "top13": 0,
+    "own": 0.08862,
+    "signals": [
+     "doubtful tag"
+    ],
+    "kind": "warned",
+    "line": "L2",
+    "news": null
+   },
+   {
+    "name": "Juuso Valimaki",
+    "team": "CAR",
+    "pos": "D",
+    "salary": 2600,
+    "proj": 1.49,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 16.5,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 372,
+    "top13": 0,
+    "own": 0.00448,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "5 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "not in tonight's lines"
+   },
+   {
+    "name": "Vinni Lettieri",
+    "team": "TOR",
+    "pos": "C",
+    "salary": 2500,
+    "proj": 1.48,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 12.26,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 372,
+    "top13": 0,
+    "own": 0.00316,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "3 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "not in tonight's lines"
+   },
+   {
+    "name": "Avery Hayes",
+    "team": "PIT",
+    "pos": "W",
+    "salary": 3500,
+    "proj": 1.58,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 12.85,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 372,
+    "top13": 0,
+    "own": 0.0023,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "5 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": "L1",
+    "news": "not in tonight's lines"
+   },
+   {
+    "name": "Nino Niederreiter",
+    "team": "WPG",
+    "pos": "W",
+    "salary": 2500,
+    "proj": 1.7,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 12.26,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 372,
+    "top13": 0,
+    "own": 0.00199,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "4 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": "L4",
+    "news": "not in tonight's lines"
+   }
   ]
  },
  "summary": {
-  "nights": 10,
-  "misses_in_lineups": 67,
+  "nights": 11,
+  "misses_in_lineups": 72,
   "blind": 29,
-  "warned": 38,
+  "warned": 43,
   "by_reason": {
-   "scratched": 41,
+   "scratched": 46,
    "ice time cut": 18,
    "goalie did not start": 8
   },
   "warning_ignored": {
-   "chance": 33,
-   "news: not in": 27,
-   "4 games in 30 days": 7,
-   "5 games in 30 days": 6,
-   "doubtful tag": 5,
+   "chance": 37,
+   "news: not in": 31,
+   "5 games in 30 days": 8,
+   "4 games in 30 days": 8,
+   "doubtful tag": 6,
    "2 games in 30 days": 5,
+   "3 games in 30 days": 4,
    "1 games in 30 days": 4,
-   "3 games in 30 days": 3,
    "0 games in 30 days": 3
   },
   "repeat_players": [
@@ -1453,10 +1568,10 @@
    "LAK",
    "SEA",
    "BOS",
+   "TOR",
    "SJS",
    "WSH",
-   "TBL",
-   "NYI"
+   "TBL"
   ]
  }
 }

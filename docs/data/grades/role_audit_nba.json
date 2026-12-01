@@ -465,25 +465,131 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-11-29": [
+   {
+    "name": "Deni Avdija",
+    "team": "POR",
+    "pos": "SF/PF",
+    "salary": 9500,
+    "proj": 49.22,
+    "act": 15.25,
+    "reason": "minutes cut",
+    "role_proj": 35.0,
+    "role_act": 15.0,
+    "lineups": 26,
+    "of": 187,
+    "top13": 3,
+    "own": 0.22474,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (confirmed); +8%/min with teammates out"
+   },
+   {
+    "name": "EJ Harkless",
+    "team": "DET",
+    "pos": "PG",
+    "salary": 3800,
+    "proj": 14.14,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 16.0,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 187,
+    "top13": 0,
+    "own": 0.05051,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+10%/min with teammates out"
+   },
+   {
+    "name": "DeAndre Jordan",
+    "team": "NOP",
+    "pos": "C",
+    "salary": 3000,
+    "proj": 10.22,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 12.5,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 187,
+    "top13": 0,
+    "own": 0.04082,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Jevon Carter",
+    "team": "ORL",
+    "pos": "PG",
+    "salary": 3100,
+    "proj": 11.15,
+    "act": 9.75,
+    "reason": "minutes cut",
+    "role_proj": 15.1,
+    "role_act": 6.0,
+    "lineups": 1,
+    "of": 187,
+    "top13": 0,
+    "own": 0.04448,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Malachi Smith",
+    "team": "TOR",
+    "pos": "PG/SG",
+    "salary": 3000,
+    "proj": 6.77,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.7,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 187,
+    "top13": 0,
+    "own": 0.02774,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+8%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 10,
-  "misses_in_lineups": 22,
-  "blind": 9,
-  "warned": 13,
+  "nights": 11,
+  "misses_in_lineups": 27,
+  "blind": 11,
+  "warned": 16,
   "by_reason": {
-   "did not play": 15,
-   "minutes cut": 7
+   "did not play": 18,
+   "minutes cut": 9
   },
   "warning_ignored": {
-   "no props posted": 13,
-   "chance": 4
+   "no props posted": 16,
+   "chance": 6
   },
   "repeat_players": [
    "Alexandre Sarr",
    "Nique Clifford",
-   "Devin Carter"
+   "Devin Carter",
+   "EJ Harkless"
   ],
   "repeat_teams": [
    "WAS",

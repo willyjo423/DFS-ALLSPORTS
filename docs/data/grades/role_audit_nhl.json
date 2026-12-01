@@ -1254,26 +1254,193 @@
     "line": null,
     "news": "not in tonight's lines"
    }
+  ],
+  "2026-11-29": [
+   {
+    "name": "Elias Lindholm",
+    "team": "BOS",
+    "pos": "C",
+    "salary": 5700,
+    "proj": 11.02,
+    "act": 0.0,
+    "reason": "ice time cut",
+    "role_proj": 17.45,
+    "role_act": 5.616666666666667,
+    "lineups": 113,
+    "of": 321,
+    "top13": 1,
+    "own": 0.29875,
+    "signals": [],
+    "kind": "blind",
+    "line": "L2",
+    "news": null
+   },
+   {
+    "name": "Danila Yurov",
+    "team": "MIN",
+    "pos": "C",
+    "salary": 3400,
+    "proj": 7.4,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 15.61,
+    "role_act": 0.0,
+    "lineups": 30,
+    "of": 321,
+    "top13": 1,
+    "own": 0.11581,
+    "signals": [],
+    "kind": "blind",
+    "line": "L3",
+    "news": null
+   },
+   {
+    "name": "Connor Clifton",
+    "team": "BOS",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 5.9,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 17.76,
+    "role_act": 0.0,
+    "lineups": 23,
+    "of": 321,
+    "top13": 1,
+    "own": 0.09453,
+    "signals": [],
+    "kind": "blind",
+    "line": "D3",
+    "news": null
+   },
+   {
+    "name": "Jesper Wallstedt",
+    "team": "MIN",
+    "pos": "G",
+    "salary": 8300,
+    "proj": 7.28,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 116,
+    "of": 321,
+    "top13": 0,
+    "own": 0.13523,
+    "signals": [
+     "chance to play 60%"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Kevin Lankinen",
+    "team": "VAN",
+    "pos": "G",
+    "salary": 7000,
+    "proj": 5.19,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 36,
+    "of": 321,
+    "top13": 0,
+    "own": 0.02256,
+    "signals": [
+     "chance to play 60%",
+     "2 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Michael Eyssimont",
+    "team": "BOS",
+    "pos": "W",
+    "salary": 2600,
+    "proj": 2.08,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 11.27,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 321,
+    "top13": 0,
+    "own": 0.00988,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "4 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "not in tonight's lines"
+   },
+   {
+    "name": "Kevin Korchinski",
+    "team": "CHI",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 3.44,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 13.95,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 321,
+    "top13": 0,
+    "own": 0.02309,
+    "signals": [
+     "4 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": "D3",
+    "news": null
+   },
+   {
+    "name": "Cole Reinhardt",
+    "team": "VAN",
+    "pos": "W",
+    "salary": 2500,
+    "proj": 3.73,
+    "act": 1.5,
+    "reason": "ice time cut",
+    "role_proj": 12.92,
+    "role_act": 6.983333333333333,
+    "lineups": 1,
+    "of": 321,
+    "top13": 0,
+    "own": 0.01521,
+    "signals": [
+     "4 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": "L4",
+    "news": null
+   }
   ]
  },
  "summary": {
-  "nights": 9,
-  "misses_in_lineups": 59,
-  "blind": 26,
-  "warned": 33,
+  "nights": 10,
+  "misses_in_lineups": 67,
+  "blind": 29,
+  "warned": 38,
   "by_reason": {
-   "scratched": 37,
-   "ice time cut": 16,
-   "goalie did not start": 6
+   "scratched": 41,
+   "ice time cut": 18,
+   "goalie did not start": 8
   },
   "warning_ignored": {
-   "chance": 30,
-   "news: not in": 26,
+   "chance": 33,
+   "news: not in": 27,
+   "4 games in 30 days": 7,
    "5 games in 30 days": 6,
    "doubtful tag": 5,
-   "4 games in 30 days": 4,
+   "2 games in 30 days": 5,
    "1 games in 30 days": 4,
-   "2 games in 30 days": 4,
    "3 games in 30 days": 3,
    "0 games in 30 days": 3
   },
@@ -1285,11 +1452,11 @@
    "ANA",
    "LAK",
    "SEA",
+   "BOS",
    "SJS",
    "WSH",
    "TBL",
-   "NYI",
-   "TOR"
+   "NYI"
   ]
  }
 }

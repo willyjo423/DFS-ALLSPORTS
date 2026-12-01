@@ -1,49 +1,49 @@
 {
  "sport": "cfb",
  "fitted_through": "week 12",
- "games": 3667,
+ "games": 3756,
  "features": "proj = a + b * salary/1000 + c * model median",
  "positions": {
   "QB": {
-   "a": -1.4047,
-   "b": 0.7165,
-   "c": 0.7553,
-   "n": 494
+   "a": -0.9193,
+   "b": 0.6374,
+   "c": 0.7637,
+   "n": 506
   },
   "RB": {
-   "a": -10.0825,
-   "b": 3.244,
-   "c": 0.2041,
-   "n": 1104
+   "a": -10.077,
+   "b": 3.2711,
+   "c": 0.18,
+   "n": 1128
   },
   "WR": {
-   "a": -3.9407,
-   "b": 2.1098,
-   "c": 0.4778,
-   "n": 2069
+   "a": -3.7225,
+   "b": 2.0161,
+   "c": 0.4999,
+   "n": 2122
   }
  },
  "holdout": {
   "QB": {
    "from_week": 11,
-   "n": 122,
-   "rho_model": 0.471,
-   "rho_salary": 0.356,
-   "rho_calibrated": 0.485
+   "n": 134,
+   "rho_model": 0.479,
+   "rho_salary": 0.334,
+   "rho_calibrated": 0.49
   },
   "RB": {
    "from_week": 11,
-   "n": 274,
-   "rho_model": 0.554,
-   "rho_salary": 0.596,
-   "rho_calibrated": 0.61
+   "n": 298,
+   "rho_model": 0.539,
+   "rho_salary": 0.587,
+   "rho_calibrated": 0.599
   },
   "WR": {
    "from_week": 11,
-   "n": 480,
-   "rho_model": 0.517,
-   "rho_salary": 0.553,
-   "rho_calibrated": 0.579
+   "n": 533,
+   "rho_model": 0.524,
+   "rho_salary": 0.537,
+   "rho_calibrated": 0.573
   }
  }
 }

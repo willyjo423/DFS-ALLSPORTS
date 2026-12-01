@@ -135,6 +135,14 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         if lu and not lu["active"]:
             b.loc[r.Index, "pp"] = 0.0
             b.loc[r.Index, "note"] = "inactive (NBA)"
+        if (lu and lu["active"] and lu["starter"] and b.loc[r.Index, "pp"] == 0
+                and not str(b.loc[r.Index, "note"]).startswith("out (")):
+            # ESPN's injury feed lags: on 2026-11-30 it still had Julian
+            # Champagnie out while the NBA's own lineup had him starting; we
+            # projected him 0 and he scored 41.75 at 17% owned. The NBA lineup
+            # is the newer source unless DraftKings itself tags him out.
+            b.loc[r.Index, "pp"] = 1.0 if str(lu["status"]).lower() == "confirmed" else 0.9
+            b.loc[r.Index, "note"] = "ESPN lists him out, but the NBA lineup has him starting"
         if lu and lu["starter"]:
             role.append(1)
             rnote.append(f"starting ({lu['status'].lower()})")

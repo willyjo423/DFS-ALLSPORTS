@@ -342,6 +342,17 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         OWN.learned_blend(payload)
     except Exception as exc:                                   # noqa: BLE001
         log.warning("learned ownership failed (%s)", str(exc)[:80])
+    # Projection calibration (engine/nba_calib.py): after ownership, which
+    # models a field reading raw projections; the pool is rebuilt on the
+    # calibrated numbers so lineups and sims use them.
+    try:
+        from engine import nba_calib as NC
+        if NC.calibrate(payload):
+            pool2 = POOL.safe_build(payload)
+            if pool2:
+                payload["lineups"] = pool2
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("projection calibration failed (%s)", str(exc)[:80])
     from engine import scenario_pool as SP
     SP.safe_add(payload, "nba", log)
     try:

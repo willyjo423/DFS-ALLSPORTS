@@ -844,3 +844,63 @@ def value_tilt(payload: dict, b: float, min_proj: float = 8.0) -> None:
         oo = [pl[i]["own"] for i in L["p"]]
         L["own"] = round(100 * sum(oo), 1)
         L["dup"] = round(fs * math.prod(max(x, 1e-4) for x in oo), 4)
+
+
+# Learned NBA ownership (2026-12-01). Fitted on 7 DraftKings contest exports
+# over 5 nights (11-20 .. 11-30) to the field's real %Drafted: log-ownership
+# ~ z(projection), z(points per $1k), z(salary), starting tonight, and the
+# "+N%/min with teammates out" bump. Leave-one-night-out, a 50/50 blend with
+# the formula cut ownership error on all 5 nights (MAE 6.3 -> 5.4 points;
+# 11-30: 5.6 -> 4.5) and chalk error (players 20%+ owned) 21.7 -> 20.0. What
+# it adds over the formula: a cheap player starting for injured teammates
+# (Brazile, Kornet, Tre Jones) and stars with big projections (Tatum) are
+# owned far more than projection-and-value alone gave. Refit as exports come in.
+NBA_LEARNED = {"z_proj": 1.58, "z_val": 0.53, "z_sal": -0.78, "starter": 0.79,
+               "bump": 0.49, "cheap_start": 0.05}
+NBA_LEARNED_W = 0.5
+
+
+def learned_blend(payload: dict, coef: dict | None = None, w: float = NBA_LEARNED_W,
+                  min_proj: float = 8.0) -> None:
+    """In place: own = (1-w) * own + w * learned, the learned share summing to
+    the same roster total; capped at 95%; lineup ownership and duplication
+    follow. Fails safe: leaves ownership untouched if too few players."""
+    import math
+    import re
+    coef = coef or NBA_LEARNED
+    if not w:
+        return
+    pl = payload.get("players") or []
+    pr = np.array([float(p.get("proj") or 0) for p in pl])
+    sal = np.array([float(p.get("salary") or 1) for p in pl])
+    o = np.array([float(p.get("own") or 0) for p in pl])
+    ok = (pr >= min_proj) & np.array([p.get("status") != "out" for p in pl])
+    if ok.sum() < 10 or o.sum() <= 0:
+        return
+
+    def z(v):
+        return np.where(ok, (v - v[ok].mean()) / (v[ok].std() + 1e-9), 0.0)
+    news = [str(p.get("news") or "") for p in pl]
+    starter = np.array([1.0 if "starting (" in s else 0.0 for s in news])
+    bump = np.array([float(m.group(1)) / 100 if (m := re.search(r"\+(\d+)%/min", s)) else 0.0
+                     for s in news])
+    x = (coef["z_proj"] * z(pr) + coef["z_val"] * z(pr / sal * 1000) + coef["z_sal"] * z(sal)
+         + coef["starter"] * starter + coef["bump"] * bump
+         + coef["cheap_start"] * ((sal <= 4500) & (starter > 0)))
+    s = np.where(ok, np.exp(x - x[ok].max()), 0.0)
+    total = o.sum()
+    learned = s / s.sum() * total
+    for _ in range(10):
+        learned = np.minimum(learned, 0.95)
+        learned = learned / learned.sum() * total
+    new = (1 - w) * o + w * learned
+    for _ in range(5):
+        new = np.minimum(new / new.sum() * total, 0.95)
+    for p, v in zip(pl, new):
+        p["own"] = round(float(v), 5)
+        p["chalk"] = bool(v >= CHALK_FLAG)
+    fs = float(payload.get("field_size") or 100_000)
+    for L in payload.get("lineups") or []:
+        oo = [pl[i]["own"] for i in L["p"]]
+        L["own"] = round(100 * sum(oo), 1)
+        L["dup"] = round(fs * math.prod(max(v, 1e-4) for v in oo), 4)

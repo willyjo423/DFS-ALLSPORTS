@@ -338,6 +338,10 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         OWN.value_tilt(payload, OWN.NBA_VALUE_TILT)
     except Exception as exc:                                   # noqa: BLE001
         log.warning("value tilt failed (%s)", str(exc)[:80])
+    try:
+        OWN.learned_blend(payload)
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("learned ownership failed (%s)", str(exc)[:80])
     from engine import scenario_pool as SP
     SP.safe_add(payload, "nba", log)
     try:

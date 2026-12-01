@@ -855,8 +855,7 @@ def value_tilt(payload: dict, b: float, min_proj: float = 8.0) -> None:
 # it adds over the formula: a cheap player starting for injured teammates
 # (Brazile, Kornet, Tre Jones) and stars with big projections (Tatum) are
 # owned far more than projection-and-value alone gave. Refit as exports come in.
-NBA_LEARNED = {"z_proj": 1.58, "z_val": 0.53, "z_sal": -0.78, "starter": 0.79,
-               "bump": 0.49, "cheap_start": 0.05}
+NBA_LEARNED = {"z_proj": 1.58, "z_val": 0.53, "z_sal": -0.82, "starter": 0.70, "bump": 0.88, "cheap_start": 0.29}  # refit 2026-12-01 on 10 nights (5 DK contest files + 5 FantasyLabs, slot-converted); held-out 9.97 -> 9.86, 6/10 nights better
 NBA_LEARNED_W = 0.5
 
 

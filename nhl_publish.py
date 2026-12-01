@@ -609,7 +609,9 @@ def write(payloads: list[dict], partial: bool = False) -> None:
             OWN.chalk_adjust(p, lambda pl: LP.optimal_lineup(pl, p["roster"]))
         except Exception as exc:                               # noqa: BLE001
             log.warning("chalk check failed (%s)", str(exc)[:80])
-        if p.get("kind") == "classic":
+        # Star tax on 4+ game slates only: on the 2-game 11-29 slate the stars
+        # WERE the chalk (Boldy 58%, Kaprizov 51%) and the tax made it worse.
+        if p.get("kind") == "classic" and len({x.get("team") for x in p.get("players") or []}) >= 8:
             try:
                 OWN.salary_tilt(p)
             except Exception as exc:                           # noqa: BLE001

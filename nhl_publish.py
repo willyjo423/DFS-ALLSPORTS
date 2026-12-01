@@ -609,6 +609,11 @@ def write(payloads: list[dict], partial: bool = False) -> None:
             OWN.chalk_adjust(p, lambda pl: LP.optimal_lineup(pl, p["roster"]))
         except Exception as exc:                               # noqa: BLE001
             log.warning("chalk check failed (%s)", str(exc)[:80])
+        if p.get("kind") == "classic":
+            try:
+                OWN.salary_tilt(p)
+            except Exception as exc:                           # noqa: BLE001
+                log.warning("star tax failed (%s)", str(exc)[:80])
         # Rank the pool by how often each lineup beats the field (contest
         # simulation with line, power-play and goalie correlation).
         from engine import scenario_pool as SP

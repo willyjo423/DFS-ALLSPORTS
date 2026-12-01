@@ -904,3 +904,38 @@ def learned_blend(payload: dict, coef: dict | None = None, w: float = NBA_LEARNE
         oo = [pl[i]["own"] for i in L["p"]]
         L["own"] = round(100 * sum(oo), 1)
         L["dup"] = round(fs * math.prod(max(v, 1e-4) for v in oo), 4)
+
+
+# NHL star tax (2026-12-01). Against the field's real ownership on three
+# recent DraftKings main slates (FantasyLabs: 11-22, 11-27, 11-28), skaters at
+# $7K+ were owned about half of what the board said (McDavid 52% vs 22% on
+# 11-27, the EDM top line every night) and $3.6-5K skaters about 1.4x. Skater
+# ownership *= exp(-b * z(salary)), renormalised to the same total, b=0.15.
+# Leave-one-slate-out it cut the error on the players that matter (8%+ owned
+# either side) on 3 of 3 slates: 8.4->6.8, 8.9->7.3, 6.7->5.8.
+NHL_STAR_TAX = 0.15
+
+
+def salary_tilt(payload: dict, b: float = NHL_STAR_TAX, skip_pos=("G",)) -> None:
+    """In place, skaters only; lineup ownership and duplication follow."""
+    import math
+    if not b:
+        return
+    pl = payload.get("players") or []
+    o = np.array([float(p.get("own") or 0) for p in pl])
+    g = np.array([str(p.get("pos") or "") not in skip_pos for p in pl]) & (o > 0)
+    if g.sum() < 10:
+        return
+    s = np.array([float(p.get("salary") or 0) for p in pl])
+    z = (s[g] - s[g].mean()) / (s[g].std() + 1e-9)
+    w = o[g] * np.exp(-b * z)
+    new = o.copy()
+    new[g] = np.minimum(w / w.sum() * o[g].sum(), 0.95)
+    for p, v in zip(pl, new):
+        p["own"] = round(float(v), 5)
+        p["chalk"] = bool(v >= CHALK_FLAG)
+    fs = float(payload.get("field_size") or 100_000)
+    for L in payload.get("lineups") or []:
+        oo = [pl[i]["own"] for i in L["p"]]
+        L["own"] = round(100 * sum(oo), 1)
+        L["dup"] = round(fs * math.prod(max(v, 1e-4) for v in oo), 4)

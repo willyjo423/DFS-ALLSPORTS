@@ -397,6 +397,28 @@ def slate_games(board: pd.DataFrame, pool: pd.DataFrame) -> list[dict]:
     return sorted(out, key=lambda g: g["label"])
 
 
+def attach_starts(p: dict) -> None:
+    """Each player's game start (UTC ISO), from the NHL schedule for the
+    slate's day, so the page can keep players in the last games."""
+    import requests
+    if not p.get("locks"):
+        return
+    day = pd.Timestamp(p["locks"]).tz_convert(EASTERN).strftime("%Y-%m-%d")
+    r = requests.get(f"{LN.WEB}/schedule/{day}", timeout=30)
+    r.raise_for_status()
+    start = {}
+    for wk in r.json().get("gameWeek") or []:
+        if wk.get("date") != day:
+            continue
+        for g in wk.get("games") or []:
+            for side in ("homeTeam", "awayTeam"):
+                ab = str((g.get(side) or {}).get("abbrev") or "").upper()
+                if ab:
+                    start[ab] = g.get("startTimeUTC")
+    for pl in p.get("players") or []:
+        pl["start"] = start.get(str(pl.get("team") or "").upper())
+
+
 def slate_players(pool: pd.DataFrame, quantiles: list[float],
                   own: pd.Series, lev: pd.Series) -> list[dict]:
     qcols = [f"q{int(q * 100)}" for q in quantiles]
@@ -603,6 +625,10 @@ def write(payloads: list[dict], partial: bool = False) -> None:
             except Exception as exc:                           # noqa: BLE001
                 log.warning("ownership not refreshed after news (%s)",
                             str(exc)[:80])
+        try:
+            attach_starts(p)
+        except Exception as exc:                               # noqa: BLE001
+            log.warning("game start times unavailable (%s)", str(exc)[:80])
         if "lineups" not in p:
             p["lineups"] = LP.safe_build(p)
         try:

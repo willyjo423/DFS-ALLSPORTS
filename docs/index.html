@@ -304,7 +304,7 @@ async function loadSlate(file) {
   // Hockey only: NBA also has a "G" slot, but it is a guard, not a goalie.
   const canStack = SLATE.sport === "nhl";
   document.querySelectorAll(".stackf").forEach(e => e.classList.toggle("hide", !canStack));
-  document.querySelectorAll(".latef").forEach(e => e.classList.toggle("hide", SLATE.sport !== "nba"));
+  document.querySelectorAll(".latef").forEach(e => e.classList.toggle("hide", !["nba", "nhl"].includes(SLATE.sport)));
   const teams = [...new Set(SLATE.players.filter(q => !single.has(q.pos)).map(q => q.team))].sort();
   $("stkteam").innerHTML = '<option value="">Any</option>' + teams.map(t => `<option>${esc(t)}</option>`).join("");
   $("stk").value = "0"; $("stk2").value = "0";
@@ -627,7 +627,7 @@ function drawLineups() {
   // every game starting within 30 minutes of it.
   const starts = SLATE.players.map(p => p.start ? Date.parse(p.start) : NaN);
   const lastTip = Math.max(...starts.filter(x => !isNaN(x)));
-  const lateN = SPORT === "nba" && isFinite(lastTip) && new Set(starts.filter(x => !isNaN(x))).size > 1 ? +$("late").value : 0;
+  const lateN = (SPORT === "nba" || SPORT === "nhl") && isFinite(lastTip) && new Set(starts.filter(x => !isNaN(x))).size > 1 ? +$("late").value : 0;
   const isLate = i => starts[i] >= lastTip - 30 * 60e3;
   // Lineups without stored stacks (college): count teams on the fly, once.
   const teamCounts = L => L._tc || (L._tc = Object.entries(L.p.reduce((m, i) => {

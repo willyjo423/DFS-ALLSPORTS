@@ -13,6 +13,12 @@ So: draw N slates from the sim (with its correlations - stacks, games, the
 with the sport's own pool builder and roster rules, and add the distinct
 results to the pool. The normal top-1% / ROI ranking then decides whether
 any of them is worth playing.
+
+2026-12-02, first-place replay (13 NBA nights 11/18-12/01, 16 NHL slates
+11/17-11/30, scored on final results against a simulated field): adding 600
+scenario lineups made the pool hold a lineup that beat 99.9% of the field on
+77% of NBA nights (46% without) and 81% of NHL slates (56% without). So they
+are on by default for both sports, 600 per board.
 """
 from __future__ import annotations
 
@@ -24,18 +30,18 @@ import time
 import numpy as np
 
 log = logging.getLogger("scenario_pool")
-N_SCENARIOS = 200     # simulated slates solved per board (time budget permitting)
-KEEP = 60             # scenario lineups kept after the contest sim ranks them
+N_SCENARIOS = 600     # simulated slates solved per board (time budget permitting)
+KEEP = 150            # scenario lineups kept after the contest sim ranks them
 # Sports where scenario lineups only appear on request (the SCENARIO-only
 # box): 189 historical NBA nights, they lowered tournament ROI under the
 # ROI and top-1% sorts without adding top-1% finishes (2026-11-23).
-OPT_IN = {"nba"}
+OPT_IN: set = set()   # 2026-12-02: back on for NBA (first-place replay, see below)
 # Sports kept on the first version (60 slates, every optimum kept): NHL's
 # 54-night backtest went from 37% to 22% 20-entry top-1% nights under v2.
 V1_SPORTS = {"nhl"}
-V1_N = 60             # slates solved in v1 mode
+V1_N = 600            # slates solved in v1 mode (60 until 2026-12-02)
 MODE = "v2"           # "v1" = 60 slates, every distinct optimum kept (2026-11-22)
-MAX_SECONDS = 150     # per slate, so a publish run never times out on them
+MAX_SECONDS = 240     # per slate, so a publish run never times out on them
 
 
 def draws(sport: str, payload: dict, n: int, rng) -> np.ndarray:

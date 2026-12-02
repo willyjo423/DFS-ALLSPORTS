@@ -18,7 +18,7 @@ from __future__ import annotations
 import numpy as np
 
 WIN, TOP = 10.0, 1.0
-PICK = 40
+PICK = 150    # 40 until 2026-12-02; the page can now pick up to 150 by set
 # A pick must add at least this share of the best single lineup's value;
 # below it the rest fill by own value. 0 = off. On small slates the greedy
 # kept "diversifying" into $38K, 76-point lineups (2026-11-22, NFL Mon-Wed).

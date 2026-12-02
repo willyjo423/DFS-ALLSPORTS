@@ -678,27 +678,96 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-01": [
+   {
+    "name": "Jay Huff",
+    "team": "IND",
+    "pos": "C",
+    "salary": 3000,
+    "proj": 8.32,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 11.0,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 187,
+    "top13": 0,
+    "own": 0.0094,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Rayan Rupert",
+    "team": "PHI",
+    "pos": "SG/SF",
+    "salary": 3800,
+    "proj": 14.46,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 16.7,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 187,
+    "top13": 0,
+    "own": 0.0195,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Jaylin Sellers",
+    "team": "CHI",
+    "pos": "PG",
+    "salary": 3100,
+    "proj": 7.52,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.4,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 187,
+    "top13": 0,
+    "own": 0.00873,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+3%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 12,
-  "misses_in_lineups": 32,
+  "nights": 13,
+  "misses_in_lineups": 35,
   "blind": 12,
-  "warned": 20,
+  "warned": 23,
   "by_reason": {
-   "did not play": 23,
+   "did not play": 26,
    "minutes cut": 9
   },
   "warning_ignored": {
-   "no props posted": 19,
-   "chance": 8,
+   "no props posted": 22,
+   "chance": 10,
    "doubtful tag": 1,
    "news: day-to-day": 1
   },
   "repeat_players": [
    "Alexandre Sarr",
    "EJ Harkless",
+   "Rayan Rupert",
    "Nique Clifford",
+   "Jay Huff",
    "Devin Carter",
    "Ben Saraf"
   ],
@@ -706,7 +775,8 @@
    "WAS",
    "BKN",
    "DET",
-   "OKC"
+   "OKC",
+   "IND"
   ]
  }
 }

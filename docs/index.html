@@ -449,13 +449,13 @@ function applyAuto() {
   // first-place set with the same goalie/stack limits - best lineup 93rd pct
   // at 10 entries vs 88th for the varied top-1% order, 98th vs 95th at 20.
   if (SLATE.sport === "nhl" && hasPort && N >= 10 && tier !== "cash") sort = "portvaried";
-  const fpAny = fp || sort === "portvaried";
   // First-place set (2026-12-02 replay, 13 NBA nights on final results):
   // the set chosen to win the most simulated nights, from a pool with 600
   // scenario lineups, held a top-1% lineup on 69% of nights at 20 entries
   // (top-1% sort: 46%) and its best lineup averaged the 99.2nd percentile.
   const fp = SLATE.sport === "nba" && hasPort && N >= 2 && tier !== "cash";
   if (fp) sort = "port";
+  const fpAny = fp || sort === "portvaried";
   $("sort").value = sort;
   const label = {roi: "simulated ROI", roilow: "lowest simulated ROI", port: "best set (the set that wins the most simulated nights)", varied: "best set with varied goalies and stacks (max 30% of entries on any goalie or stack; 19-slate replay)", portvaried: "first-place set with varied goalies and stacks (max 30% on any goalie or stack; 16-slate replay)", top1: "top-1% rate", top01: "top-0.1% rate", cash: "cash rate", proj: "projection", ceil: "ceiling"};
   why.push(!hasSim ? "no simulated lineups on this slate → sorted by projection" :

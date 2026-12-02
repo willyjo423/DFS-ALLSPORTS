@@ -137,7 +137,7 @@ def main() -> int:
     res = {}
     for sport in ("nba", "nhl"):
         res[sport] = learn(sport)
-    OUT.write_text(json.dumps(res, indent=1))
+    OUT.write_text(json.dumps(json.loads(json.dumps(res).replace("NaN", "null")), indent=1, allow_nan=False))
     print(json.dumps(res, indent=1))
     return 0
 

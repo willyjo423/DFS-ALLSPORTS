@@ -319,7 +319,15 @@ def main() -> int:
             conf.get(sport, {}).pop("rules", None)
             conf.get(sport, {}).pop("tier_rules", None)
     conf["_optimizer"] = report
-    OUT.write_text(json.dumps(conf, indent=1, default=str))
+    def _clean(o):  # NaN/inf are not JSON; the page's fetch() rejects them
+        if isinstance(o, float) and (o != o or o in (float("inf"), float("-inf"))):
+            return None
+        if isinstance(o, dict):
+            return {k: _clean(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple)):
+            return [_clean(v) for v in o]
+        return o
+    OUT.write_text(json.dumps(_clean(conf), indent=1, default=str, allow_nan=False))
     return 0
 
 

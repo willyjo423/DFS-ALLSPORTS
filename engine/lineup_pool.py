@@ -160,7 +160,8 @@ def _shortlist(players, keep, roster):
 
 def build(players: list[dict], roster: dict, field_size: int = 100_000,
           lambdas=LAMBDAS, per_objective: int = PER_OBJECTIVE,
-          time_limit: float = 1.0, stacks: bool | None = None
+          time_limit: float = 1.0, stacks: bool | None = None,
+          grid: bool = False, grid_lam: float = 0.5, grid_k: int = 3
           ) -> list[dict]:
     """The pool. Each lineup: player indices into `players`, and totals."""
     if not players or "CPT" in roster.get("slots", []):
@@ -242,8 +243,14 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
     pool, seen = [], []
     size = len(roster["slots"])
 
-    def solve(obj, use_floor=True, stack=None):
+    def solve(obj, use_floor=True, stack=None, force=None):
         AA, LL, HH = list(A), list(lo), list(hi)
+        if force is not None:
+            r = np.zeros(m)
+            r[force] = 1
+            AA.append(r)
+            LL.append(1)
+            HH.append(1)
         if stack and stack[0] == "force":
             r = np.zeros(m)
             r[stack[1]] = 1
@@ -443,6 +450,42 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
                                      ("groups", [(lined, 4), (units, 3)]),
                                      STACKED_PER_OBJECTIVE))
 
+    def add_grid(obj_base, lam, k):
+        nonlocal floor_ok
+        obj = obj_base * (1.0 - lam * own)
+        gl = [j for j, p in enumerate(pl) if str(p["pos"]) in GOALIES
+              and float(p.get("pp") or 1.0) >= 0.5]
+        lines_t = {}
+        for i, p in enumerate(pl):
+            lg = str(p.get("lg") or "")
+            t = str(p.get("team") or "")
+            if lg and "-L" in lg:
+                lines_t.setdefault(t, {}).setdefault(lg, np.zeros(n, bool))[i] = True
+            if p.get("ppu") == 1:
+                lines_t.setdefault(t, {}).setdefault(f"{t}-PP1", np.zeros(n, bool))[i] = True
+        for gj in gl:
+            opp = str(pl[gj].get("opp") or "~")
+            for t in teams:
+                if t == opp:
+                    continue
+                groups = {g: v for g, v in lines_t.get(t, {}).items() if v.sum() >= k}
+                st = ("groups", [(groups, k)]) if groups else ("team", t, k)
+                pick = solve(obj, floor_ok, st, force=gj)
+                if pick is None and floor_ok:
+                    pick = solve(obj, False, st, force=gj)
+                if pick is None:
+                    continue
+                seen.append(pick)
+                o = own[pick]
+                pool.append({
+                    "p": [keep[i] for i in pick],
+                    "proj": round(float(med[pick].sum()), 2),
+                    "ceil": round(float(ceil[pick].sum()), 2),
+                    "sal": int(sal[pick].sum()),
+                    "own": round(float(100 * o.sum()), 1),
+                    "dup": round(float(field_size * math.prod(max(x, 1e-4) for x in o)), 4),
+                    "src": f"grid {pl[gj]['name']} x {t}"})
+
     floor_ok = True
     for name, base, lam, stack, count in families:
             obj = base * (1.0 - lam * own)
@@ -470,6 +513,13 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
                         max(x, 1e-4) for x in o)), 4),
                     "src": name,
                 })
+    if grid and "G" in roster.get("slots", []):
+        # Scenario grid (2026-12-01): one lineup per (likely starting goalie,
+        # team stack) pair, so the pool covers the way hockey nights go - one
+        # team's line erupts and one goalie steals a game - instead of piling
+        # into the projection's favourite skaters. Goalie choice carries no
+        # projection weight here: our goalie projections do not beat salary.
+        add_grid(obj_base=ceil, lam=grid_lam, k=grid_k)
     if "G" in roster.get("slots", []) and pool and stacks:
         # (Not for the single optimal re-solves the chalk check runs 40 times.)
         # A likely starter the families never picked (his opponent's skaters

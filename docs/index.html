@@ -128,6 +128,9 @@ a{color:var(--acc)}
           <select id="mpt" style="width:100%">
             <option value="0">Any</option><option value="3">3 (cash)</option>
             <option value="4">4</option></select></div>
+        <div class="f latef"><label>Players in last games</label>
+          <select id="late" style="width:100%" title="Keep at least this many players in the latest-starting games, for late swap and to have someone in the late sweat">
+            <option value="0">Any</option><option value="1" selected>1+</option><option value="2">2+</option><option value="3">3+</option></select></div>
         <div class="f"><label>Sort by</label>
           <select id="sort" style="width:100%">
             <option value="cash">Cash rate (sim) — single entry</option>
@@ -301,6 +304,7 @@ async function loadSlate(file) {
   // Hockey only: NBA also has a "G" slot, but it is a guard, not a goalie.
   const canStack = SLATE.sport === "nhl";
   document.querySelectorAll(".stackf").forEach(e => e.classList.toggle("hide", !canStack));
+  document.querySelectorAll(".latef").forEach(e => e.classList.toggle("hide", SLATE.sport !== "nba"));
   const teams = [...new Set(SLATE.players.filter(q => !single.has(q.pos)).map(q => q.team))].sort();
   $("stkteam").innerHTML = '<option value="">Any</option>' + teams.map(t => `<option>${esc(t)}</option>`).join("");
   $("stk").value = "0"; $("stk2").value = "0";
@@ -578,7 +582,7 @@ document.querySelector(".tabs").onclick = e => {
   $("tab-players").classList.toggle("hide", t !== "players");
   $("tab-lineups").classList.toggle("hide", t !== "lineups");
 };
-["ownmin", "ownmax", "expo", "sort", "stkby", "stk", "stk2", "stkteam", "mpt"].forEach(id => $(id).oninput = drawLineups);
+["ownmin", "ownmax", "expo", "sort", "stkby", "stk", "stk2", "stkteam", "mpt", "late"].forEach(id => $(id).oninput = drawLineups);
 $("n").oninput = () => {
   try { localStorage.setItem("dfs-entries", $("n").value); } catch (e) {}
   setTierRoi(); applyAuto(); drawLineups();
@@ -619,6 +623,12 @@ function drawLineups() {
   const s1 = +$("stk").value, s2 = +$("stk2").value, st = $("stkteam").value;
   const by = $("stkby").value;
   const mpt = SPORT === "nhl" ? +$("mpt").value : 0;
+  // Players in the last games (NBA): the latest tip time on the slate, and
+  // every game starting within 30 minutes of it.
+  const starts = SLATE.players.map(p => p.start ? Date.parse(p.start) : NaN);
+  const lastTip = Math.max(...starts.filter(x => !isNaN(x)));
+  const lateN = SPORT === "nba" && isFinite(lastTip) && new Set(starts.filter(x => !isNaN(x))).size > 1 ? +$("late").value : 0;
+  const isLate = i => starts[i] >= lastTip - 30 * 60e3;
   // Lineups without stored stacks (college): count teams on the fly, once.
   const teamCounts = L => L._tc || (L._tc = Object.entries(L.p.reduce((m, i) => {
     const t = SLATE.players[i].team; m[t] = (m[t] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]));
@@ -626,6 +636,7 @@ function drawLineups() {
   let ok = pool.filter(L =>
     L.own >= lo && L.own <= hi &&
     (!mpt || ((L.stk || [])[0] || [, 0])[1] <= mpt) &&
+    (!lateN || L.p.filter(isLate).length >= lateN) &&
     (!s1 || (G(L)[0] || [, 0])[1] >= s1) &&
     (!s2 || (G(L)[1] || [, 0])[1] >= s2) &&
     (!st || G(L).some(([k, c]) => (k === st || k.startsWith(st + "-")) && c >= Math.max(s1, 2))) &&

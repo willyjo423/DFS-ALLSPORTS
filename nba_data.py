@@ -122,11 +122,14 @@ def lines(day: str) -> dict:
             h, a = side.get("home"), side.get("away")
             if not (h and a):
                 continue
+            start = comp.get("date") or ev.get("date")
             out[h] = {"opp": a, "home": 1, "spread": spread_home,
-                      "total": float(total) if total is not None else None}
+                      "total": float(total) if total is not None else None,
+                      "start": start}
             out[a] = {"opp": h, "home": 0,
                       "spread": -spread_home if spread_home is not None else None,
-                      "total": float(total) if total is not None else None}
+                      "total": float(total) if total is not None else None,
+                      "start": start}
         if out:
             os.makedirs(ODDS_CACHE, exist_ok=True)
             json.dump({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),

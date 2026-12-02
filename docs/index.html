@@ -414,8 +414,10 @@ $("ctier").oninput = () => {
 
 function applyAuto() {
   const on = $("auto").checked;
-  ["sort", "expo", "ownmin", "ownmax", "stk", "stk2", "stkby", "mpt"].forEach(id => $(id).disabled = on);
+  // Auto owns every lineup setting; only entry count and contest stay yours.
+  ["sort", "expo", "ownmin", "ownmax", "stk", "stk2", "stkby", "stkteam", "mpt", "late", "scenonly"].forEach(id => $(id).disabled = on);
   if (!on || !SLATE) { $("autoinfo").textContent = ""; return; }
+  $("scenonly").checked = false; $("stkteam").value = ""; $("late").value = "1";
   const N = Math.max(1, +$("n").value || 1);
   const pool = SLATE.lineups || [];
   const hasSim = pool.some(L => L.top1 != null), hasPort = pool.some(L => L.port != null);

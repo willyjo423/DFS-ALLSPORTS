@@ -459,7 +459,7 @@ function applyAuto() {
   $("sort").value = sort;
   const label = {roi: "simulated ROI", roilow: "lowest simulated ROI", port: "best set (the set that wins the most simulated nights)", varied: "best set with varied goalies and stacks (max 30% of entries on any goalie or stack; 19-slate replay)", portvaried: "first-place set with varied goalies and stacks (max 30% on any goalie or stack; 16-slate replay)", top1: "top-1% rate", top01: "top-0.1% rate", cash: "cash rate", proj: "projection", ceil: "ceiling"};
   why.push(!hasSim ? "no simulated lineups on this slate → sorted by projection" :
-    `${N} ${N === 1 ? "entry" : "entries"} in a ${TIER_NAME[tier]} → ${label[sort] || sort}` + (rule ? ` (backtest: ${rule.evidence})`
+    `${N} ${N === 1 ? "entry" : "entries"} in a ${TIER_NAME[tier]} → ${label[sort] || sort}` + (fpAny ? (SLATE.sport === "nba" ? " (replay of 13 NBA nights: top-1% lineup on 69% of nights at 20 entries vs 46% for top-1% sort)" : " (replay of 16 NHL slates: best lineup 93rd pct at 10 entries, 98th at 20)") : rule ? ` (backtest: ${rule.evidence})`
       : " (standard default — not enough backtested slates for this sport yet)"));
   // exposure
   const expo = fpAny ? 100 : rule ? Math.round(rule.expo * 100) : N <= 4 ? 100 : N <= 10 ? 60 : N <= 20 ? 50 : 40;
@@ -505,7 +505,7 @@ function applyAuto() {
   }
   // How much to trust this: nights behind the rule, and 1-3 entries learn
   // from very few top-1% finishes, so the sorts are hard to tell apart there.
-  const nights = +((((rule || {}).evidence || "").match(/(\d+) nights/) || [])[1] || 0);
+  const nights = fpAny ? (SLATE.sport === "nba" ? 13 : 16) : +((((rule || {}).evidence || "").match(/(\d+) nights/) || [])[1] || 0);
   const lv = ["weak", "medium", "strong"];
   let li = nights >= 300 ? 2 : nights >= 80 ? 1 : 0;
   if (N <= 3) li = Math.max(0, li - 1);

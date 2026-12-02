@@ -624,11 +624,11 @@ function drawLineups() {
   const by = $("stkby").value;
   const mpt = SPORT === "nhl" ? +$("mpt").value : 0;
   // Players in the last games (NBA): the latest tip time on the slate, and
-  // every game starting within 30 minutes of it.
+  // any other game tipping at that same time (within 5 minutes).
   const starts = SLATE.players.map(p => p.start ? Date.parse(p.start) : NaN);
   const lastTip = Math.max(...starts.filter(x => !isNaN(x)));
   const lateN = (SPORT === "nba" || SPORT === "nhl") && isFinite(lastTip) && new Set(starts.filter(x => !isNaN(x))).size > 1 ? +$("late").value : 0;
-  const isLate = i => starts[i] >= lastTip - 30 * 60e3;
+  const isLate = i => starts[i] >= lastTip - 5 * 60e3;
   // Lineups without stored stacks (college): count teams on the fly, once.
   const teamCounts = L => L._tc || (L._tc = Object.entries(L.p.reduce((m, i) => {
     const t = SLATE.players[i].team; m[t] = (m[t] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]));

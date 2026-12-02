@@ -77,6 +77,8 @@ GAME_GOALIES = [f"{MP}/playerData/careers/gameByGame/regular/goalies/{{pid}}.csv
 DK_CONTESTS = "https://www.draftkings.com/lobby/getcontests?sport=NHL"
 DK_DRAFTABLES = ("https://api.draftkings.com/draftgroups/v1/draftgroups/"
                  "{dg}/draftables?format=json")
+DK_SALARY_CSV = ("https://www.draftkings.com/lineup/getavailableplayerscsv"
+                 "?contestTypeId={ct}&draftGroupId={dg}")
 DK_PLAYERS = ("https://www.draftkings.com/lineup/getavailableplayers"
               "?draftGroupId={dg}")
 
@@ -553,7 +555,8 @@ def _did(df: pd.DataFrame, col: str) -> pd.Series:
                     "export will fall back to player ids, which DK rejects", col)
         return pd.Series([""] * len(df), index=df.index)
     v = pd.to_numeric(df[col], errors="coerce")
-    return v.map(lambda x: "" if pd.isna(x) else str(int(x)))
+    # The lobby feed fills "did" with 0; a 0 is no id.
+    return v.map(lambda x: "" if pd.isna(x) or x <= 0 else str(int(x)))
 
 
 def board(draft_group: int) -> pd.DataFrame:
@@ -688,6 +691,24 @@ def probe(season: int = 2025, draft_group: int | None = None) -> int:
         print(f"  (using draft group {dg})")
         return _draft_rows(int(dg))[0]
     show("DRAFTKINGS draftables, raw rows", dk_rows)
+
+    def salaries_csv():
+        dg = draft_group or int(slates()["draft_group"].iloc[0])
+        payload = _get(DK_CONTESTS, as_json=True)
+        g = next((x for x in payload.get("DraftGroups") or []
+                  if x.get("DraftGroupId") == int(dg)), {})
+        print("  draft group keys:", {k: v for k, v in g.items()
+                                      if "Type" in k or "Id" in k})
+        ct = g.get("ContestTypeId")
+        for url in [DK_SALARY_CSV.format(dg=dg, ct=ct),
+                    DK_SALARY_CSV.replace("contestTypeId={ct}&", "").format(dg=dg)]:
+            try:
+                raw = _get(url).decode("utf-8", "replace")
+                print("  OK", url, "\n   ", "\n    ".join(raw.splitlines()[:3]))
+            except Exception as exc:                       # noqa: BLE001
+                print("  FAILED", url, type(exc).__name__, str(exc)[:80])
+        return []
+    show("DRAFTKINGS salary CSV", salaries_csv)
     return 0
 
 

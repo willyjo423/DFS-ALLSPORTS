@@ -244,7 +244,7 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         ln = lines.get(r.team) or {}
         players.append({
             "name": r.name, "pos": r.position, "elig": r.elig, "team": r.team,
-            "opp": r.opponent, "pid": str(r.dk_player_id),
+            "opp": r.opponent, "pid": str(r.dk_player_id), "did": (str(getattr(r, "dk_draftable_id", "") or "") or None),
             "game": "@".join(sorted([r.team, r.opponent])),
             "start": ln.get("start"),
             "salary": int(r.salary),

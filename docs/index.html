@@ -795,14 +795,18 @@ function slotOrder(idx) {
   return out;
 }
 
-function exportRows() {
+// ids=true is the DraftKings upload: the slot header, then the slate's
+// draftable id (the "ID" column of DKSalaries.csv) in each cell. DK's
+// permanent player id (pid) is a different number and DK rejects it.
+function exportRows(ids) {
   const P = SLATE.players, slots = SLATE.roster.slots;
   return [slots, ...PICKED.map(L => slotOrder(L.p).map(([, i]) =>
-    P[i].pid ? `${P[i].name} (${P[i].pid})` : P[i].name))];
+    ids && P[i].did ? String(P[i].did) : P[i].did ? `${P[i].name} (${P[i].did})` : P[i].name))];
 }
 $("csv").onclick = () => {
   if (!PICKED.length) return;
-  const csv = exportRows().map(r => r.map(c => /[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n");
+  if (!SLATE.players.some(p => p.did)) { alert("This slate was published before the DraftKings upload ids were added. It will have them after the next refresh (or rebuild it now)."); return; }
+  const csv = exportRows(true).map(r => r.map(c => /[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
   a.download = `${SLATE.sport}-dk-${SLATE.draft_group}-lineups.csv`; a.click();

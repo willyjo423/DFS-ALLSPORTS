@@ -432,6 +432,7 @@ def slate_players(pool: pd.DataFrame, quantiles: list[float],
             # DraftKings id, so the page can export an upload file.
             "pid": (None if pd.isna(r.get("dk_player_id"))
                     else str(r.get("dk_player_id")).replace(".0", "")),
+            "did": (str(r.get("dk_draftable_id") or "") or None),
             # CANONICAL, so one game produces ONE label. Built as
             # "{opponent} v {team}" this was directional: a Vancouver player
             # gave "EDM v VAN" and an Edmonton player "VAN v EDM", so the

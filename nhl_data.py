@@ -546,6 +546,16 @@ API = {"id": "playerId", "name": "displayName", "salary": "salary",
        "disabled": "isDisabled"}
 
 
+def _did(df: pd.DataFrame, col: str) -> pd.Series:
+    """Draftable id as text, or empty strings if the feed lacks it."""
+    if col not in df.columns:
+        log.warning("draft group rows have no %r column - the page's DK upload "
+                    "export will fall back to player ids, which DK rejects", col)
+        return pd.Series([""] * len(df), index=df.index)
+    v = pd.to_numeric(df[col], errors="coerce")
+    return v.map(lambda x: "" if pd.isna(x) else str(int(x)))
+
+
 def board(draft_group: int) -> pd.DataFrame:
     """Who is on the slate and what they cost, one row per player."""
     rows, dialect = _draft_rows(draft_group)
@@ -567,6 +577,10 @@ def board(draft_group: int) -> pd.DataFrame:
                          .astype(str).str.upper())
         out = pd.DataFrame({
             "dk_player_id": need(df, k["id"], "player id").astype(str),
+            # Slate-specific id: the one DraftKings' lineup upload and its
+            # DKSalaries.csv "ID" column use. pid is the permanent player id
+            # and an upload of pids matches no one.
+            "dk_draftable_id": _did(df, "did"),
             "name": name,
             "salary": pd.to_numeric(need(df, k["salary"], "salary"),
                                     errors="coerce"),
@@ -583,6 +597,10 @@ def board(draft_group: int) -> pd.DataFrame:
         k = API
         out = pd.DataFrame({
             "dk_player_id": need(df, k["id"], "player id").astype(str),
+            # Slate-specific id: the one DraftKings' lineup upload and its
+            # DKSalaries.csv "ID" column use. pid is the permanent player id
+            # and an upload of pids matches no one.
+            "dk_draftable_id": _did(df, "draftableId"),
             "name": need(df, k["name"], "name").astype(str),
             "salary": pd.to_numeric(need(df, k["salary"], "salary"),
                                     errors="coerce"),

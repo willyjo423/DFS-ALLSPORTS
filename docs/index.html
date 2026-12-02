@@ -640,6 +640,8 @@ function drawLineups() {
     (!s1 || (G(L)[0] || [, 0])[1] >= s1) &&
     (!s2 || (G(L)[1] || [, 0])[1] >= s2) &&
     (!st || G(L).some(([k, c]) => (k === st || k.startsWith(st + "-")) && c >= Math.max(s1, 2))) &&
+    // NHL goalie x stack grid lineups only for 10+ entries (14-slate replay).
+    !(N < 10 && String(L.src || "").startsWith("grid ")) &&
     [...LOCK].every(i => L.p.includes(i)) &&
     !L.p.some(i => EXCL.has(i)) &&
     ($("scenonly").checked ? L.src === "scenario"

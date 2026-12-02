@@ -602,8 +602,13 @@ def safe_build(payload: dict) -> list[dict]:
     """For the publishers: a pool, or an empty list and a log line. A pool
     failure must never cost the slate itself."""
     try:
+        # NHL: add the goalie x stack grid (replay of 14 slates, 2026-12-01:
+        # with 10 entries the picked set finished higher on 10 of 14 and its
+        # best lineup 93rd vs 89th percentile; the page leaves grid lineups
+        # out below 10 entries, where they did not help).
         return build(payload["players"], payload["roster"],
-                     int(payload.get("field_size") or 100_000))
+                     int(payload.get("field_size") or 100_000),
+                     grid=payload.get("sport") == "nhl")
     except Exception as exc:                                   # noqa: BLE001
         log.warning("lineup pool for draft group %s failed (%s) - slate "
                     "published without one", payload.get("draft_group"), exc)

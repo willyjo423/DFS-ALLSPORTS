@@ -801,11 +801,13 @@ function slotOrder(idx) {
 function exportRows(ids) {
   const P = SLATE.players, slots = SLATE.roster.slots;
   return [slots, ...PICKED.map(L => slotOrder(L.p).map(([, i]) =>
-    ids && P[i].did ? String(P[i].did) : P[i].did ? `${P[i].name} (${P[i].did})` : P[i].name))];
+    ids ? String(P[i].did) : P[i].did && P[i].did !== "0" ? `${P[i].name} (${P[i].did})` : P[i].name))];
 }
 $("csv").onclick = () => {
   if (!PICKED.length) return;
-  if (!SLATE.players.some(p => p.did)) { alert("This slate was published before the DraftKings upload ids were added. It will have them after the next refresh (or rebuild it now)."); return; }
+  const okId = p => p.did && p.did !== "0";
+  const miss = [...new Set(PICKED.flatMap(L => L.p).filter(i => !okId(SLATE.players[i])).map(i => SLATE.players[i].name))];
+  if (miss.length) { alert("DraftKings upload ids are missing for: " + miss.slice(0, 8).join(", ") + (miss.length > 8 ? " ..." : "") + ". The next slate refresh adds them; until then this file would be rejected, so it was not downloaded."); return; }
   const csv = exportRows(true).map(r => r.map(c => /[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));

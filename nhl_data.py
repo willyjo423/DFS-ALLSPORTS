@@ -559,6 +559,38 @@ def _did(df: pd.DataFrame, col: str) -> pd.Series:
     return v.map(lambda x: "" if pd.isna(x) or x <= 0 else str(int(x)))
 
 
+def _attach_salary_csv_ids(out: pd.DataFrame, draft_group: int) -> pd.DataFrame:
+    """Fill dk_draftable_id from DK's public DKSalaries.csv download.
+
+    The lobby feed's "did" is always 0 and the draftables API refuses GitHub's
+    runners, so this file is where the upload id comes from. It carries no
+    permanent player id, so rows are matched on name + team + salary, then on
+    name + team; a player matched to more than one id gets none.
+    """
+    import io
+    raw = _get(DK_SALARY_CSV.replace("contestTypeId={ct}&", "").format(dg=draft_group))
+    csv = pd.read_csv(io.BytesIO(raw), dtype=str)
+    csv = csv[["Name", "ID", "TeamAbbrev", "Salary"]].dropna(subset=["ID"])
+    csv["norm"] = csv["Name"].map(normalise)
+    csv["team"] = csv["TeamAbbrev"].astype(str).str.upper().str.strip()
+    csv["salary"] = pd.to_numeric(csv["Salary"], errors="coerce")
+    csv = csv.drop_duplicates(["norm", "team", "salary", "ID"])
+    def uniq(keys):
+        g = csv.groupby(keys)["ID"].agg(lambda v: v.iloc[0] if v.nunique() == 1 else "")
+        return g.to_dict()
+    k3, k2 = uniq(["norm", "team", "salary"]), uniq(["norm", "team"])
+    ids = []
+    for n, t, sal, cur in zip(out["norm"], out["team"].astype(str).str.upper(),
+                              out["salary"], out["dk_draftable_id"].astype(str)):
+        ids.append(cur or k3.get((n, t, sal)) or k2.get((n, t)) or "")
+    out = out.copy()
+    out["dk_draftable_id"] = ids
+    miss = out.loc[out["dk_draftable_id"] == "", "name"].tolist()
+    log.info("salary CSV: upload ids for %d of %d players%s", len(out) - len(miss),
+             len(out), f" (missing: {', '.join(miss[:8])})" if miss else "")
+    return out
+
+
 def board(draft_group: int) -> pd.DataFrame:
     """Who is on the slate and what they cost, one row per player."""
     rows, dialect = _draft_rows(draft_group)
@@ -644,6 +676,12 @@ def board(draft_group: int) -> pd.DataFrame:
         out = out[~out["disabled"]]
 
     out["norm"] = out["name"].map(normalise)
+    if not (out["dk_draftable_id"].astype(str) != "").all():
+        try:
+            out = _attach_salary_csv_ids(out, draft_group)
+        except Exception as exc:                               # noqa: BLE001
+            log.warning("salary CSV ids unavailable (%s); the page's DK upload "
+                        "export is off for this slate", str(exc)[:80])
     log.info("draft group %s (%s): %d players, %d teams, salaries $%s-$%s",
              draft_group, dialect, len(out), out["team"].nunique(),
              f"{int(out['salary'].min()):,}", f"{int(out['salary'].max()):,}")
@@ -707,7 +745,7 @@ def probe(season: int = 2025, draft_group: int | None = None) -> int:
                 print("  OK", url, "\n   ", "\n    ".join(raw.splitlines()[:3]))
             except Exception as exc:                       # noqa: BLE001
                 print("  FAILED", url, type(exc).__name__, str(exc)[:80])
-        return []
+        return [{"done": True}]
     show("DRAFTKINGS salary CSV", salaries_csv)
     return 0
 

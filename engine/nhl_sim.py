@@ -247,6 +247,7 @@ def rank_pool(payload: dict, sims: int = 30000, field: int = 5000, seed: int = 1
     ls = S[:, P].sum(axis=2)
     for k, L in enumerate(pool):
         L["top1"] = round(float((ls[:, k] > q99).mean() * 100), 2)
+        L["top01"] = round(float((ls[:, k] > q999).mean() * 100), 3)
         L["top10"] = round(float((ls[:, k] > q90).mean() * 100), 1)
         L["cash"] = round(float((ls[:, k] > q55).mean() * 100), 1)
     payload["sim"] = {"sims": sims, "field": int(len(Fd))}

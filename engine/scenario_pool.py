@@ -49,7 +49,7 @@ MAX_SECONDS = 240     # per slate, so a publish run never times out on them
 # went from 81st to 4th of 583 on 12/01 and was never worse; the 150 set won
 # both 11/30 contests (was 3rd and 1st) and went 149th -> 89th of 14,151 on
 # 11/20. Fewer slates are solved if the time budget runs out.
-NBA_FAST_N = 3000
+NBA_FAST_N = 0       # off: 2026-12-03 CI run passed 60 min (see below); 3000 when fixed
 NBA_FAST_SECONDS = 540
 
 

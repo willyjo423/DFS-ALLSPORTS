@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T17:36:35+00:00",
+ "updated_at": "2026-12-03T18:05:39+00:00",
  "slates": [
   {
    "sport": "cfb",
@@ -45,9 +45,25 @@
    "sport": "nhl",
    "site": "dk",
    "kind": "classic",
-   "label": "6 teams \u00b7 7:30pm",
-   "file": "data/nhl_dk_classic_157522.json",
-   "locks": "2026-12-03T00:30:00+00:00"
+   "label": "24 teams \u00b7 7:00pm",
+   "file": "data/nhl_dk_classic_157668.json",
+   "locks": "2026-12-04T00:00:00+00:00"
+  },
+  {
+   "sport": "nhl",
+   "site": "dk",
+   "kind": "classic",
+   "label": "6 teams \u00b7 8:00pm \u00b7 (Turbo)",
+   "file": "data/nhl_dk_classic_157673.json",
+   "locks": "2026-12-04T01:00:00+00:00"
+  },
+  {
+   "sport": "nhl",
+   "site": "dk",
+   "kind": "classic",
+   "label": "6 teams \u00b7 10:00pm \u00b7 (Late)",
+   "file": "data/nhl_dk_classic_157674.json",
+   "locks": "2026-12-04T03:00:00+00:00"
   }
  ]
 }

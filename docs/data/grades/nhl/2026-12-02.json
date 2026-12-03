@@ -4,53 +4,63 @@
  "slate": "6 teams \u00b7 7:30pm",
  "draft_group": 157522,
  "players": 141,
- "graded": 76,
- "mae_final": 4.081,
+ "graded": 116,
+ "mae_final": 4.29,
  "props": {
-  "n": 48,
-  "mae_model": 4.188,
-  "mae_props": 4.445,
-  "mae_final": 4.524,
-  "sxy": 17.7089,
-  "sxx": 94.47639999999998,
-  "weight": 0.187
+  "n": 68,
+  "mae_model": 4.623,
+  "mae_props": 4.826,
+  "mae_final": 4.875,
+  "sxy": 20.299899999999955,
+  "sxx": 139.16109999999995,
+  "weight": 0.146
  },
  "pool": {
   "n": 900,
-  "avg": 46.4,
-  "best": 94.7,
+  "avg": 76.5,
+  "best": 150.2,
   "top5_cash": [
-   35.5,
-   49.3,
-   45.7,
-   52.8,
-   50.0
+   71.0,
+   59.2,
+   59.7,
+   84.2,
+   64.0
   ],
   "top5_top1": [
-   42.7,
+   113.3,
    70.1,
-   88.8,
-   45.1,
-   81.0
+   119.6,
+   110.5,
+   93.3
   ],
-  "hindsight": 123.7
+  "hindsight": 167.3
  },
  "hindsight_lineup": [
-  "Jake Guentzel",
+  "Kyle Connor",
   "Andrei Vasilevskiy",
-  "Sidney Crosby",
+  "Clayton Keller",
   "Evgeni Malkin",
-  "Bryan Rust",
   "Erik Karlsson",
+  "Vincent Trocheck",
   "Ben Kindel",
-  "Jake Neighbours",
-  "Colton Parayko"
+  "Dylan Samberg",
+  "Adam Lowry"
  ],
  "ceil_rows": [
+  [
+   33.04,
+   44.94,
+   9.9
+  ],
   [
    32.9,
    43.57,
    9.3
+  ],
+  [
+   28.51,
+   40.82,
+   3.0
   ],
   [
    30.36,
@@ -58,9 +68,19 @@
    3.0
   ],
   [
+   31.01,
+   39.52,
+   21.5
+  ],
+  [
    29.29,
    39.37,
    2.8
+  ],
+  [
+   30.42,
+   38.89,
+   12.3
   ],
   [
    27.89,
@@ -93,9 +113,19 @@
    9.5
   ],
   [
+   29.94,
+   36.67,
+   6.0
+  ],
+  [
    22.66,
    28.03,
    12.0
+  ],
+  [
+   21.82,
+   33.02,
+   8.6
   ],
   [
    22.41,
@@ -106,6 +136,11 @@
    24.09,
    34.37,
    6.5
+  ],
+  [
+   26.4,
+   34.79,
+   4.3
   ],
   [
    30.7,
@@ -123,9 +158,19 @@
    9.3
   ],
   [
+   27.29,
+   35.09,
+   30.8
+  ],
+  [
    31.69,
    40.09,
    10.8
+  ],
+  [
+   26.4,
+   31.78,
+   15.5
   ],
   [
    18.98,
@@ -158,6 +203,16 @@
    4.5
   ],
   [
+   24.36,
+   7.59,
+   4.1
+  ],
+  [
+   20.63,
+   25.49,
+   7.8
+  ],
+  [
    21.76,
    24.17,
    6.0
@@ -173,9 +228,19 @@
    4.5
   ],
   [
+   15.73,
+   21.31,
+   14.3
+  ],
+  [
    26.46,
    29.39,
    5.6
+  ],
+  [
+   21.7,
+   25.18,
+   6.5
   ],
   [
    19.01,
@@ -238,6 +303,11 @@
    1.5
   ],
   [
+   16.05,
+   19.47,
+   21.3
+  ],
+  [
    20.35,
    22.17,
    2.8
@@ -266,6 +336,26 @@
    18.9,
    21.15,
    2.6
+  ],
+  [
+   17.02,
+   19.72,
+   9.5
+  ],
+  [
+   19.31,
+   20.23,
+   15.0
+  ],
+  [
+   21.27,
+   20.04,
+   5.0
+  ],
+  [
+   15.97,
+   18.71,
+   6.0
   ]
  ],
  "role_misses": [
@@ -292,6 +382,67 @@
    "kind": "warned",
    "line": "L1",
    "news": "not in tonight's lines"
+  },
+  {
+   "name": "Brayden Yager",
+   "team": "WPG",
+   "pos": "C",
+   "salary": 2500,
+   "proj": 4.31,
+   "act": 9.5,
+   "reason": "ice time cut",
+   "role_proj": 12.03,
+   "role_act": 6.166666666666667,
+   "lineups": 14,
+   "of": 900,
+   "top13": 0,
+   "own": 0.0204,
+   "signals": [],
+   "kind": "blind",
+   "line": "L4",
+   "news": null
+  },
+  {
+   "name": "Daniil But",
+   "team": "UTA",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 4.86,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 11.46,
+   "role_act": 0.0,
+   "lineups": 13,
+   "of": 900,
+   "top13": 0,
+   "own": 0.02043,
+   "signals": [
+    "doubtful tag"
+   ],
+   "kind": "warned",
+   "line": "L3",
+   "news": null
+  },
+  {
+   "name": "Gregor Biber",
+   "team": "UTA",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 4.62,
+   "act": 8.0,
+   "reason": "ice time cut",
+   "role_proj": 15.54,
+   "role_act": 4.516666666666667,
+   "lineups": 11,
+   "of": 900,
+   "top13": 0,
+   "own": 0.01539,
+   "signals": [
+    "3 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": "D3",
+   "news": null
   },
   {
    "name": "Lucas Mercuri",
@@ -444,6 +595,29 @@
    "news": "not in tonight's lines"
   },
   {
+   "name": "Haydn Fleury",
+   "team": "WPG",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 1.21,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 14.7,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 900,
+   "top13": 0,
+   "own": 0.00386,
+   "signals": [
+    "chance to play 25%",
+    "news: not in",
+    "5 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  },
+  {
    "name": "Otto Stenberg",
    "team": "STL",
    "pos": "W",
@@ -465,6 +639,48 @@
    "kind": "warned",
    "line": "L3",
    "news": "not in tonight's lines"
+  },
+  {
+   "name": "Ben McCartney",
+   "team": "UTA",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 1.34,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 11.37,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 900,
+   "top13": 0,
+   "own": 0.00156,
+   "signals": [
+    "chance to play 25%",
+    "news: not in",
+    "3 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  },
+  {
+   "name": "Liam O'Brien",
+   "team": "UTA",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 3.73,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 10.38,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 900,
+   "top13": 0,
+   "own": 0.00846,
+   "signals": [],
+   "kind": "blind",
+   "line": "L4",
+   "news": null
   },
   {
    "name": "Justin Brazeau",
@@ -525,6 +741,25 @@
    "of": 900,
    "top13": 0,
    "own": 0.01174,
+   "signals": [],
+   "kind": "blind",
+   "line": "L4",
+   "news": null
+  },
+  {
+   "name": "Tyrel Bauer",
+   "team": "WPG",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 2.71,
+   "act": 0.0,
+   "reason": "ice time cut",
+   "role_proj": 10.51,
+   "role_act": 3.4833333333333334,
+   "lineups": 1,
+   "of": 900,
+   "top13": 0,
+   "own": 0.0069,
    "signals": [],
    "kind": "blind",
    "line": "L4",
@@ -662,41 +897,41 @@
    2.8
   ],
   [
+   "Mark Scheifele",
+   11.4,
+   3.0
+  ],
+  [
    "Robert Thomas",
    10.1,
    2.6
-  ],
-  [
-   "Charle-Edouard D'Astous",
-   8.3,
-   1.3
   ]
  ],
  "biggest_overs": [
+  [
+   "Vincent Trocheck",
+   9.3,
+   30.8
+  ],
   [
    "Ben Kindel",
    7.6,
    26.6
   ],
   [
-   "Andrei Vasilevskiy",
-   10.1,
-   17.9
-  ],
-  [
-   "Colton Parayko",
-   6.6,
-   14.3
-  ],
-  [
-   "Spencer Stastney",
+   "Adam Lowry",
    3.8,
-   11.5
+   21.3
   ],
   [
-   "Lucas Mercuri",
-   4.1,
-   11.5
+   "Alex Iafallo",
+   4.2,
+   15.0
+  ],
+  [
+   "Morgan Barron",
+   4.7,
+   14.3
   ]
  ]
 }

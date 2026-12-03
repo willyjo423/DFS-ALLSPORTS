@@ -1797,6 +1797,67 @@
     "news": "not in tonight's lines"
    },
    {
+    "name": "Brayden Yager",
+    "team": "WPG",
+    "pos": "C",
+    "salary": 2500,
+    "proj": 4.31,
+    "act": 9.5,
+    "reason": "ice time cut",
+    "role_proj": 12.03,
+    "role_act": 6.166666666666667,
+    "lineups": 14,
+    "of": 900,
+    "top13": 0,
+    "own": 0.0204,
+    "signals": [],
+    "kind": "blind",
+    "line": "L4",
+    "news": null
+   },
+   {
+    "name": "Daniil But",
+    "team": "UTA",
+    "pos": "W",
+    "salary": 2500,
+    "proj": 4.86,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 11.46,
+    "role_act": 0.0,
+    "lineups": 13,
+    "of": 900,
+    "top13": 0,
+    "own": 0.02043,
+    "signals": [
+     "doubtful tag"
+    ],
+    "kind": "warned",
+    "line": "L3",
+    "news": null
+   },
+   {
+    "name": "Gregor Biber",
+    "team": "UTA",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 4.62,
+    "act": 8.0,
+    "reason": "ice time cut",
+    "role_proj": 15.54,
+    "role_act": 4.516666666666667,
+    "lineups": 11,
+    "of": 900,
+    "top13": 0,
+    "own": 0.01539,
+    "signals": [
+     "3 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": "D3",
+    "news": null
+   },
+   {
     "name": "Lucas Mercuri",
     "team": "TBL",
     "pos": "C",
@@ -1947,6 +2008,29 @@
     "news": "not in tonight's lines"
    },
    {
+    "name": "Haydn Fleury",
+    "team": "WPG",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 1.21,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 14.7,
+    "role_act": 0.0,
+    "lineups": 3,
+    "of": 900,
+    "top13": 0,
+    "own": 0.00386,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "5 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "not in tonight's lines"
+   },
+   {
     "name": "Otto Stenberg",
     "team": "STL",
     "pos": "W",
@@ -1968,6 +2052,48 @@
     "kind": "warned",
     "line": "L3",
     "news": "not in tonight's lines"
+   },
+   {
+    "name": "Ben McCartney",
+    "team": "UTA",
+    "pos": "W",
+    "salary": 2500,
+    "proj": 1.34,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 11.37,
+    "role_act": 0.0,
+    "lineups": 3,
+    "of": 900,
+    "top13": 0,
+    "own": 0.00156,
+    "signals": [
+     "chance to play 25%",
+     "news: not in",
+     "3 games in 30 days"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "not in tonight's lines"
+   },
+   {
+    "name": "Liam O'Brien",
+    "team": "UTA",
+    "pos": "W",
+    "salary": 2500,
+    "proj": 3.73,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 10.38,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 900,
+    "top13": 0,
+    "own": 0.00846,
+    "signals": [],
+    "kind": "blind",
+    "line": "L4",
+    "news": null
    },
    {
     "name": "Justin Brazeau",
@@ -2028,6 +2154,25 @@
     "of": 900,
     "top13": 0,
     "own": 0.01174,
+    "signals": [],
+    "kind": "blind",
+    "line": "L4",
+    "news": null
+   },
+   {
+    "name": "Tyrel Bauer",
+    "team": "WPG",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 2.71,
+    "act": 0.0,
+    "reason": "ice time cut",
+    "role_proj": 10.51,
+    "role_act": 3.4833333333333334,
+    "lineups": 1,
+    "of": 900,
+    "top13": 0,
+    "own": 0.0069,
     "signals": [],
     "kind": "blind",
     "line": "L4",
@@ -2151,21 +2296,21 @@
  },
  "summary": {
   "nights": 13,
-  "misses_in_lineups": 100,
-  "blind": 37,
-  "warned": 63,
+  "misses_in_lineups": 107,
+  "blind": 40,
+  "warned": 67,
   "by_reason": {
-   "scratched": 67,
-   "ice time cut": 25,
+   "scratched": 71,
+   "ice time cut": 28,
    "goalie did not start": 8
   },
   "warning_ignored": {
-   "chance": 57,
-   "news: not in": 50,
-   "doubtful tag": 9,
-   "5 games in 30 days": 9,
+   "chance": 59,
+   "news: not in": 52,
+   "doubtful tag": 10,
+   "5 games in 30 days": 10,
    "4 games in 30 days": 9,
-   "3 games in 30 days": 7,
+   "3 games in 30 days": 9,
    "1 games in 30 days": 7,
    "2 games in 30 days": 7,
    "0 games in 30 days": 5,
@@ -2186,10 +2331,10 @@
    "PIT",
    "BOS",
    "STL",
+   "UTA",
    "LAK",
    "ANA",
-   "SEA",
-   "SJS"
+   "SEA"
   ]
  }
 }

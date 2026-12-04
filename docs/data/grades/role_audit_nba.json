@@ -1030,20 +1030,195 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-03": [
+   {
+    "name": "Alexandre Sarr",
+    "team": "WAS",
+    "pos": "C",
+    "salary": 5100,
+    "proj": 23.85,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 23.1,
+    "role_act": 0.0,
+    "lineups": 91,
+    "of": 342,
+    "top13": 2,
+    "own": 0.09981,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected)"
+   },
+   {
+    "name": "Isaiah Collier",
+    "team": "UTA",
+    "pos": "PG",
+    "salary": 3800,
+    "proj": 12.15,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 14.0,
+    "role_act": 0.0,
+    "lineups": 8,
+    "of": 342,
+    "top13": 0,
+    "own": 0.01014,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Mario Hezonja",
+    "team": "CLE",
+    "pos": "SF/PF",
+    "salary": 3600,
+    "proj": 10.62,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 13.1,
+    "role_act": 0.0,
+    "lineups": 8,
+    "of": 342,
+    "top13": 0,
+    "own": 0.00664,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Khris Middleton",
+    "team": "WAS",
+    "pos": "SF/PF",
+    "salary": 3100,
+    "proj": 8.37,
+    "act": 2.25,
+    "reason": "minutes cut",
+    "role_proj": 14.9,
+    "role_act": 3.0,
+    "lineups": 5,
+    "of": 342,
+    "top13": 0,
+    "own": 0.00445,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Simone Fontecchio",
+    "team": "MIA",
+    "pos": "SF/PF",
+    "salary": 3000,
+    "proj": 6.98,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.2,
+    "role_act": 0.0,
+    "lineups": 4,
+    "of": 342,
+    "top13": 0,
+    "own": 0.0017,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Mo Bamba",
+    "team": "UTA",
+    "pos": "C",
+    "salary": 4200,
+    "proj": 13.08,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 15.2,
+    "role_act": 0.0,
+    "lineups": 3,
+    "of": 342,
+    "top13": 0,
+    "own": 0.00889,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Jaylin Sellers",
+    "team": "CHI",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 7.48,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.0,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 342,
+    "top13": 0,
+    "own": 0.00236,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Bub Carrington",
+    "team": "WAS",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 6.16,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 10.0,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 342,
+    "top13": 0,
+    "own": 0.00144,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 14,
-  "misses_in_lineups": 48,
-  "blind": 13,
-  "warned": 35,
+  "nights": 15,
+  "misses_in_lineups": 56,
+  "blind": 14,
+  "warned": 42,
   "by_reason": {
-   "did not play": 37,
-   "minutes cut": 11
+   "did not play": 44,
+   "minutes cut": 12
   },
   "warning_ignored": {
-   "no props posted": 33,
-   "chance": 20,
+   "no props posted": 40,
+   "chance": 27,
    "doubtful tag": 3,
    "news: day-to-day": 2
   },
@@ -1055,12 +1230,13 @@
    "Nique Clifford",
    "Jay Huff",
    "Devin Carter",
+   "Khris Middleton",
    "Ben Saraf",
    "Jevon Carter"
   ],
   "repeat_teams": [
-   "BKN",
    "WAS",
+   "BKN",
    "DET",
    "IND",
    "TOR",

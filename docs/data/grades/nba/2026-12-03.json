@@ -1,0 +1,464 @@
+{
+ "sport": "nba",
+ "date": "2026-12-03",
+ "slate": "7:30pm \u00b7 504 contests",
+ "draft_group": 157741,
+ "players": 104,
+ "graded": 62,
+ "mae_final": 7.594,
+ "props": {
+  "n": 43,
+  "mae_model": 9.687,
+  "mae_props": 8.25,
+  "mae_final": 8.637,
+  "sxy": 1719.8941999999997,
+  "sxx": 1875.0414999999998,
+  "weight": 0.917
+ },
+ "minutes": {
+  "n": 60,
+  "mae": 4.36,
+  "bias": 2.18
+ },
+ "late_scratches": [
+  "Mo Bamba",
+  "Isaiah Collier",
+  "Mario Hezonja"
+ ],
+ "pool": {
+  "n": 342,
+  "avg": 243.9,
+  "best": 302.5,
+  "top5_cash": [
+   302.5,
+   270.2,
+   250.0,
+   278.5,
+   293.0
+  ],
+  "top5_top1": [
+   265.2,
+   227.8,
+   270.2,
+   245.0,
+   249.5
+  ],
+  "hindsight": 349.2
+ },
+ "hindsight_lineup": [
+  "Scoot Henderson",
+  "Kyshawn George",
+  "Toumani Camara",
+  "Anthony Davis",
+  "Jaxson Hayes",
+  "Tre Johnson",
+  "AJ Dybantsa",
+  "Bam Adebayo"
+ ],
+ "ceil_rows": [
+  [
+   76.83,
+   78.56,
+   53.75
+  ],
+  [
+   60.93,
+   59.1,
+   54.5
+  ],
+  [
+   60.64,
+   59.17,
+   43.5
+  ],
+  [
+   61.41,
+   61.72,
+   51.0
+  ],
+  [
+   58.63,
+   59.68,
+   57.25
+  ],
+  [
+   52.4,
+   50.08,
+   26.25
+  ],
+  [
+   54.7,
+   53.01,
+   36.5
+  ],
+  [
+   53.47,
+   52.15,
+   40.25
+  ],
+  [
+   52.44,
+   52.01,
+   31.25
+  ],
+  [
+   48.09,
+   48.39,
+   42.5
+  ],
+  [
+   50.03,
+   50.05,
+   32.0
+  ],
+  [
+   48.08,
+   48.56,
+   49.5
+  ],
+  [
+   44.76,
+   44.74,
+   21.75
+  ],
+  [
+   48.35,
+   48.32,
+   44.0
+  ],
+  [
+   45.29,
+   43.49,
+   46.5
+  ],
+  [
+   46.59,
+   45.01,
+   44.0
+  ],
+  [
+   41.81,
+   41.68,
+   36.5
+  ],
+  [
+   44.42,
+   42.99,
+   13.5
+  ],
+  [
+   43.76,
+   43.04,
+   29.5
+  ],
+  [
+   47.12,
+   46.73,
+   21.25
+  ],
+  [
+   44.53,
+   44.08,
+   36.0
+  ],
+  [
+   37.74,
+   35.87,
+   40.0
+  ],
+  [
+   37.6,
+   35.74,
+   32.5
+  ],
+  [
+   36.66,
+   36.2,
+   21.5
+  ],
+  [
+   35.04,
+   33.01,
+   35.25
+  ],
+  [
+   36.54,
+   35.89,
+   32.0
+  ],
+  [
+   40.13,
+   38.24,
+   25.0
+  ],
+  [
+   34.96,
+   33.75,
+   25.5
+  ],
+  [
+   32.59,
+   30.72,
+   16.75
+  ],
+  [
+   28.6,
+   27.19,
+   9.25
+  ],
+  [
+   32.42,
+   31.26,
+   5.75
+  ],
+  [
+   29.71,
+   26.93,
+   12.0
+  ],
+  [
+   28.87,
+   27.14,
+   11.5
+  ],
+  [
+   30.61,
+   31.02,
+   11.5
+  ],
+  [
+   28.03,
+   27.9,
+   29.25
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Alexandre Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "salary": 5100,
+   "proj": 23.85,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 23.1,
+   "role_act": 0.0,
+   "lineups": 91,
+   "of": 342,
+   "top13": 2,
+   "own": 0.09981,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (expected)"
+  },
+  {
+   "name": "Isaiah Collier",
+   "team": "UTA",
+   "pos": "PG",
+   "salary": 3800,
+   "proj": 12.15,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 14.0,
+   "role_act": 0.0,
+   "lineups": 8,
+   "of": 342,
+   "top13": 0,
+   "own": 0.01014,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Mario Hezonja",
+   "team": "CLE",
+   "pos": "SF/PF",
+   "salary": 3600,
+   "proj": 10.62,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 13.1,
+   "role_act": 0.0,
+   "lineups": 8,
+   "of": 342,
+   "top13": 0,
+   "own": 0.00664,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Khris Middleton",
+   "team": "WAS",
+   "pos": "SF/PF",
+   "salary": 3100,
+   "proj": 8.37,
+   "act": 2.25,
+   "reason": "minutes cut",
+   "role_proj": 14.9,
+   "role_act": 3.0,
+   "lineups": 5,
+   "of": 342,
+   "top13": 0,
+   "own": 0.00445,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Simone Fontecchio",
+   "team": "MIA",
+   "pos": "SF/PF",
+   "salary": 3000,
+   "proj": 6.98,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 9.2,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 342,
+   "top13": 0,
+   "own": 0.0017,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Mo Bamba",
+   "team": "UTA",
+   "pos": "C",
+   "salary": 4200,
+   "proj": 13.08,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 15.2,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 342,
+   "top13": 0,
+   "own": 0.00889,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Jaylin Sellers",
+   "team": "CHI",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 7.48,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 9.0,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 342,
+   "top13": 0,
+   "own": 0.00236,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Bub Carrington",
+   "team": "WAS",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 6.16,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 10.0,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 342,
+   "top13": 0,
+   "own": 0.00144,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Jusuf Nurkic",
+   30.6,
+   13.5
+  ],
+  [
+   "Pelle Larsson",
+   21.1,
+   5.75
+  ],
+  [
+   "Ja Morant",
+   32.9,
+   21.25
+  ],
+  [
+   "Keyonte George",
+   37.1,
+   26.25
+  ],
+  [
+   "Tyrese Proctor",
+   15.6,
+   5.25
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Jaxson Hayes",
+   19.6,
+   40.5
+  ],
+  [
+   "Tre Johnson",
+   11.0,
+   29.25
+  ],
+  [
+   "James Harden",
+   23.3,
+   40.25
+  ],
+  [
+   "AJ Dybantsa",
+   34.5,
+   49.5
+  ],
+  [
+   "Kyshawn George",
+   31.6,
+   46.5
+  ]
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "sport": "nba",
+ "date": "2026-12-04",
+ "slate": "7:00pm \u00b7 550 contests",
+ "draft_group": 156304,
+ "players": 70,
+ "graded": 37,
+ "mae_final": 8.87,
+ "props": {
+  "n": 28,
+  "mae_model": 10.877,
+  "mae_props": 10.447,
+  "mae_final": 9.64,
+  "sxy": 1725.0885,
+  "sxx": 2904.8064,
+  "weight": 0.594
+ },
+ "minutes": {
+  "n": 36,
+  "mae": 7.03,
+  "bias": 3.36
+ },
+ "pool": {
+  "n": 358,
+  "avg": 251.1,
+  "best": 347.2,
+  "top5_cash": [
+   277.0,
+   269.0,
+   256.0,
+   251.2,
+   265.2
+  ],
+  "top5_top1": [
+   267.8,
+   247.5,
+   211.2,
+   274.5,
+   307.8
+  ],
+  "hindsight": 371.2
+ },
+ "hindsight_lineup": [
+  "De'Aaron Fox",
+  "Dyson Daniels",
+  "Cooper Flagg",
+  "LeBron James",
+  "Joel Embiid",
+  "Aaron Wiggins",
+  "Santi Aldama",
+  "Daniel Gafford"
+ ],
+ "ceil_rows": [
+  [
+   85.31,
+   86.39,
+   57.0
+  ],
+  [
+   65.1,
+   64.5,
+   59.75
+  ],
+  [
+   58.3,
+   58.58,
+   32.0
+  ],
+  [
+   63.36,
+   64.42,
+   41.75
+  ],
+  [
+   60.36,
+   60.63,
+   55.25
+  ],
+  [
+   51.47,
+   50.32,
+   37.75
+  ],
+  [
+   57.31,
+   58.87,
+   43.0
+  ],
+  [
+   53.19,
+   53.69,
+   34.0
+  ],
+  [
+   48.03,
+   48.38,
+   34.5
+  ],
+  [
+   44.85,
+   43.98,
+   40.75
+  ],
+  [
+   51.27,
+   51.15,
+   34.5
+  ],
+  [
+   45.59,
+   46.92,
+   30.25
+  ],
+  [
+   46.92,
+   48.98,
+   21.0
+  ],
+  [
+   38.81,
+   37.48,
+   56.0
+  ],
+  [
+   37.04,
+   35.04,
+   15.0
+  ],
+  [
+   32.34,
+   30.56,
+   24.0
+  ],
+  [
+   30.02,
+   29.21,
+   35.25
+  ],
+  [
+   31.48,
+   29.7,
+   1.25
+  ],
+  [
+   25.33,
+   24.24,
+   5.0
+  ],
+  [
+   27.26,
+   26.85,
+   28.0
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Naji Marshall",
+   "team": "DAL",
+   "pos": "SF/PF",
+   "salary": 4300,
+   "proj": 19.87,
+   "act": 1.25,
+   "reason": "minutes cut",
+   "role_proj": 22.6,
+   "role_act": 5.0,
+   "lineups": 116,
+   "of": 358,
+   "top13": 3,
+   "own": 0.08808,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": null
+  },
+  {
+   "name": "Luguentz Dort",
+   "team": "ATL",
+   "pos": "SF/PF",
+   "salary": 4000,
+   "proj": 17.98,
+   "act": 3.5,
+   "reason": "minutes cut",
+   "role_proj": 22.1,
+   "role_act": 4.0,
+   "lineups": 82,
+   "of": 358,
+   "top13": 2,
+   "own": 0.07217,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "props 19.8 vs model 15.7"
+  },
+  {
+   "name": "Walter Clayton Jr.",
+   "team": "DAL",
+   "pos": "PG/SG",
+   "salary": 3900,
+   "proj": 14.73,
+   "act": 1.5,
+   "reason": "minutes cut",
+   "role_proj": 17.6,
+   "role_act": 5.0,
+   "lineups": 51,
+   "of": 358,
+   "top13": 1,
+   "own": 0.02582,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": null
+  },
+  {
+   "name": "Rayan Rupert",
+   "team": "PHI",
+   "pos": "SG/SF",
+   "salary": 3800,
+   "proj": 9.78,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 13.1,
+   "role_act": 0.0,
+   "lineups": 12,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00618,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Caleb Martin",
+   "team": "DAL",
+   "pos": "SG/SF",
+   "salary": 4000,
+   "proj": 8.63,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 18.2,
+   "role_act": 0.0,
+   "lineups": 8,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00496,
+   "signals": [
+    "chance to play 60%",
+    "doubtful tag",
+    "news: day-to-day",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "day-to-day"
+  },
+  {
+   "name": "RayJ Dennis",
+   "team": "ATL",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 5.54,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 7.5,
+   "role_act": 0.0,
+   "lineups": 5,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00194,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Jordan McLaughlin",
+   "team": "SAS",
+   "pos": "PG",
+   "salary": 3100,
+   "proj": 6.12,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 9.3,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00195,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Tacko Fall",
+   "team": "PHI",
+   "pos": "C",
+   "salary": 3200,
+   "proj": 5.78,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 7.4,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00155,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Harrison Barnes",
+   "team": "SAS",
+   "pos": "SF/PF",
+   "salary": 3200,
+   "proj": 5.08,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 10.3,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00138,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Tarris Reed Jr.",
+   "team": "SAS",
+   "pos": "C",
+   "salary": 3000,
+   "proj": 5.45,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 6.9,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00161,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Labaron Philon Jr.",
+   "team": "PHI",
+   "pos": "PG/SG",
+   "salary": 3400,
+   "proj": 5.44,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 8.7,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00128,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Caleb Love",
+   "team": "PHI",
+   "pos": "PG/SG",
+   "salary": 3000,
+   "proj": 4.48,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 6.5,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00103,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Jett Howard",
+   "team": "DAL",
+   "pos": "SG",
+   "salary": 3000,
+   "proj": 2.86,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 5.1,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 358,
+   "top13": 0,
+   "own": 0.00065,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Naji Marshall",
+   19.9,
+   1.25
+  ],
+  [
+   "Luguentz Dort",
+   18.0,
+   3.5
+  ],
+  [
+   "Onyeka Okongwu",
+   34.3,
+   21.0
+  ],
+  [
+   "Walter Clayton Jr.",
+   14.7,
+   1.5
+  ],
+  [
+   "Tyrese Maxey",
+   44.2,
+   32.0
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Daniel Gafford",
+   21.5,
+   63.75
+  ],
+  [
+   "De'Aaron Fox",
+   26.6,
+   56.0
+  ],
+  [
+   "Aaron Wiggins",
+   19.0,
+   35.25
+  ],
+  [
+   "Santi Aldama",
+   9.2,
+   23.75
+  ],
+  [
+   "Kingston Flemings",
+   16.6,
+   28.0
+  ]
+ ]
+}

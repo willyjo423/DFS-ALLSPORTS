@@ -1488,27 +1488,116 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-05": [
+   {
+    "name": "Javon Small",
+    "team": "MEM",
+    "pos": "PG",
+    "salary": 4300,
+    "proj": 16.87,
+    "act": 11.25,
+    "reason": "minutes cut",
+    "role_proj": 16.3,
+    "role_act": 8.0,
+    "lineups": 49,
+    "of": 368,
+    "top13": 0,
+    "own": 0.03799,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+7%/min with teammates out"
+   },
+   {
+    "name": "Olivier-Maxence Prosper",
+    "team": "MEM",
+    "pos": "SF/PF",
+    "salary": 3700,
+    "proj": 10.0,
+    "act": 2.0,
+    "reason": "minutes cut",
+    "role_proj": 13.4,
+    "role_act": 6.0,
+    "lineups": 6,
+    "of": 368,
+    "top13": 0,
+    "own": 0.00655,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+7%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "EJ Harkless",
+    "team": "DET",
+    "pos": "PG",
+    "salary": 3500,
+    "proj": 9.21,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 14.1,
+    "role_act": 0.0,
+    "lineups": 4,
+    "of": 368,
+    "top13": 0,
+    "own": 0.00627,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+5%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Mike Conley",
+    "team": "BOS",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 5.71,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 8.4,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 368,
+    "top13": 0,
+    "own": 0.00243,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 16,
-  "misses_in_lineups": 69,
+  "nights": 17,
+  "misses_in_lineups": 73,
   "blind": 16,
-  "warned": 53,
+  "warned": 57,
   "by_reason": {
-   "did not play": 54,
-   "minutes cut": 15
+   "did not play": 56,
+   "minutes cut": 17
   },
   "warning_ignored": {
-   "no props posted": 51,
-   "chance": 37,
+   "no props posted": 55,
+   "chance": 40,
    "doubtful tag": 4,
    "news: day-to-day": 3
   },
   "repeat_players": [
    "Alexandre Sarr",
-   "Rayan Rupert",
    "EJ Harkless",
+   "Rayan Rupert",
    "Chaney Johnson",
    "Nique Clifford",
    "Jay Huff",
@@ -1520,12 +1609,12 @@
   "repeat_teams": [
    "WAS",
    "PHI",
-   "BKN",
    "DET",
+   "BKN",
    "DAL",
    "IND",
-   "SAS",
-   "TOR"
+   "MEM",
+   "SAS"
   ]
  }
 }

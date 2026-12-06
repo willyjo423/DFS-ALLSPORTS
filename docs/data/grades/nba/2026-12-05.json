@@ -1,0 +1,303 @@
+{
+ "sport": "nba",
+ "date": "2026-12-05",
+ "slate": "7:30pm \u00b7 508 contests",
+ "draft_group": 156305,
+ "players": 71,
+ "graded": 47,
+ "mae_final": 6.326,
+ "props": {
+  "n": 31,
+  "mae_model": 8.42,
+  "mae_props": 8.036,
+  "mae_final": 7.365,
+  "sxy": 988.2750999999998,
+  "sxx": 1243.0324999999998,
+  "weight": 0.795
+ },
+ "minutes": {
+  "n": 47,
+  "mae": 5.2,
+  "bias": 0.89
+ },
+ "pool": {
+  "n": 368,
+  "avg": 231.9,
+  "best": 292.8,
+  "top5_cash": [
+   246.8,
+   229.2,
+   236.5,
+   246.5,
+   226.2
+  ],
+  "top5_top1": [
+   244.8,
+   220.5,
+   230.8,
+   223.8,
+   292.8
+  ],
+  "hindsight": 329.0
+ },
+ "hindsight_lineup": [
+  "Derrick White",
+  "Payton Pritchard",
+  "Jordan Walsh",
+  "Deni Avdija",
+  "Isaiah Stewart",
+  "Cam Spencer",
+  "Jayson Tatum",
+  "Ausar Thompson"
+ ],
+ "ceil_rows": [
+  [
+   66.94,
+   67.65,
+   50.0
+  ],
+  [
+   64.28,
+   63.17,
+   44.75
+  ],
+  [
+   49.7,
+   49.83,
+   23.75
+  ],
+  [
+   55.4,
+   52.95,
+   27.5
+  ],
+  [
+   49.68,
+   51.15,
+   33.0
+  ],
+  [
+   49.15,
+   50.19,
+   58.75
+  ],
+  [
+   49.39,
+   49.5,
+   22.5
+  ],
+  [
+   41.51,
+   40.39,
+   36.5
+  ],
+  [
+   48.27,
+   47.79,
+   35.25
+  ],
+  [
+   38.49,
+   38.88,
+   38.5
+  ],
+  [
+   40.9,
+   41.2,
+   30.25
+  ],
+  [
+   38.78,
+   36.17,
+   16.5
+  ],
+  [
+   36.19,
+   32.98,
+   8.25
+  ],
+  [
+   37.94,
+   36.58,
+   42.25
+  ],
+  [
+   37.79,
+   36.57,
+   23.25
+  ],
+  [
+   35.33,
+   35.87,
+   21.5
+  ],
+  [
+   31.44,
+   29.34,
+   21.0
+  ],
+  [
+   34.78,
+   33.93,
+   33.25
+  ],
+  [
+   32.68,
+   30.98,
+   19.75
+  ],
+  [
+   30.46,
+   27.86,
+   10.5
+  ],
+  [
+   29.42,
+   27.04,
+   27.75
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Javon Small",
+   "team": "MEM",
+   "pos": "PG",
+   "salary": 4300,
+   "proj": 16.87,
+   "act": 11.25,
+   "reason": "minutes cut",
+   "role_proj": 16.3,
+   "role_act": 8.0,
+   "lineups": 49,
+   "of": 368,
+   "top13": 0,
+   "own": 0.03799,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+7%/min with teammates out"
+  },
+  {
+   "name": "Olivier-Maxence Prosper",
+   "team": "MEM",
+   "pos": "SF/PF",
+   "salary": 3700,
+   "proj": 10.0,
+   "act": 2.0,
+   "reason": "minutes cut",
+   "role_proj": 13.4,
+   "role_act": 6.0,
+   "lineups": 6,
+   "of": 368,
+   "top13": 0,
+   "own": 0.00655,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+7%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "EJ Harkless",
+   "team": "DET",
+   "pos": "PG",
+   "salary": 3500,
+   "proj": 9.21,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 14.1,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 368,
+   "top13": 0,
+   "own": 0.00627,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+5%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Mike Conley",
+   "team": "BOS",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 5.71,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 8.4,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 368,
+   "top13": 0,
+   "own": 0.00243,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Paul Reed",
+   23.6,
+   8.25
+  ],
+  [
+   "Cedric Coward",
+   35.5,
+   22.5
+  ],
+  [
+   "Donovan Clingan",
+   40.0,
+   27.5
+  ],
+  [
+   "Ty Jerome",
+   35.6,
+   23.75
+  ],
+  [
+   "Toumani Camara",
+   25.9,
+   16.5
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Ausar Thompson",
+   35.7,
+   58.75
+  ],
+  [
+   "Jordan Walsh",
+   9.7,
+   30.75
+  ],
+  [
+   "Cam Spencer",
+   25.3,
+   42.25
+  ],
+  [
+   "Isaiah Stewart",
+   16.9,
+   30.75
+  ],
+  [
+   "Derrick White",
+   26.8,
+   38.5
+  ]
+ ]
+}

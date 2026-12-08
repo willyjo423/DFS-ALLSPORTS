@@ -2,101 +2,101 @@
  "sport": "nba",
  "variant": "base",
  "sims": 8000,
- "generated_at": "2026-11-30T19:25:12-05:00",
+ "generated_at": "2026-12-07T20:17:29-05:00",
  "summary": {
   "proj": {
    "1": {
-    "best_pct": 75.4,
+    "best_pct": 78.5,
     "won": 0.0,
-    "top1": 9.1,
-    "top10": 36.4,
-    "cash_rate": 81.8
+    "top1": 11.1,
+    "top10": 38.9,
+    "cash_rate": 88.9
    },
    "5": {
-    "best_pct": 94.0,
-    "won": 0.0,
-    "top1": 36.4,
-    "top10": 81.8,
-    "cash_rate": 85.5
+    "best_pct": 91.6,
+    "won": 5.6,
+    "top1": 38.9,
+    "top10": 66.7,
+    "cash_rate": 83.3
    },
    "13": {
-    "best_pct": 96.0,
-    "won": 9.1,
-    "top1": 36.4,
-    "top10": 81.8,
-    "cash_rate": 89.5
+    "best_pct": 96.3,
+    "won": 11.1,
+    "top1": 44.4,
+    "top10": 88.9,
+    "cash_rate": 85.5
    }
   },
   "cash": {
    "1": {
-    "best_pct": 79.2,
+    "best_pct": 82.4,
     "won": 0.0,
-    "top1": 18.2,
-    "top10": 36.4,
-    "cash_rate": 90.9
+    "top1": 16.7,
+    "top10": 38.9,
+    "cash_rate": 94.4
    },
    "5": {
-    "best_pct": 93.9,
-    "won": 0.0,
-    "top1": 36.4,
-    "top10": 81.8,
-    "cash_rate": 85.5
+    "best_pct": 94.1,
+    "won": 5.6,
+    "top1": 44.4,
+    "top10": 77.8,
+    "cash_rate": 84.4
    },
    "13": {
-    "best_pct": 96.1,
-    "won": 9.1,
-    "top1": 45.5,
-    "top10": 81.8,
-    "cash_rate": 90.2
+    "best_pct": 96.9,
+    "won": 11.1,
+    "top1": 50.0,
+    "top10": 88.9,
+    "cash_rate": 85.0
    }
   },
   "top1": {
    "1": {
-    "best_pct": 78.1,
+    "best_pct": 77.7,
     "won": 0.0,
-    "top1": 9.1,
-    "top10": 45.5,
-    "cash_rate": 90.9
+    "top1": 16.7,
+    "top10": 50.0,
+    "cash_rate": 88.9
    },
    "5": {
-    "best_pct": 96.0,
-    "won": 0.0,
-    "top1": 36.4,
-    "top10": 81.8,
-    "cash_rate": 90.9
+    "best_pct": 93.3,
+    "won": 5.6,
+    "top1": 38.9,
+    "top10": 72.2,
+    "cash_rate": 85.6
    },
    "13": {
-    "best_pct": 96.9,
-    "won": 18.2,
-    "top1": 63.6,
-    "top10": 81.8,
-    "cash_rate": 90.2
+    "best_pct": 97.2,
+    "won": 16.7,
+    "top1": 66.7,
+    "top10": 88.9,
+    "cash_rate": 85.0
    }
   },
   "port": {
    "1": {
-    "best_pct": 78.1,
+    "best_pct": 73.4,
     "won": 0.0,
-    "top1": 9.1,
-    "top10": 36.4,
-    "cash_rate": 90.9
+    "top1": 11.1,
+    "top10": 33.3,
+    "cash_rate": 83.3
    },
    "5": {
-    "best_pct": 95.2,
-    "won": 9.1,
-    "top1": 45.5,
-    "top10": 81.8,
-    "cash_rate": 85.5
+    "best_pct": 93.3,
+    "won": 5.6,
+    "top1": 50.0,
+    "top10": 77.8,
+    "cash_rate": 80.0
    },
    "13": {
-    "best_pct": 96.9,
-    "won": 18.2,
-    "top1": 54.5,
-    "top10": 90.9,
-    "cash_rate": 83.9
+    "best_pct": 98.1,
+    "won": 22.2,
+    "top1": 72.2,
+    "top10": 94.4,
+    "cash_rate": 77.4
    }
   },
-  "pool_best_pct": 99.9
+  "pool_best_pct": 99.8
  },
  "nights": {
   "2026-11-18": {
@@ -107,7 +107,7 @@
     "cash": 231.5
    },
    "pool_best_pct": 99.92,
-   "pool_best": 314.0,
+   "pool_best": 313.25,
    "methods": {
     "proj": {
      "1": {
@@ -299,8 +299,8 @@
       "cash_rate": 1.0
      },
      "13": {
-      "best_pct": 99.88,
-      "won": false,
+      "best_pct": 99.98,
+      "won": true,
       "top1": true,
       "top10": true,
       "cash_rate": 1.0
@@ -381,11 +381,11 @@
       "cash_rate": 0.8
      },
      "13": {
-      "best_pct": 89.44,
+      "best_pct": 95.74000000000001,
       "won": false,
       "top1": false,
-      "top10": false,
-      "cash_rate": 0.8461538461538461
+      "top10": true,
+      "cash_rate": 0.9230769230769231
      }
     },
     "port": {
@@ -404,7 +404,7 @@
       "cash_rate": 0.8
      },
      "13": {
-      "best_pct": 94.14,
+      "best_pct": 98.34,
       "won": false,
       "top1": false,
       "top10": true,
@@ -421,8 +421,8 @@
     "top10": 223.0,
     "cash": 174.75
    },
-   "pool_best_pct": 99.72,
-   "pool_best": 274.75,
+   "pool_best_pct": 99.96000000000001,
+   "pool_best": 293.0,
    "methods": {
     "proj": {
      "1": {
@@ -444,7 +444,7 @@
       "won": false,
       "top1": false,
       "top10": false,
-      "cash_rate": 0.6153846153846154
+      "cash_rate": 0.5384615384615384
      }
     },
     "cash": {
@@ -479,18 +479,18 @@
       "cash_rate": 1.0
      },
      "5": {
-      "best_pct": 83.94,
+      "best_pct": 62.72,
       "won": false,
       "top1": false,
       "top10": false,
-      "cash_rate": 1.0
+      "cash_rate": 0.8
      },
      "13": {
       "best_pct": 83.94,
       "won": false,
       "top1": false,
       "top10": false,
-      "cash_rate": 0.7692307692307693
+      "cash_rate": 0.6923076923076923
      }
     },
     "port": {
@@ -526,8 +526,8 @@
     "top10": 279.25,
     "cash": 234.0
    },
-   "pool_best_pct": 99.78,
-   "pool_best": 345.5,
+   "pool_best_pct": 99.83999999999999,
+   "pool_best": 348.75,
    "methods": {
     "proj": {
      "1": {
@@ -632,7 +632,7 @@
     "cash": 234.36250000000007
    },
    "pool_best_pct": 100.0,
-   "pool_best": 319.75,
+   "pool_best": 322.5,
    "methods": {
     "proj": {
      "1": {
@@ -805,7 +805,7 @@
       "won": true,
       "top1": true,
       "top10": true,
-      "cash_rate": 0.9230769230769231
+      "cash_rate": 0.8461538461538461
      }
     },
     "port": {
@@ -933,7 +933,7 @@
       "won": true,
       "top1": true,
       "top10": true,
-      "cash_rate": 1.0
+      "cash_rate": 0.9230769230769231
      }
     }
    },
@@ -946,8 +946,8 @@
     "top10": 254.5,
     "cash": 220.5
    },
-   "pool_best_pct": 99.98,
-   "pool_best": 319.25,
+   "pool_best_pct": 99.94,
+   "pool_best": 312.0,
    "methods": {
     "proj": {
      "1": {
@@ -1034,11 +1034,11 @@
       "cash_rate": 1.0
      },
      "13": {
-      "best_pct": 96.39999999999999,
+      "best_pct": 99.28,
       "won": false,
-      "top1": false,
+      "top1": true,
       "top10": true,
-      "cash_rate": 0.9230769230769231
+      "cash_rate": 0.7692307692307693
      }
     }
    },
@@ -1051,8 +1051,8 @@
     "top10": 264.5250000000001,
     "cash": 224.61250000000007
    },
-   "pool_best_pct": 99.74,
-   "pool_best": 311.0,
+   "pool_best_pct": 99.9,
+   "pool_best": 321.0,
    "methods": {
     "proj": {
      "1": {
@@ -1143,7 +1143,7 @@
       "won": false,
       "top1": false,
       "top10": true,
-      "cash_rate": 0.6153846153846154
+      "cash_rate": 0.7692307692307693
      }
     }
    },
@@ -1156,8 +1156,8 @@
     "top10": 261.0,
     "cash": 225.5
    },
-   "pool_best_pct": 99.53999999999999,
-   "pool_best": 299.5,
+   "pool_best_pct": 99.92,
+   "pool_best": 312.0,
    "methods": {
     "proj": {
      "1": {
@@ -1225,7 +1225,7 @@
       "won": false,
       "top1": false,
       "top10": true,
-      "cash_rate": 0.5384615384615384
+      "cash_rate": 0.6153846153846154
      }
     },
     "port": {
@@ -1237,16 +1237,751 @@
       "cash_rate": 1.0
      },
      "5": {
-      "best_pct": 93.94,
+      "best_pct": 99.53999999999999,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.53999999999999,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    }
+   },
+   "games": 4
+  },
+  "2026-11-30": {
+   "lines": {
+    "win": 341.25275000000056,
+    "top1": 324.75,
+    "top10": 295.25,
+    "cash": 260.0
+   },
+   "pool_best_pct": 99.98,
+   "pool_best": 350.5,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 97.84,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 97.84,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 96.46000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 96.46000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.83999999999999,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.94,
+      "won": true,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    }
+   },
+   "games": 6
+  },
+  "2026-12-01": {
+   "lines": {
+    "win": 302.50025000000005,
+    "top1": 278.25,
+    "top10": 252.75,
+    "cash": 223.25
+   },
+   "pool_best_pct": 99.64,
+   "pool_best": 286.75,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 67.42,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 76.82,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 90.32,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 82.08,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 82.08,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 96.52,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.7692307692307693
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 67.42,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 84.64,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 84.64,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.7692307692307693
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 84.64,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 90.32,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.22,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    }
+   },
+   "games": 6
+  },
+  "2026-12-02": {
+   "lines": {
+    "win": 354.50025000000005,
+    "top1": 328.50250000000005,
+    "top10": 292.75,
+    "cash": 255.75
+   },
+   "pool_best_pct": 98.98,
+   "pool_best": 327.75,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 62.260000000000005,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 75.42,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.6
+     },
+     "13": {
+      "best_pct": 94.0,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 94.32000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 94.32000000000001,
       "won": false,
       "top1": false,
       "top10": true,
       "cash_rate": 0.8
      },
      "13": {
-      "best_pct": 93.94,
+      "best_pct": 94.32000000000001,
       "won": false,
       "top1": false,
+      "top10": true,
+      "cash_rate": 0.6923076923076923
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 58.98,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 75.18,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 94.32000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.7692307692307693
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 58.98,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 67.34,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.4
+     },
+     "13": {
+      "best_pct": 94.32000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.5384615384615384
+     }
+    }
+   },
+   "games": 9
+  },
+  "2026-12-03": {
+   "lines": {
+    "win": 313.00025000000005,
+    "top1": 299.25250000000005,
+    "top10": 275.0,
+    "cash": 246.25
+   },
+   "pool_best_pct": 99.26,
+   "pool_best": 302.5,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 97.78,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8461538461538461
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 26.08,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.0
+     },
+     "5": {
+      "best_pct": 86.2,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.4
+     },
+     "13": {
+      "best_pct": 99.26,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6923076923076923
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 26.08,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.0
+     },
+     "5": {
+      "best_pct": 70.74000000000001,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.4
+     },
+     "13": {
+      "best_pct": 94.74000000000001,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.46153846153846156
+     }
+    }
+   },
+   "games": 3
+  },
+  "2026-12-04": {
+   "lines": {
+    "win": 341.25,
+    "top1": 316.5,
+    "top10": 281.5,
+    "cash": 257.25
+   },
+   "pool_best_pct": 99.94,
+   "pool_best": 342.5,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 85.7,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 85.7,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.2
+     },
+     "13": {
+      "best_pct": 95.46,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.38461538461538464
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 85.7,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 85.7,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.6
+     },
+     "13": {
+      "best_pct": 98.26,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 0.46153846153846156
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.46153846153846156
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.16,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.46153846153846156
+     }
+    }
+   },
+   "games": 2
+  },
+  "2026-12-05": {
+   "lines": {
+    "win": 296.0005000000001,
+    "top1": 283.0,
+    "top10": 262.0,
+    "cash": 235.0
+   },
+   "pool_best_pct": 99.88,
+   "pool_best": 296.0,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 73.88,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 78.46,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.78,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6923076923076923
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 73.88,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.78,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.8
+     },
+     "13": {
+      "best_pct": 99.78,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6153846153846154
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 99.86,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.86,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6
+     },
+     "13": {
+      "best_pct": 99.86,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6923076923076923
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 30.220000000000002,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 0.0
+     },
+     "5": {
+      "best_pct": 99.86,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.4
+     },
+     "13": {
+      "best_pct": 99.86,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 0.6153846153846154
+     }
+    }
+   },
+   "games": 2
+  },
+  "2026-12-06": {
+   "lines": {
+    "win": 314.75,
+    "top1": 298.5,
+    "top10": 274.25,
+    "cash": 245.5
+   },
+   "pool_best_pct": 99.94,
+   "pool_best": 318.25,
+   "methods": {
+    "proj": {
+     "1": {
+      "best_pct": 99.56,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.56,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.56,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "cash": {
+     "1": {
+      "best_pct": 77.62,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 99.56,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.56,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "top1": {
+     "1": {
+      "best_pct": 91.8,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 98.83999999999999,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.44,
+      "won": false,
+      "top1": true,
+      "top10": true,
+      "cash_rate": 1.0
+     }
+    },
+    "port": {
+     "1": {
+      "best_pct": 67.5,
+      "won": false,
+      "top1": false,
+      "top10": false,
+      "cash_rate": 1.0
+     },
+     "5": {
+      "best_pct": 98.88,
+      "won": false,
+      "top1": false,
+      "top10": true,
+      "cash_rate": 1.0
+     },
+     "13": {
+      "best_pct": 99.44,
+      "won": false,
+      "top1": true,
       "top10": true,
       "cash_rate": 0.9230769230769231
      }

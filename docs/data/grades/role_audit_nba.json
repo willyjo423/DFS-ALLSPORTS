@@ -1598,44 +1598,305 @@
     "line": null,
     "news": "starting (expected)"
    }
+  ],
+  "2026-12-07": [
+   {
+    "name": "Josh Giddey",
+    "team": "CHI",
+    "pos": "PG",
+    "salary": 7700,
+    "proj": 38.85,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 24.6,
+    "role_act": 0.0,
+    "lineups": 50,
+    "of": 326,
+    "top13": 1,
+    "own": 0.30578,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "props 41.3 vs model 32.5; +3%/min with teammates out"
+   },
+   {
+    "name": "Giannis Antetokounmpo",
+    "team": "MIA",
+    "pos": "PF",
+    "salary": 11200,
+    "proj": 35.73,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 26.6,
+    "role_act": 0.0,
+    "lineups": 41,
+    "of": 326,
+    "top13": 0,
+    "own": 0.02299,
+    "signals": [
+     "chance to play 60%",
+     "doubtful tag",
+     "news: day-to-day"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "day-to-day; props 62.6 vs model 45.3"
+   },
+   {
+    "name": "Ben Saraf",
+    "team": "BKN",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 12.77,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 17.1,
+    "role_act": 0.0,
+    "lineups": 18,
+    "of": 326,
+    "top13": 0,
+    "own": 0.04352,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Gary Payton II",
+    "team": "GSW",
+    "pos": "SG/SF",
+    "salary": 3100,
+    "proj": 9.86,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 14.0,
+    "role_act": 0.0,
+    "lineups": 16,
+    "of": 326,
+    "top13": 0,
+    "own": 0.01333,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+8%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Braden Smith",
+    "team": "IND",
+    "pos": "PG/SG",
+    "salary": 3900,
+    "proj": 14.65,
+    "act": -0.5,
+    "reason": "minutes cut",
+    "role_proj": 16.2,
+    "role_act": 4.0,
+    "lineups": 12,
+    "of": 326,
+    "top13": 0,
+    "own": 0.01881,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Al Horford",
+    "team": "GSW",
+    "pos": "C",
+    "salary": 3600,
+    "proj": 12.27,
+    "act": 7.75,
+    "reason": "minutes cut",
+    "role_proj": 15.6,
+    "role_act": 7.0,
+    "lineups": 10,
+    "of": 326,
+    "top13": 0,
+    "own": 0.01804,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+8%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "L.J. Cryer",
+    "team": "GSW",
+    "pos": "PG",
+    "salary": 3100,
+    "proj": 9.63,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": null,
+    "role_act": 0.0,
+    "lineups": 4,
+    "of": 326,
+    "top13": 0,
+    "own": 0.0082,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Jalen Slawson",
+    "team": "IND",
+    "pos": "SF/PF",
+    "salary": 3500,
+    "proj": 9.74,
+    "act": 5.75,
+    "reason": "minutes cut",
+    "role_proj": 12.2,
+    "role_act": 4.0,
+    "lineups": 2,
+    "of": 326,
+    "top13": 0,
+    "own": 0.00617,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Royce O'Neale",
+    "team": "CHA",
+    "pos": "SF/PF",
+    "salary": 3000,
+    "proj": 7.26,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 13.7,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 326,
+    "top13": 0,
+    "own": 0.00151,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "DeAndre Jordan",
+    "team": "NOP",
+    "pos": "C",
+    "salary": 3000,
+    "proj": 7.67,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 10.0,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 326,
+    "top13": 0,
+    "own": 0.00216,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Kobe Brown",
+    "team": "IND",
+    "pos": "SF",
+    "salary": 3000,
+    "proj": 6.62,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.4,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 326,
+    "top13": 0,
+    "own": 0.00091,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Tim Hardaway Jr.",
+    "team": "MIA",
+    "pos": "SG/SF",
+    "salary": 3000,
+    "proj": 5.06,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.1,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 326,
+    "top13": 0,
+    "own": 0.00059,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 18,
-  "misses_in_lineups": 74,
-  "blind": 17,
-  "warned": 57,
+  "nights": 19,
+  "misses_in_lineups": 86,
+  "blind": 18,
+  "warned": 68,
   "by_reason": {
-   "did not play": 57,
-   "minutes cut": 17
+   "did not play": 66,
+   "minutes cut": 20
   },
   "warning_ignored": {
-   "no props posted": 55,
-   "chance": 40,
-   "doubtful tag": 4,
-   "news: day-to-day": 3
+   "no props posted": 65,
+   "chance": 48,
+   "doubtful tag": 5,
+   "news: day-to-day": 4
   },
   "repeat_players": [
    "Alexandre Sarr",
    "EJ Harkless",
    "Rayan Rupert",
+   "Ben Saraf",
    "Chaney Johnson",
    "Nique Clifford",
    "Jay Huff",
    "Devin Carter",
    "Khris Middleton",
-   "Ben Saraf",
-   "Jevon Carter"
+   "DeAndre Jordan"
   ],
   "repeat_teams": [
    "WAS",
    "PHI",
-   "DET",
-   "BKN",
-   "DAL",
    "IND",
-   "MEM",
-   "SAS"
+   "BKN",
+   "DET",
+   "DAL",
+   "CHA",
+   "MEM"
   ]
  }
 }

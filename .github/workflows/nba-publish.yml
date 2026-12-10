@@ -14,20 +14,10 @@ on:
         description: "Only the slate locking within N minutes (lock-time runs)"
         required: false
   schedule:
-    - cron: "37 15 * 10,11,12,1,2,3,4 *"   # 10:37am ET
-    - cron: "37 18 * 10,11,12,1,2,3,4 *"   # 1:37pm
-    - cron: "33 21 * 10,11,12,1,2,3,4 *"   # 4:33pm
-    - cron: "8 22 * 10,11,12,1,2,3,4 *"    # 5:08pm
-    - cron: "41 22 * 10,11,12,1,2,3,4 *"   # 5:41pm
-    - cron: "12 23 * 10,11,12,1,2,3,4 *"   # 6:12pm
-    - cron: "38 23 * 10,11,12,1,2,3,4 *"   # 6:38pm
-    # Lock runs: only the slate locking next, after the NBA's lineups
-    # confirm (~30 min before tip). Fast so it lands before lock.
-    - cron: "49 23 * 10,11,12,1,2,3,4 *"   # 6:49pm, for 7pm
-    - cron: "19 0 * 10,11,12,1,2,3,4 *"    # 7:19pm, for 7:30pm
-    - cron: "49 0 * 10,11,12,1,2,3,4 *"    # 7:49pm, for 8pm
-    - cron: "13 1 * 10,11,12,1,2,3,4 *"    # 8:13pm, late slates
-    - cron: "43 1 * 10,11,12,1,2,3,4 *"    # 8:43pm
+    - cron: "17 7-11 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
+    - cron: "8,38 12-21 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
 
 permissions:
   contents: write
@@ -37,7 +27,7 @@ concurrency:
   # lock run sat queued 9 minutes behind a full rebuild and finished three
   # minutes before puck drop.
   group: nba-publish-${{ inputs.soon && 'lock' || 'full' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -48,6 +38,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -58,9 +49,6 @@ jobs:
           set -o pipefail
           ARGS=""
           [ -n "${{ inputs.draft_group }}" ] && ARGS="--draft-group ${{ inputs.draft_group }}"
-          case "${{ github.event.schedule }}" in
-            "49 23 "*|"19 0 "*|"49 0 "*) ARGS="--soon 25" ;;
-          esac
           [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
           echo "ARGS: $ARGS"
           python nba_publish.py $ARGS 2>&1 | tee publish.txt

@@ -17,25 +17,11 @@ name: Publish CFB page
 
 on:
   schedule:
-    # College football is a Saturday sport with a Thursday/Friday prelude.
-    # Kickoff windows in the regular season are roughly noon, 3:30 and 7:30
-    # Eastern, so the main slate locks at noon Eastern - 16:00 UTC while the
-    # United States is on daylight time, 17:00 after it ends in November.
-    #
-    # Minute 43 rather than 0: almost every scheduled job on GitHub fires on
-    # the hour and a run queued at :00 is routinely delayed several minutes,
-    # which matters when the whole point of the late run is to be close to
-    # lock.
-    - cron: "43 13 * * 6"     # Saturday ~9:45am Eastern: the board is up
-    - cron: "43 15 * * 6"     # Saturday ~11:45am Eastern: nearest to lock
-    - cron: "43 21 * * 5"     # Friday evening, for the Friday slates
-    - cron: "43 21 * * 4"     # Thursday evening, same
-    # Standard time (November onward) - Eastern = UTC-5 - with runs before
-    # the afternoon and night kickoff windows too, not just the noon lock.
-    - cron: "43 14 * 11,12,1 6"   # 9:43am ET
-    - cron: "38 16 * 11,12,1 6"   # 11:38am ET, noon lock
-    - cron: "48 19 * 11,12,1 6"   # 2:48pm ET, 3:30 window
-    - cron: "43 23 * 11,12,1 6"   # 6:43pm ET, 7:30 window
+    - cron: "19 7-20 * 8,9,10,11,12,1 6"
+      timezone: "America/Los_Angeles"
+    - cron: "19 10-20 * 8,9,10,11,12,1 4,5"
+      timezone: "America/Los_Angeles"
+
   workflow_dispatch:
     inputs:
       draft_group:
@@ -78,6 +64,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
         run: |
@@ -201,13 +188,13 @@ jobs:
           ls -la docs/data/ 2>/dev/null || echo "docs/data is missing entirely"
 
       - name: Publish
-        if: always()
+        if: steps.build.outcome == 'success'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           find . -path ./.git -prune -o -name '__pycache__' -print0 2>/dev/null \
             | xargs -0 rm -rf 2>/dev/null || true
-          git add -A docs engine
+          git add -A docs
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0

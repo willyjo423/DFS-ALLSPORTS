@@ -20,19 +20,20 @@ on:
     # board with the wrong opponents. Fifteen minutes of margin on a schedule
     # GitHub delays routinely is not much, so the early run is at 16:15.
     - cron: "15 16 * * *"
-    - cron: "0 22 * * *"
+    - cron: "20 22 * * *"   # 2:20pm PT
     # After the morning skates, when most starting goalies are confirmed and
     # tonight's lines are posted (3:30pm EST / 4:30pm EDT).
-    - cron: "30 20 * * *"
+    - cron: "15 21 * * *"   # 1:15pm PT
     # Pre-lock: about 50 minutes before a 7pm Eastern puck drop, for late
     # scratches and the morning skate's goalie news. Split by month because
     # GitHub's scheduler is UTC and ignores daylight saving: 23:10 UTC is
     # 6:10pm EST (Nov-Feb), 22:10 UTC is 6:10pm EDT (Mar, Apr, Oct). The
     # first week of November and the second week of March land an hour off.
-    - cron: "10 23 * 11,12,1,2 *"
+    - cron: "50 22 * 11,12,1,2 *"   # 2:50pm PT, last full rebuild before a 4pm lock
     # Lock run (EST months): 6:44pm ET, only the 7pm slate, with the
     # goalies and lines confirmed by then.
-    - cron: "44 23 * 11,12,1,2 *"
+    - cron: "38 23 * 11,12,1,2 *"   # 3:38pm PT lock run
+    - cron: "20 23 * 11,12,1,2 *"   # 3:20pm PT lock run
     - cron: "10 22 * 3,4,10 *"
   workflow_dispatch:
     inputs:
@@ -62,7 +63,7 @@ concurrency:
   # Lock-time runs (soon=N) get their own lane: on 2026-11-19 the 6:40pm
   # lock run sat queued 9 minutes behind a full rebuild and finished three
   # minutes before puck drop.
-  group: nhl-publish-${{ inputs.soon && 'lock' || 'full' }}
+  group: nhl-publish-${{ (inputs.soon || contains(fromJSON('["20 23 * 11,12,1,2 *","38 23 * 11,12,1,2 *"]'), github.event.schedule)) && 'lock' || 'full' }}
   cancel-in-progress: false
 
 jobs:
@@ -161,7 +162,7 @@ jobs:
           # a scheduled run passes an EMPTY string, which must fall back to the
           # default rather than passing the flag with no argument.
           case "${{ github.event.schedule }}" in
-            "44 23 "*) ARGS="$ARGS --soon 25" ;;
+            "20 23 "*|"38 23 "*) ARGS="$ARGS --soon 45" ;;
           esac
           MSP="${{ inputs.min_salary_pct }}"
           ARGS="$ARGS --min-salary-pct ${MSP:-99}"

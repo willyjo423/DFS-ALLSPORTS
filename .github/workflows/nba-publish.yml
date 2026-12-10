@@ -14,20 +14,25 @@ on:
         description: "Only the slate locking within N minutes (lock-time runs)"
         required: false
   schedule:
-    - cron: "37 15 * 10,11,12,1,2,3,4 *"   # 10:37am ET
-    - cron: "37 18 * 10,11,12,1,2,3,4 *"   # 1:37pm
-    - cron: "33 21 * 10,11,12,1,2,3,4 *"   # 4:33pm
-    - cron: "8 22 * 10,11,12,1,2,3,4 *"    # 5:08pm
-    - cron: "41 22 * 10,11,12,1,2,3,4 *"   # 5:41pm
-    - cron: "12 23 * 10,11,12,1,2,3,4 *"   # 6:12pm
-    - cron: "38 23 * 10,11,12,1,2,3,4 *"   # 6:38pm
-    # Lock runs: only the slate locking next, after the NBA's lineups
-    # confirm (~30 min before tip). Fast so it lands before lock.
-    - cron: "49 23 * 10,11,12,1,2,3,4 *"   # 6:49pm, for 7pm
-    - cron: "19 0 * 10,11,12,1,2,3,4 *"    # 7:19pm, for 7:30pm
-    - cron: "49 0 * 10,11,12,1,2,3,4 *"    # 7:49pm, for 8pm
-    - cron: "13 1 * 10,11,12,1,2,3,4 *"    # 8:13pm, late slates
-    - cron: "43 1 * 10,11,12,1,2,3,4 *"    # 8:43pm
+    # Times are UTC; Pacific = UTC-8 in winter. Tonight's main slate locks
+    # 4:00pm PT. GitHub routinely starts scheduled runs 15-20 minutes late and
+    # a full rebuild takes 15-18 minutes, so the last full rebuild for the
+    # 4pm lock starts at 2:50pm PT and should land by ~3:30 even when late.
+    # Props are pulled live inside every build (nba_props.load).
+    - cron: "37 15 * 10,11,12,1,2,3,4 *"   # 7:37am PT
+    - cron: "37 18 * 10,11,12,1,2,3,4 *"   # 10:37am
+    - cron: "45 20 * 10,11,12,1,2,3,4 *"   # 12:45pm
+    - cron: "35 21 * 10,11,12,1,2,3,4 *"   # 1:35pm
+    - cron: "15 22 * 10,11,12,1,2,3,4 *"   # 2:15pm
+    - cron: "50 22 * 10,11,12,1,2,3,4 *"   # 2:50pm - last full rebuild before a 4pm lock
+    # Lock runs: only the slate locking within 45 minutes, ~1 minute each,
+    # in their own lane so they never cancel or queue behind a full rebuild.
+    - cron: "20 23 * 10,11,12,1,2,3,4 *"   # 3:20pm, for 4:00pm
+    - cron: "38 23 * 10,11,12,1,2,3,4 *"   # 3:38pm, for 4:00pm (late news)
+    - cron: "5 0 * 10,11,12,1,2,3,4 *"     # 4:05pm, for 4:30pm
+    - cron: "13 1 * 10,11,12,1,2,3,4 *"    # 5:13pm full, late slates
+    - cron: "43 1 * 10,11,12,1,2,3,4 *"    # 5:43pm full
+    - cron: "35 2 * 10,11,12,1,2,3,4 *"    # 6:35pm, for 7:00pm
 
 permissions:
   contents: write
@@ -36,7 +41,7 @@ concurrency:
   # Lock-time runs (soon=N) get their own lane: on 2026-11-19 the 6:40pm
   # lock run sat queued 9 minutes behind a full rebuild and finished three
   # minutes before puck drop.
-  group: nba-publish-${{ inputs.soon && 'lock' || 'full' }}
+  group: nba-publish-${{ (inputs.soon || contains(fromJSON('["20 23 * 10,11,12,1,2,3,4 *","38 23 * 10,11,12,1,2,3,4 *","5 0 * 10,11,12,1,2,3,4 *","35 2 * 10,11,12,1,2,3,4 *"]'), github.event.schedule)) && 'lock' || 'full' }}
   cancel-in-progress: true
 
 jobs:
@@ -59,7 +64,7 @@ jobs:
           ARGS=""
           [ -n "${{ inputs.draft_group }}" ] && ARGS="--draft-group ${{ inputs.draft_group }}"
           case "${{ github.event.schedule }}" in
-            "49 23 "*|"19 0 "*|"49 0 "*) ARGS="--soon 25" ;;
+            "20 23 "*|"38 23 "*|"5 0 "*|"35 2 "*) ARGS="--soon 45" ;;
           esac
           [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
           echo "ARGS: $ARGS"

@@ -9,31 +9,13 @@ name: Publish NHL page
 
 on:
   schedule:
-    # Hockey is an evening sport and lines go up at the morning skate. 22:00
-    # UTC is 6pm Eastern - about an hour before a 7pm puck drop, which is when
-    # the board is closest to the one that actually plays. The earlier run
-    # keeps the page from going stale during the day.
-    #
-    # BOTH TIMES ARE AFTER THE STAT MODEL PUBLISHES. The projections repo
-    # fetches at 13:31 UTC and projects at 15:31; running this at 15:00 would
-    # have read YESTERDAY's file every single morning and quietly labelled the
-    # board with the wrong opponents. Fifteen minutes of margin on a schedule
-    # GitHub delays routinely is not much, so the early run is at 16:15.
-    - cron: "15 16 * * *"
-    - cron: "0 22 * * *"
-    # After the morning skates, when most starting goalies are confirmed and
-    # tonight's lines are posted (3:30pm EST / 4:30pm EDT).
-    - cron: "30 20 * * *"
-    # Pre-lock: about 50 minutes before a 7pm Eastern puck drop, for late
-    # scratches and the morning skate's goalie news. Split by month because
-    # GitHub's scheduler is UTC and ignores daylight saving: 23:10 UTC is
-    # 6:10pm EST (Nov-Feb), 22:10 UTC is 6:10pm EDT (Mar, Apr, Oct). The
-    # first week of November and the second week of March land an hour off.
-    - cron: "10 23 * 11,12,1,2 *"
-    # Lock run (EST months): 6:44pm ET, only the 7pm slate, with the
-    # goalies and lines confirmed by then.
-    - cron: "44 23 * 11,12,1,2 *"
-    - cron: "10 22 * 3,4,10 *"
+    - cron: "23 8-11 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
+    - cron: "13,43 12-21 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
+    - cron: "44 12-20 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
+
   workflow_dispatch:
     inputs:
       draft_group:
@@ -62,7 +44,7 @@ concurrency:
   # Lock-time runs (soon=N) get their own lane: on 2026-11-19 the 6:40pm
   # lock run sat queued 9 minutes behind a full rebuild and finished three
   # minutes before puck drop.
-  group: nhl-publish-${{ inputs.soon && 'lock' || 'full' }}
+  group: nhl-publish-${{ (inputs.soon || github.event.schedule == '44 12-20 * 10,11,12,1,2,3,4,5,6 *') && 'lock' || 'full' }}
   cancel-in-progress: false
 
 jobs:
@@ -76,6 +58,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Install dependencies
         run: |
@@ -160,11 +143,9 @@ jobs:
           # Quoted and defaulted separately, because "0" is meaningful here and
           # a scheduled run passes an EMPTY string, which must fall back to the
           # default rather than passing the flag with no argument.
-          case "${{ github.event.schedule }}" in
-            "44 23 "*) ARGS="$ARGS --soon 25" ;;
-          esac
           MSP="${{ inputs.min_salary_pct }}"
           ARGS="$ARGS --min-salary-pct ${MSP:-99}"
+          if [ "${{ github.event.schedule }}" = "44 12-20 * 10,11,12,1,2,3,4,5,6 *" ]; then ARGS="$ARGS --soon 25"; fi
           [ -n "${{ inputs.soon }}" ] && ARGS="$ARGS --soon ${{ inputs.soon }}"
           echo "EFFECTIVE ARGS: $ARGS"
           # pipefail, because a pipeline reports the status of its LAST
@@ -192,13 +173,13 @@ jobs:
           ls -la docs/data/ 2>/dev/null || echo "docs/data is missing entirely"
 
       - name: Publish
-        if: always()
+        if: steps.build.outcome == 'success'
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           find . -path ./.git -prune -o -name '__pycache__' -print0 2>/dev/null \
             | xargs -0 rm -rf 2>/dev/null || true
-          git add -A docs engine
+          git add -A docs
           if git diff --cached --quiet; then
             echo "nothing changed"
             exit 0

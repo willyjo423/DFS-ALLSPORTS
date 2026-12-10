@@ -1,8 +1,6 @@
 name: NBA publish
 
-# NBA news breaks right up to tip, so this runs often in the afternoon and
-# evening (Eastern): morning, early afternoon, then every ~30-45 minutes from
-# 4:30pm to the 7pm lock, plus late-slate runs. Times are UTC (EST = UTC-5).
+# Pacific-time full refreshes and targeted pre-lock refreshes.
 
 on:
   workflow_dispatch:
@@ -18,6 +16,9 @@ on:
       timezone: "America/Los_Angeles"
     - cron: "8,38 12-21 * 10,11,12,1,2,3,4,5,6 *"
       timezone: "America/Los_Angeles"
+    - cron: "47 12-20 * 10,11,12,1,2,3,4,5,6 *"
+      timezone: "America/Los_Angeles"
+
 
 permissions:
   contents: write
@@ -26,7 +27,7 @@ concurrency:
   # Lock-time runs (soon=N) get their own lane: on 2026-11-19 the 6:40pm
   # lock run sat queued 9 minutes behind a full rebuild and finished three
   # minutes before puck drop.
-  group: nba-publish-${{ inputs.soon && 'lock' || 'full' }}
+  group: nba-publish-${{ (inputs.soon || github.event.schedule == '47 12-20 * 10,11,12,1,2,3,4,5,6 *') && 'lock' || 'full' }}
   cancel-in-progress: false
 
 jobs:
@@ -49,6 +50,7 @@ jobs:
           set -o pipefail
           ARGS=""
           [ -n "${{ inputs.draft_group }}" ] && ARGS="--draft-group ${{ inputs.draft_group }}"
+          if [ "${{ github.event.schedule }}" = "47 12-20 * 10,11,12,1,2,3,4,5,6 *" ]; then ARGS="$ARGS --soon 25"; fi
           [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
           echo "ARGS: $ARGS"
           python nba_publish.py $ARGS 2>&1 | tee publish.txt

@@ -56,9 +56,18 @@ for f in files:
           "pure-projection lineup projects at least as high as the penalised one")
     check(contrarian["own"] <= first["own"] + 1e-6,
           "ownership-penalised lineup is no more owned than the pure one")
+    # Goalie swaps are one-player variants of a pool lineup by design (see
+    # lineup_pool._goalie_swaps), so they are held to their own rule below.
+    solved = [L for L in pool if not L["src"].startswith("goalie swap")]
+    swaps = [L for L in pool if L["src"].startswith("goalie swap")]
     check(all(len(set(a["p"]) & set(b["p"])) <= len(R["slots"]) - LP.MIN_UNIQUE
-              for i, a in enumerate(pool) for b in pool[:i]),
-          f"lineups differ by at least {LP.MIN_UNIQUE} players")
+              for i, a in enumerate(solved) for b in solved[:i]),
+          f"solved lineups differ by at least {LP.MIN_UNIQUE} players")
+    check(len({tuple(sorted(L["p"])) for L in pool}) == len(pool),
+          "no lineup appears twice")
+    check(all(any(len(set(s["p"]) & set(b["p"])) == len(R["slots"]) - 1
+                  for b in solved) for s in swaps),
+          f"{len(swaps)} goalie swaps each change one player of a solved lineup")
 
 print("hockey stacks")
 d = json.load(open(sorted(glob.glob("docs/data/nhl_dk_classic_*.json"))[0]))

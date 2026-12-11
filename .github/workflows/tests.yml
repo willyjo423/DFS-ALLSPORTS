@@ -1,0 +1,56 @@
+name: Tests
+
+# Every test_*.py on every code change. The publish workflows each run a test
+# or two before they build a board; this is the one place the whole suite
+# runs, so a change that breaks another sport's tests shows up on the commit
+# that caused it rather than at the next slate.
+#
+# Data-only commits (the slate, props and grade bots) touch no .py files and
+# do not trigger it.
+
+on:
+  push:
+    paths:
+      - "**.py"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    paths:
+      - "**.py"
+      - "requirements.txt"
+      - ".github/workflows/tests.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      # Only errors that break code at runtime: syntax errors, undefined
+      # names, redefinitions, bad comparisons. Style is not checked.
+      - run: ruff check --select E9,F63,F7,F82,F811 --output-format github .
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the suite
+        run: python run_tests.py --timeout 900

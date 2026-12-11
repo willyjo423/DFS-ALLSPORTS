@@ -1,0 +1,94 @@
+# DFS All-Sports
+
+Projections, ownership, and lineup pools for DraftKings classic contests in
+**NBA, NHL, MLB and college football**. GitHub Actions builds the boards on a
+schedule, and a static page in `docs/` (served by GitHub Pages) reads them.
+
+Each player is modeled as a distribution rather than a single number. The
+slate is simulated with players correlated, and lineups are scored by how
+often they win a simulated contest field, not just by projected points.
+
+## How it fits together
+
+```
+ fetch history ──► model ──► publish board ──► docs/data/*.json ──► docs/index.html
+ (once, cached)    (engine/)  (per slate,       (committed by        (static page:
+                              on a schedule)     the workflow)         filter, build, export)
+                                    │
+                    odds, props, news, availability blended in
+                                    │
+                    nightly: grade against box scores and real contests
+```
+
+| Layer | Where | What it does |
+|---|---|---|
+| Shared engine | `engine/` | The parts that don't depend on a sport: canonical frame (`frame.py`), features, quantile model (`model.py`), correlated simulation (`simulate.py`, `*_sim.py`), ownership, MILP optimiser (`optimise.py`), lineup pool, portfolio selection, contest ROI |
+| Sport declaration | `{sport}_sport.py` | Scoring, roster slots, and what a sport tells the engine about itself (`engine/spec.py`) |
+| Data | `{sport}_data.py`, `{sport}_fetch.py` | The DraftKings board plus history (MoneyPuck, ESPN, CFBD, MLB box scores), cached in `data/` |
+| Market | `nhl_odds.py`, `cfb_odds.py`, `*_props.py`, `fd_props.py`, `props_match.py` | Implied team totals and player props, matched to DraftKings players |
+| Publish | `{sport}_publish.py` | One slate becomes `docs/data/{sport}_dk_classic_{draft_group}.json` |
+| Late news | `availability.py`, `news_watch.py`, `nhl_news.py`, `sanity.py` | Who's out, starting goalies, line changes, and pre-lock sanity checks |
+| Grading | `grade_nightly.py`, `score_slates.py`, `backtest.py`, `replay_*.py` | Did the board beat its baselines, and would today's code have done better |
+| Calibration | `projection_calibration.py`, `fit_ownership.py`, `props_weight.py`, `auto_settings.py` | Refit from the grades |
+
+## Running locally
+
+Python 3.11+.
+
+```bash
+pip install -r requirements.txt
+
+python run_tests.py              # every test file, in parallel
+python run_tests.py nhl          # only test files with "nhl" in the name
+python run_tests.py -j 1 -v      # one at a time, with full output
+```
+
+The tests are plain scripts (`python test_engine.py` works on its own) and
+run offline. Live DraftKings, sportsbook, and ESPN calls are stubbed inside
+the tests.
+
+To build a board by hand, run the publisher for that sport. For example:
+
+```bash
+python nhl_publish.py --help
+```
+
+## Secrets
+
+Set these under **Settings → Secrets and variables → Actions**:
+
+| Secret | Used by |
+|---|---|
+| `ODDS_API_KEY` | NHL and CFB market lines (the-odds-api). Without it the board falls back to ESPN, then to projections alone, and the page says so. |
+| `CFBD_API_KEY` | College football history, schedule, and team list (collegefootballdata.com). |
+
+## Workflows
+
+**Scheduled:**
+
+- **Publish:** `nba-publish`, `nhl-publish`, `mlb-publish`, `cfb-publish`, `props-fetch`, `slate-clock`, `availability`
+- **History:** `nba-fetch`, `nhl-fetch`, `mlbfetch`, `cfb-fetch`
+- **Grading and calibration:** `nightly-grade`, `calibrate`, `backtest`
+
+**Manual (run from the Actions tab):**
+
+- **Scoring and replays:** `score`, `replay`, `hist-backtest`
+- **Fitting:** `fit-ownership`, `mlb-statcast`
+- **Grading:** `grade` (CFB), `mlbgrade`
+- **Probes:** `verify`, `mlbverify`, `ready`, `depth`, `nhl-probe`, `news-probe`, `analysis`
+
+**On every code change:** `tests` runs a fatal-error lint, then the full suite.
+
+## Repository layout
+
+```
+engine/            shared modelling, simulation and optimisation
+*_sport.py         per-sport declarations
+*_data.py, *_fetch.py, *_publish.py, ...   per-sport pipelines
+test_*.py          tests (run with run_tests.py)
+data/              cached history and fitted parameters (committed on purpose,
+                   since refetching takes a long time)
+docs/              the GitHub Pages site and the JSON boards it reads
+docs/data/archive/ every published board, by date, for grading and replay
+scripts/           small helpers called from workflows
+```

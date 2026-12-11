@@ -88,6 +88,8 @@ with tempfile.TemporaryDirectory() as d:
              "tid": 2, "htid": 1, "atid": 2, "htabbr": "EDM", "atabbr": "VAN",
              "IsDisabledFromDrafting": False, "ppg": 3, "i": "Q"}]
     ND._draft_rows = lambda dg: (rows, "lobby")
+    # The salary-CSV id lookup is a live DraftKings download; stay offline.
+    ND._attach_salary_csv_ids = lambda out, dg: out
     b = ND.board(1)
     check(list(b["dk_status"]) == ["", "IR", "", "Q"],
           "nhl_data.board() carries the DK tag through")

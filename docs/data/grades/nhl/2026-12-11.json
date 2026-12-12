@@ -1,0 +1,531 @@
+{
+ "sport": "nhl",
+ "date": "2026-12-11",
+ "slate": "8 teams \u00b7 7:00pm",
+ "draft_group": 158113,
+ "players": 208,
+ "graded": 156,
+ "mae_final": 5.128,
+ "props": {
+  "n": 35,
+  "mae_model": 7.255,
+  "mae_props": 7.35,
+  "mae_final": 7.351,
+  "sxy": 93.03880000000004,
+  "sxx": 67.67460000000001,
+  "weight": 1.375
+ },
+ "pool": {
+  "n": 710,
+  "avg": 91.6,
+  "best": 180.0,
+  "top5_cash": [
+   60.2,
+   70.7,
+   58.9,
+   59.2,
+   58.7
+  ],
+  "top5_top1": [
+   90.7,
+   65.4,
+   72.2,
+   88.2,
+   60.2
+  ],
+  "hindsight": 258.6
+ },
+ "hindsight_lineup": [
+  "Macklin Celebrini",
+  "Joseph Woll",
+  "Artemi Panarin",
+  "Moritz Seider",
+  "Lucas Raymond",
+  "Tyson Foerster",
+  "Will Cuylle",
+  "Michael Misa",
+  "Sam Dickinson"
+ ],
+ "ceil_rows": [
+  [
+   33.65,
+   46.98,
+   21.0
+  ],
+  [
+   32.67,
+   41.53,
+   25.5
+  ],
+  [
+   21.34,
+   37.55,
+   10.5
+  ],
+  [
+   34.59,
+   44.13,
+   14.3
+  ],
+  [
+   32.32,
+   41.06,
+   24.8
+  ],
+  [
+   31.07,
+   42.0,
+   18.0
+  ],
+  [
+   30.82,
+   40.08,
+   13.0
+  ],
+  [
+   22.8,
+   33.56,
+   13.0
+  ],
+  [
+   31.77,
+   42.56,
+   19.3
+  ],
+  [
+   26.38,
+   36.46,
+   12.6
+  ],
+  [
+   22.72,
+   35.3,
+   15.0
+  ],
+  [
+   18.24,
+   30.96,
+   28.7
+  ],
+  [
+   34.16,
+   39.15,
+   24.5
+  ],
+  [
+   19.6,
+   29.85,
+   8.6
+  ],
+  [
+   21.87,
+   34.35,
+   2.8
+  ],
+  [
+   30.3,
+   34.99,
+   9.1
+  ],
+  [
+   30.56,
+   36.08,
+   17.1
+  ],
+  [
+   28.43,
+   33.8,
+   4.5
+  ],
+  [
+   24.57,
+   31.57,
+   18.0
+  ],
+  [
+   28.89,
+   35.54,
+   19.3
+  ],
+  [
+   26.0,
+   32.96,
+   24.0
+  ],
+  [
+   27.01,
+   35.57,
+   11.3
+  ],
+  [
+   29.44,
+   34.43,
+   4.5
+  ],
+  [
+   29.52,
+   34.88,
+   4.5
+  ],
+  [
+   34.38,
+   36.84,
+   4.5
+  ],
+  [
+   29.59,
+   33.86,
+   3.0
+  ],
+  [
+   21.93,
+   27.45,
+   5.8
+  ],
+  [
+   30.52,
+   33.06,
+   8.0
+  ],
+  [
+   26.81,
+   31.4,
+   43.5
+  ],
+  [
+   27.87,
+   30.32,
+   20.5
+  ],
+  [
+   23.21,
+   27.72,
+   1.5
+  ],
+  [
+   28.28,
+   29.48,
+   0.0
+  ],
+  [
+   23.22,
+   25.88,
+   4.5
+  ],
+  [
+   20.25,
+   25.91,
+   1.5
+  ],
+  [
+   30.32,
+   30.18,
+   29.3
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Quinton Byfield",
+   "team": "LAK",
+   "pos": "C",
+   "salary": 5200,
+   "proj": 9.89,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 18.98,
+   "role_act": 0.0,
+   "lineups": 225,
+   "of": 710,
+   "top13": 1,
+   "own": 0.06991,
+   "signals": [],
+   "kind": "blind",
+   "line": "L2",
+   "news": null
+  },
+  {
+   "name": "Oliver Bonk",
+   "team": "PHI",
+   "pos": "D",
+   "salary": 3300,
+   "proj": 5.63,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 16.78,
+   "role_act": 0.0,
+   "lineups": 8,
+   "of": 710,
+   "top13": 0,
+   "own": 0.0291,
+   "signals": [],
+   "kind": "blind",
+   "line": "D3",
+   "news": null
+  },
+  {
+   "name": "Nick Seeler",
+   "team": "PHI",
+   "pos": "D",
+   "salary": 2600,
+   "proj": 5.37,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 16.39,
+   "role_act": 0.0,
+   "lineups": 6,
+   "of": 710,
+   "top13": 0,
+   "own": 0.0439,
+   "signals": [],
+   "kind": "blind",
+   "line": "D3",
+   "news": null
+  },
+  {
+   "name": "Braden Schneider",
+   "team": "NYR",
+   "pos": "D",
+   "salary": 2600,
+   "proj": 4.86,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 19.11,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 710,
+   "top13": 0,
+   "own": 0.02989,
+   "signals": [],
+   "kind": "blind",
+   "line": "D2",
+   "news": null
+  },
+  {
+   "name": "William Wallinder",
+   "team": "DET",
+   "pos": "D",
+   "salary": 2900,
+   "proj": 5.13,
+   "act": 7.8,
+   "reason": "ice time cut",
+   "role_proj": 17.4,
+   "role_act": 7.633333333333333,
+   "lineups": 3,
+   "of": 710,
+   "top13": 0,
+   "own": 0.03287,
+   "signals": [
+    "3 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": "D4",
+   "news": null
+  },
+  {
+   "name": "Calum Ritchie",
+   "team": "NYI",
+   "pos": "C",
+   "salary": 2500,
+   "proj": 3.99,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 14.02,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 710,
+   "top13": 0,
+   "own": 0.01158,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": null
+  },
+  {
+   "name": "Albert Johansson",
+   "team": "DET",
+   "pos": "D",
+   "salary": 2600,
+   "proj": 4.71,
+   "act": 0.0,
+   "reason": "ice time cut",
+   "role_proj": 17.42,
+   "role_act": 5.45,
+   "lineups": 2,
+   "of": 710,
+   "top13": 0,
+   "own": 0.02302,
+   "signals": [],
+   "kind": "blind",
+   "line": "D1",
+   "news": null
+  },
+  {
+   "name": "Joel Hanley",
+   "team": "CGY",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 3.67,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 16.87,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 710,
+   "top13": 0,
+   "own": 0.01659,
+   "signals": [],
+   "kind": "blind",
+   "line": "D2",
+   "news": null
+  },
+  {
+   "name": "Hunter McDonald",
+   "team": "PHI",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 0.56,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 15.57,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 710,
+   "top13": 0,
+   "own": 0.00294,
+   "signals": [
+    "chance to play 10%",
+    "doubtful tag",
+    "news: not in",
+    "0 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  },
+  {
+   "name": "Alex Bump",
+   "team": "PHI",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 0.74,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 13.4,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 710,
+   "top13": 0,
+   "own": 0.00239,
+   "signals": [
+    "chance to play 10%",
+    "doubtful tag",
+    "news: not in",
+    "0 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  },
+  {
+   "name": "Sheldon Dries",
+   "team": "DET",
+   "pos": "C",
+   "salary": 2500,
+   "proj": 1.14,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 11.13,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 710,
+   "top13": 0,
+   "own": 0.00234,
+   "signals": [
+    "chance to play 25%",
+    "news: not in",
+    "3 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  },
+  {
+   "name": "Martin Chromiak",
+   "team": "LAK",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 0.78,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 14.39,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 710,
+   "top13": 0,
+   "own": 0.0018,
+   "signals": [
+    "chance to play 10%",
+    "doubtful tag",
+    "news: not in",
+    "0 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Daniil Tarasov",
+   10.8,
+   -4.300000000000001
+  ],
+  [
+   "Logan Stankoven",
+   12.6,
+   1.5
+  ],
+  [
+   "Tyler Toffoli",
+   7.8,
+   0.0
+  ],
+  [
+   "Brandt Clarke",
+   10.1,
+   2.8
+  ],
+  [
+   "Sean Walker",
+   9.8,
+   2.8
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Tyson Foerster",
+   8.4,
+   43.5
+  ],
+  [
+   "Joseph Woll",
+   6.5,
+   33.099999999999994
+  ],
+  [
+   "Sam Dickinson",
+   5.0,
+   27.1
+  ],
+  [
+   "Will Cuylle",
+   8.2,
+   29.3
+  ],
+  [
+   "Vladislav Gavrikov",
+   5.5,
+   26.0
+  ]
+ ]
+}

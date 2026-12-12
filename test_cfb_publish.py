@@ -1048,6 +1048,19 @@ def test_showdown_is_skipped(tmp):
     ok("and the reason says nothing published", died and "publish" in str(rc))
 
 
+def test_out_of_rotation_uses_this_seasons_box_scores():
+    import pandas as pd
+    import cfb_publish as CP
+    rows = []
+    for w in range(1, 9):
+        rows.append({"season": 2026, "week": w, "school": "WVU", "athlete_id": 1, "name": "Starter"})
+    rows.append({"season": 2026, "week": 2, "school": "WVU", "athlete_id": 2, "name": "Old backup"})
+    rows.append({"season": 2026, "week": 8, "school": "WVU", "athlete_id": 3, "name": "New starter"})
+    rows.append({"season": 2025, "week": 5, "school": "WVU", "athlete_id": 4, "name": "Last year only"})
+    pool = pd.DataFrame({"athlete_id": [1.0, 2.0, "3", 4]})
+    assert CP.out_of_rotation(pool, pd.DataFrame(rows), 2026).tolist() == [False, True, False, True]
+
+
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="cfbpub-")
     try:
@@ -1063,6 +1076,12 @@ def main() -> int:
         test_end_to_end(Path(tmp) / "a")
         test_no_market_still_publishes(Path(tmp) / "b")
         test_showdown_is_skipped(Path(tmp) / "c")
+        head("OUT OF ROTATION")
+        try:
+            test_out_of_rotation_uses_this_seasons_box_scores()
+            ok("out_of_rotation reads this season's box scores", True)
+        except AssertionError as exc:
+            ok("out_of_rotation reads this season's box scores", False, str(exc))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1080,16 +1099,3 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING,
                         format="%(levelname)s %(name)s: %(message)s")
     sys.exit(main())
-
-
-def test_out_of_rotation_uses_this_seasons_box_scores():
-    import pandas as pd
-    import cfb_publish as CP
-    rows = []
-    for w in range(1, 9):
-        rows.append({"season": 2026, "week": w, "school": "WVU", "athlete_id": 1, "name": "Starter"})
-    rows.append({"season": 2026, "week": 2, "school": "WVU", "athlete_id": 2, "name": "Old backup"})
-    rows.append({"season": 2026, "week": 8, "school": "WVU", "athlete_id": 3, "name": "New starter"})
-    rows.append({"season": 2025, "week": 5, "school": "WVU", "athlete_id": 4, "name": "Last year only"})
-    pool = pd.DataFrame({"athlete_id": [1.0, 2.0, "3", 4]})
-    assert CP.out_of_rotation(pool, pd.DataFrame(rows), 2026).tolist() == [False, True, False, True]

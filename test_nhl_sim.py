@@ -1,5 +1,3 @@
-import json, os
-import pytest
 from engine import nhl_sim as SIM
 
 

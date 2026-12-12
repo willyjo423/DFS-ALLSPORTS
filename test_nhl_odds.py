@@ -254,18 +254,6 @@ def test_no_games_on_the_day():
            "an empty night raises and names the date it looked for")
 
 
-if __name__ == "__main__":
-    for fn in (test_implied_and_devig, test_split_is_consistent,
-               test_split_is_sane, test_team_codes, test_parse,
-               test_parse_survives_damage, test_only_tonights_games,
-               test_duplicate_team_is_caught, test_no_games_on_the_day,
-               test_no_games, test_key_is_required):
-        print("\n" + fn.__name__)
-        fn()
-    print("\n" + (f"{len(FAIL)} FAILURES" if FAIL else "all checks passed"))
-    sys.exit(1 if FAIL else 0)
-
-
 def test_odds_cache_saves_credits_and_survives_refusal(tmp_path=None):
     import datetime as dt, tempfile
     d = tempfile.mkdtemp()
@@ -282,7 +270,14 @@ def test_odds_cache_saves_credits_and_survives_refusal(tmp_path=None):
         def refuse(key=None, markets=None):
             raise O.OddsUnavailable("HTTP 401: quota")
         O.fetch = refuse
-        got = O.cached_fetch("2026-11-17", now=t0 + dt.timedelta(hours=5))
+        real_espn = O.espn_fetch
+        def espn_down(day=None):
+            raise O.OddsUnavailable("ESPN down too")
+        O.espn_fetch = espn_down
+        try:
+            got = O.cached_fetch("2026-11-17", now=t0 + dt.timedelta(hours=5))
+        finally:
+            O.espn_fetch = real_espn
         assert got == [{"id": "g"}]                 # stale line beats none
     finally:
         O.fetch = real
@@ -324,3 +319,18 @@ def test_falls_to_espn_when_quota_is_gone():
         assert O.LAST_SOURCE.startswith("ESPN")
     finally:
         O.fetch, O.espn_fetch = real_f, real_e
+
+
+if __name__ == "__main__":
+    for fn in (test_implied_and_devig, test_split_is_consistent,
+               test_split_is_sane, test_team_codes, test_parse,
+               test_parse_survives_damage, test_only_tonights_games,
+               test_duplicate_team_is_caught, test_no_games_on_the_day,
+               test_no_games, test_key_is_required,
+               test_odds_cache_saves_credits_and_survives_refusal,
+               test_espn_shape_feeds_team_totals,
+               test_falls_to_espn_when_quota_is_gone):
+        print("\n" + fn.__name__)
+        fn()
+    print("\n" + (f"{len(FAIL)} FAILURES" if FAIL else "all checks passed"))
+    sys.exit(1 if FAIL else 0)

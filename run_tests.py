@@ -1,8 +1,10 @@
 """Run every test_*.py in the repo and report one pass/fail summary.
 
-Each test file is a plain script that exits non-zero on failure, so each one
-runs in its own interpreter, several at a time. Output of a failing file is
-printed in full; passing files print one line.
+Most test files are plain scripts that exit non-zero on failure; those run
+as `python test_x.py`. A file that only defines test_* functions, with no
+`if __name__ == "__main__":` block, does nothing when run that way, so it runs
+under pytest instead. Each file gets its own interpreter, several at a time.
+Output of a failing file is printed in full; passing files print one line.
 
     python run_tests.py                 # everything
     python run_tests.py nhl cfb         # only files whose name contains nhl or cfb
@@ -15,6 +17,7 @@ FanDuel, ESPN or the odds API is stubbed in the test itself.
 from __future__ import annotations
 
 import argparse
+import ast
 import concurrent.futures as cf
 import os
 import subprocess
@@ -25,11 +28,29 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def is_pytest_style(path: Path) -> bool:
+    """test_* functions and no __main__ block: running it as a script would
+    define the tests and call none of them."""
+    tree = ast.parse(path.read_text())
+    has_tests = any(isinstance(n, ast.FunctionDef) and n.name.startswith("test")
+                    for n in tree.body)
+    has_main = any(isinstance(n, ast.If) and "__main__" in ast.unparse(n.test)
+                   for n in tree.body)
+    return has_tests and not has_main
+
+
+def command(path: Path) -> list[str]:
+    if is_pytest_style(path):
+        return [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                path.name]
+    return [sys.executable, path.name]
+
+
 def run_one(path: Path, timeout: int) -> tuple[Path, int | None, float, str]:
     start = time.monotonic()
     env = dict(os.environ, PYTHONUNBUFFERED="1", MPLBACKEND="Agg")
     try:
-        r = subprocess.run([sys.executable, path.name], cwd=ROOT, env=env,
+        r = subprocess.run(command(path), cwd=ROOT, env=env,
                            capture_output=True, text=True, timeout=timeout)
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired as exc:
@@ -60,7 +81,15 @@ def main(argv: list[str] | None = None) -> int:
         print("no test files matched")
         return 1
 
-    print(f"running {len(files)} test files, {a.jobs} at a time\n", flush=True)
+    n_py = sum(is_pytest_style(f) for f in files)
+    if n_py:
+        try:
+            import pytest  # noqa: F401
+        except ImportError:
+            print(f"{n_py} test files need pytest: pip install pytest")
+            return 1
+    print(f"running {len(files)} test files ({n_py} under pytest), "
+          f"{a.jobs} at a time\n", flush=True)
     failed = []
     t0 = time.monotonic()
     with cf.ThreadPoolExecutor(max_workers=max(a.jobs, 1)) as pool:

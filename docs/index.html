@@ -53,6 +53,7 @@ select,input{font:inherit;padding:7px 9px;border:1px solid var(--line);border-ra
 .tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--warn);color:#fff;margin-left:5px;vertical-align:1px}
 .sub{font-size:11px;color:var(--mute)}
 .hot{color:var(--good);font-weight:700}
+.cold{color:var(--bad)}
 .lus{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:12px}
 .lu{border:1px solid var(--line);border-radius:9px;overflow:hidden}
 .lu .hd{display:flex;flex-wrap:wrap;gap:2px 12px;padding:8px 10px;background:var(--bg);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -92,9 +93,9 @@ details summary{cursor:pointer;font-weight:650}
 
   <div class="card pad build">
     <div class="f"><label>Contest</label>
-      <div class="seg" id="mode"><button data-m="gpp" class="on" title="Large-field tournaments: lineups ranked by how often they win the slate in simulation">Tournament</button><button data-m="cash" title="Cash games and double-ups: the lineups most likely to finish in the top half">Cash</button></div></div>
+      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
-    <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="50"></div>
+    <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
     <button class="btn" id="go">Build lineups</button>
     <div class="row" style="margin-left:auto">
       <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
@@ -135,12 +136,15 @@ details summary{cursor:pointer;font-weight:650}
     <p>Every slate is projected from recent usage, betting lines and player props, then simulated thousands of times with real correlations
     (a quarterback and his receivers, a hockey line, a pitcher against the hitters he faces). The engine builds a few hundred
     lineups per slate, plays each against a simulated contest field, and ranks them.</p>
-    <p><b>Tournament</b> takes lineups in the engine's portfolio order: high simulated win rate, spread across different stacks.
-    <b>Cash</b> takes the lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
+    <p>The <b>contest</b> sets the lineup count, max exposure and order. Multi-entry tournaments take lineups in the engine's
+    portfolio order: high simulated win rate, spread across different stacks. NBA single-entry and 3-max take the best
+    simulated return in a contest that size, which picked better single lineups on past graded nights. <b>Cash</b> takes the
+    lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
     one player can be in (locked players are exempt). If you lock a player who is rare in the engine's lineups, it swaps him in
     for the closest fit under the cap; those lineups show <span class="chip">edited</span>.</p>
     <p><b>Boom%</b> = chance of scoring at least <span id="boomx">5</span>× salary (in thousands): the score a tournament winner needs from that spot.
-    <b>Value</b> = projected points per $1,000.</p>
+    <b>Lev</b> (leverage) = how often he is in the best lineup of a simulated slate, minus his projected ownership: positive
+    means the field is under-playing his upside. <b>Value</b> = projected points per $1,000.</p>
   </details>
 </div>
 
@@ -150,7 +154,28 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const BOOM_X = {nfl: 4, cfb: 4, nba: 6, nhl: 3.5, mlb: 4};
 const DEFENDERS = new Set(["G", "DST", "P", "SP", "RP"]);
 let SLATES = [], SLATE = null, SPORT = null, LOCK = new Set(), EXCL = new Set();
-let SORT = {k: "proj", d: -1}, POS = "All", MODE = "gpp", PICKED = [];
+let SORT = {k: "proj", d: -1}, POS = "All", MODE = "m20", PICKED = [];
+
+// Contest types. n/expo: starting lineup count and max exposure. tier: the
+// engine's simulated contest of that size (small ~500 entries, mid ~10K
+// single entry, large ~300K 150-max) whose ROI the cards show. sort: how the
+// engine's lineups are ordered.
+//   port  the engine's portfolio order (sim win rate, spread across stacks)
+//   roi   that contest's simulated ROI, scenario lineups last
+// Replay of graded nights (selection_replay.py, 22 NBA / 23 NHL): for one
+// entry, NBA's best lineup percentile was 64-70 by ROI vs 53 by portfolio
+// order; NHL's was best by portfolio order (61). For 5-20 entries the
+// portfolio order led in both. NFL, MLB and college have no graded nights
+// yet, so they keep the portfolio order everywhere.
+const CONTESTS = {
+  cash: {n: 1, expo: 100, tier: null, sort: "cash"},
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nba: "roi"}},
+  m3:   {n: 3, expo: 67, tier: "small", sort: {nba: "roi"}},
+  m20:  {n: 20, expo: 40, tier: "mid", sort: "port"},
+  m150: {n: 150, expo: 30, tier: "large", sort: "port"},
+};
+const contestSort = () => { const s = CONTESTS[MODE].sort;
+  return typeof s === "string" ? s : (s[SLATE && SLATE.sport] || "port"); };
 
 // ------------------------------------------------------------ loading
 async function boot() {
@@ -207,6 +232,9 @@ async function loadSlate(file) {
     p.ceil = p.ceil ?? p.proj;
     p.val = p.salary ? p.proj / (p.salary / 1000) : 0;
     p.boom = boomPct(p, qs, bx * (p.salary || 0) / 1000);
+    // Leverage: how often he is in the simulated slates' best lineups, minus
+    // how often the field plays him. Positive = under-owned for his upside.
+    p.lev = p.sopt != null ? p.sopt - 100 * (p.own || 0) : null;
     p.out = p.status === "out" || (p.pp != null && p.pp <= 0) || !(p.proj > 0);
   });
   LOCK.clear(); EXCL.clear(); POS = "All"; PICKED = []; $("q").value = "";
@@ -255,7 +283,7 @@ function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.
 
 // ------------------------------------------------------------ players
 const COLS = [["", "", ""], ["name", "Player", "l"], ["salary", "Sal"], ["proj", "Proj"], ["ceil", "Ceil"],
-  ["own", "Own%"], ["boom", "Boom%"], ["val", "Value"]];
+  ["own", "Own%"], ["boom", "Boom%"], ["lev", "Lev"], ["val", "Value"]];
 
 function drawPlayers() {
   if (!SLATE) return;
@@ -283,8 +311,9 @@ function drawPlayers() {
       <td>${p.ceil.toFixed(1)}</td>
       <td>${(100 * (p.own || 0)).toFixed(1)}</td>
       <td class="${p.boom >= HOT && p.boom > 0 ? "hot" : ""}">${p.boom.toFixed(0)}</td>
+      <td class="${p.lev >= 5 ? "hot" : p.lev <= -10 ? "cold" : ""}">${p.lev == null ? "–" : (p.lev > 0 ? "+" : "") + p.lev.toFixed(0)}</td>
       <td>${p.val.toFixed(2)}</td></tr>`;
-  }).join("") || `<tr><td colspan="8" class="l note pad">No players match.</td></tr>`;
+  }).join("") || `<tr><td colspan="9" class="l note pad">No players match.</td></tr>`;
   $("pnote").textContent = (outN ? `${outN} players ruled out are hidden. ` : "") +
     (LOCK.size || EXCL.size ? `${LOCK.size} locked · ${EXCL.size} removed.` : "");
 }
@@ -303,7 +332,7 @@ $("posf").onclick = e => { const p = e.target.dataset.p; if (!p) return; POS = p
 $("q").oninput = drawPlayers;
 $("mode").onclick = e => { const m = e.target.dataset.m; if (!m) return; MODE = m;
   [...$("mode").children].forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  $("expo").value = m === "cash" ? 100 : 50; };
+  $("n").value = CONTESTS[m].n; $("expo").value = CONTESTS[m].expo; };
 $("tabs").onclick = e => { const t = e.target.closest("button"); if (t) tab(t.dataset.t); };
 function tab(t) {
   [...$("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
@@ -394,7 +423,12 @@ function build() {
   // who may sit always goes last.
   const pool = SLATE.lineups.slice();
   const gpp = L => (L.port ?? 1e4 - 100 * (L.top1 || 0));
-  pool.sort(MODE === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj : (a, b) => gpp(a) - gpp(b));
+  const how = contestSort(), tier = CONTESTS[MODE].tier;
+  const roi = L => ((L.roit || {})[tier] ?? L.roi ?? -1e9);
+  const scen = L => String(L.src || "").startsWith("scenario") ? 1 : 0;
+  pool.sort(how === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj
+    : how === "roi" ? (a, b) => scen(a) - scen(b) || roi(b) - roi(a) || gpp(a) - gpp(b)
+    : (a, b) => gpp(a) - gpp(b));
   pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
   pool.forEach((L, k) => L.rank = k);
   const clean = [], fixed = [], seen = new Set();
@@ -437,6 +471,12 @@ function stacks(L) {
   return Object.entries(c).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
 }
 
+function roiTag(L) {
+  const t = CONTESTS[MODE].tier, v = (L.roit || {})[t], c = (SLATE.tiers || {})[t];
+  if (v == null) return "";
+  return `<span title="Simulated return per entry in ${esc(c ? c.name : "a contest this size")} - good for comparing lineups; the simulated field is softer than a real one, so the level runs high"><b>${v > 0 ? "+" : ""}${v.toFixed(0)}%</b> ROI</span>`;
+}
+
 function drawLineups() {
   const P = SLATE ? SLATE.players : [];
   if (!PICKED.length) {
@@ -459,6 +499,7 @@ function drawLineups() {
     return `<div class="lu"><div class="hd"><span><b>#${n + 1}</b></span><span><b>${L.proj.toFixed(1)}</b> proj</span>
       <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(0)}% own</span>
       ${L.top1 != null ? `<span title="Share of simulated slates where this lineup beats 99% of the field">${L.top1.toFixed(1)}% top-1%</span>` : ""}
+      ${roiTag(L)}
       <span>$${L.sal.toLocaleString()}</span>${L.edited ? '<span class="chip">edited</span>' : ""}${st ? `<span>${st}</span>` : ""}</div>
       <table>${rows}</table></div>`;
   }).join("");

@@ -77,6 +77,15 @@ def rules(L: list[dict]) -> dict:
         "proj+top1": sorted(idx, key=lambda j: rank(proj)[j] + rank(top1)[j]),
         "proj+top10": sorted(idx, key=lambda j: rank(proj)[j] + rank(top10)[j]),
     }
+    R["cash"] = sorted(idx, key=lambda j: -cash[j])
+    for t in ("small", "mid", "large"):
+        r_t = np.array([float((x.get("roit") or {}).get(t, -1e9)) for x in L])
+        if (r_t > -1e9).any():
+            R[f"roi {t}"] = sorted(idx, key=lambda j: -r_t[j])
+            # Scenario lineups' simulated ROI runs ahead of their results
+            # (older backtests): the page has always put them last here.
+            scen = np.array([str(x.get("src", "")).startswith("scenario") for x in L])
+            R[f"roi {t} (no scen)"] = sorted(idx, key=lambda j: (scen[j], -r_t[j]))
     size = len(L[0]["p"]) if L else 8
     out = {k: (lambda n, o=o: o[:n]) for k, o in R.items()}
     for base in ("top1", "proj+top1", "proj+top10", "top10"):

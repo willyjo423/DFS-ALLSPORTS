@@ -5,234 +5,176 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DFS Optimizer</title>
 <style>
-:root{--bg:#f5f6f7;--card:#fff;--line:#dfe3e6;--ink:#121619;--mute:#66727a;
-  --acc:#0b6e78;--acc2:#0b6e7815;--good:#17804a;--bad:#b3261e;--warn:#9a6206}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1416;--card:#172024;--line:#283439;
-  --ink:#e7eef0;--mute:#93a4a9;--acc:#40b8c2;--acc2:#40b8c222;--good:#4ec27f;--bad:#ef6b62;--warn:#d9a441}}
+:root{--bg:#f4f5f7;--card:#fff;--line:#e1e4e8;--ink:#14181c;--mute:#68737d;
+  --acc:#0b6e78;--acc2:#0b6e7815;--good:#17804a;--bad:#b3261e;--warn:#a35f00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1316;--card:#162026;--line:#26333a;
+  --ink:#e8eff1;--mute:#93a3aa;--acc:#3fb6c0;--acc2:#3fb6c022;--good:#4ec27f;--bad:#ef6b62;--warn:#e0a640}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:16px 14px 60px;display:flex;flex-direction:column;gap:14px}
-header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-h1{font-size:20px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 60px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:19px;margin:0 auto 0 0}
 .muted{color:var(--mute);font-size:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .pad{padding:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pills button,.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);
-  padding:6px 12px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
-.pills button.on,.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-select,input[type=number],input[type=search]{font:inherit;padding:7px 9px;border:1px solid var(--line);
-  border-radius:6px;background:var(--bg);color:var(--ink)}
-select#slate{flex:1 1 280px;min-width:0}
-.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--acc)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:6px 13px;border-radius:999px;font:inherit;font-weight:650;cursor:pointer}
+.pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.pills.sm button{padding:3px 10px;font-size:12px}
+select,input{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+#slate{flex:1 1 300px;min-width:0}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);font-weight:600;padding:8px 12px}
+.btn:disabled{opacity:.45;cursor:default}
+.build{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.f label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:3px;font-weight:650}
+.f input{width:92px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--card);color:var(--ink);padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 8px}
+.tabs button{border:0;background:none;color:var(--mute);padding:11px 12px;font:inherit;font-weight:650;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
 .tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tbl th{position:sticky;top:0;background:var(--card);font-size:11px;text-transform:uppercase;letter-spacing:.05em;
-  color:var(--mute);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
-.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th{position:sticky;top:0;z-index:1;background:var(--card);font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--mute);text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+.tbl th.on{color:var(--acc)}
+.tbl td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .tbl th.l,.tbl td.l{text-align:left}
-.tbl td.nm{white-space:normal;min-width:130px}
-.tbl td:first-child{white-space:nowrap;width:64px}
-.tbl tr.locked td{background:var(--acc2)}
-.tbl tr.excl td{opacity:.4}
-.scroll{overflow:auto;max-height:70vh}
-.tog{border:1px solid var(--line);background:transparent;color:var(--mute);width:26px;height:26px;border-radius:5px;cursor:pointer;font-weight:700}
+.tbl td.nm{white-space:normal;min-width:150px}
+.tbl tr.lk td{background:var(--acc2)}
+.tbl tr.ex td{opacity:.38}
+.scroll{overflow:auto;max-height:72vh}
+.tog{border:1px solid var(--line);background:transparent;color:var(--mute);width:27px;height:27px;border-radius:6px;cursor:pointer;font-weight:700;padding:0}
 .tog.lk{background:var(--good);border-color:var(--good);color:#fff}
 .tog.ex{background:var(--bad);border-color:var(--bad);color:#fff}
-.tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--warn);color:#fff;margin-left:4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.f label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:3px;font-weight:600}
-.f input{width:100%}
-.stat{font-size:22px;font-weight:700}
-.lu{padding:10px 12px;border-bottom:1px solid var(--line)}
-.lu .top{display:flex;flex-wrap:wrap;gap:4px 12px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);margin-bottom:4px}
-.lu .top b{color:var(--ink);font-size:14px}
-.lu .ps{font-size:13px;line-height:1.6}
-.stk{background:var(--acc2);color:var(--acc);font-weight:700;padding:0 6px;border-radius:4px}
-.lu .ps span{white-space:nowrap}
-.lu .ps span:not(:last-child)::after{content:" · ";color:var(--mute)}
-.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.tag{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--warn);color:#fff;margin-left:5px;vertical-align:1px}
+.sub{font-size:11px;color:var(--mute)}
+.hot{color:var(--good);font-weight:700}
+.lus{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:12px}
+.lu{border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.lu .hd{display:flex;flex-wrap:wrap;gap:2px 12px;padding:8px 10px;background:var(--bg);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lu .hd b{color:var(--ink);font-size:14px}
+.lu table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.lu td{padding:3px 10px;border-top:1px solid var(--line)}
+.lu td.s{color:var(--mute);font-size:11px;font-weight:700;width:44px}
+.lu td.r{text-align:right;color:var(--mute);font-size:12px}
+.lu tr.mine td{background:var(--acc2)}
+.chip{background:var(--acc2);color:var(--acc);font-weight:700;padding:0 6px;border-radius:4px;font-size:11px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:80px}
 .bar i{display:block;height:100%;background:var(--acc)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;font-variant-numeric:tabular-nums}
+.stats b{font-size:18px;display:block}
 .hide{display:none!important}
 .note{font-size:12px;color:var(--mute)}
+.warn{color:var(--bad);font-weight:600}
 a{color:var(--acc)}
+details summary{cursor:pointer;font-weight:650}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>DFS Optimizer</h1>
-    <div class="row muted" id="updated"></div>
+    <span class="muted" id="updated"></span>
   </header>
 
-  <div class="card pad row">
-    <div class="pills row" id="sports"></div>
-    <select id="slate" aria-label="Slate"></select>
-    <span class="muted" id="lock"></span>
+  <div class="card pad" style="display:flex;flex-direction:column;gap:10px">
+    <div class="pills" id="sports"></div>
+    <div class="row">
+      <select id="slate" aria-label="Slate"></select>
+      <span class="muted" id="lock"></span>
+    </div>
+    <div id="status" class="note"></div>
   </div>
 
-  <div class="tabs row">
-    <button data-tab="players" class="on">Players</button>
-    <button data-tab="lineups">Lineups</button>
-    <a class="muted" style="margin-left:auto" href="advanced.html">Advanced view</a>
+  <div class="card pad build">
+    <div class="f"><label>Contest</label>
+      <div class="seg" id="mode"><button data-m="gpp" class="on" title="Large-field tournaments: lineups ranked by how often they win the slate in simulation">Tournament</button><button data-m="cash" title="Cash games and double-ups: the lineups most likely to finish in the top half">Cash</button></div></div>
+    <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
+    <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="50"></div>
+    <button class="btn" id="go">Build lineups</button>
+    <div class="row" style="margin-left:auto">
+      <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
+      <button class="btn ghost" id="copy" disabled>Copy</button>
+    </div>
+    <div class="note" id="buildinfo" style="flex-basis:100%">Lock (✓) or remove (✕) players below, then build. Stacking and ownership are handled for you.</div>
   </div>
 
-  <!-- PLAYERS -->
-  <section id="tab-players" class="card">
-    <div class="pad row">
-      <input type="search" id="q" placeholder="Search player or team" style="flex:1 1 180px">
-      <div class="pills row" id="posf"></div>
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button data-t="players" class="on">Players</button>
+      <button data-t="lineups">Lineups <span id="nlu" class="muted"></span></button>
+      <button data-t="expo">Exposure</button>
     </div>
-    <div class="scroll">
-      <table class="tbl" id="ptbl"><thead></thead><tbody></tbody></table>
-    </div>
-    <div class="pad note">Lock (✓) forces a player into every lineup; exclude (✕) keeps him out of all of them.
-      Own% is projected ownership from the formula in the footer.</div>
-  </section>
 
-  <!-- LINEUPS -->
-  <section id="tab-lineups" class="hide" style="display:flex;flex-direction:column;gap:12px">
-    <div class="card pad">
-      <div class="grid">
-        <div class="f"><label>Entries</label><input id="n" type="number" min="1" max="150" value="1"></div>
-        <div class="f"><label>Contest</label><select id="ctier" style="width:100%">
-          <option value="large">Large tournament (10K+ entries)</option>
-          <option value="mid">Mid tournament (500–10K entries)</option>
-          <option value="small">Small tournament (under 500 entries)</option>
-          <option value="cash">Double-up / cash game</option></select></div>
-        <div class="f"><label>Contest entries (optional)</label><input id="csize" type="number" min="2" step="1" placeholder="e.g. 555"
-          title="Type the contest's exact size. Near a size line (about 250-1,000 or 5,000-20,000) Auto uses settings that worked for both neighbouring sizes."></div>
-        <div class="f"><label>Settings</label><label class="row" style="gap:6px;font-weight:600;text-transform:none;letter-spacing:0">
-          <input id="auto" type="checkbox" checked style="width:auto"> Auto (from past results)</label>
-          <label class="row" style="gap:6px;font-weight:600;text-transform:none;letter-spacing:0;margin-top:4px">
-          <input id="scenonly" type="checkbox" style="width:auto"> SCENARIO lineups only</label></div>
-        <div class="f"><label>Min total own %</label><input id="ownmin" type="number" min="0" step="5" placeholder="none"></div>
-        <div class="f"><label>Max total own %</label><input id="ownmax" type="number" min="0" step="5" placeholder="none"></div>
-        <div class="f"><label>Max exposure %</label><input id="expo" type="number" min="1" max="100" step="5" value="60"></div>
-        <div class="f stackf"><label>Stack by</label>
-          <select id="stkby" style="width:100%">
-            <option value="team">Team</option><option value="line">Same line</option>
-            <option value="pp">Same PP1 unit</option>
-            <option value="lined">Full line + D</option></select></div>
-        <div class="f stackf"><label>Stack</label>
-          <select id="stk" style="width:100%">
-            <option value="0">Any</option><option value="2">2+ one team</option>
-            <option value="3">3+ one team</option><option value="4">4+ one team</option>
-            <option value="5">5+ one team</option></select></div>
-        <div class="f stackf"><label>Second stack</label>
-          <select id="stk2" style="width:100%">
-            <option value="0">Any</option><option value="2">2+</option><option value="3">3+</option></select></div>
-        <div class="f stackf"><label>Stack team</label>
-          <select id="stkteam" style="width:100%"><option value="">Any</option></select></div>
-        <div class="f stackf"><label>Max per team</label>
-          <select id="mpt" style="width:100%">
-            <option value="0">Any</option><option value="3">3 (cash)</option>
-            <option value="4">4</option></select></div>
-        <div class="f latef"><label>Players in last games</label>
-          <select id="late" style="width:100%" title="Keep at least this many players in the latest-starting games, for late swap and to have someone in the late sweat">
-            <option value="0">Any</option><option value="1" selected>1+</option><option value="2">2+</option><option value="3">3+</option></select></div>
-        <div class="f"><label>Sort by</label>
-          <select id="sort" style="width:100%">
-            <option value="cash">Cash rate (sim) — single entry</option>
-            <option value="roi">Simulated ROI — featured tournament</option>
-            <option value="roilow">Simulated ROI, lowest first (contrarian test)</option>
-            <option value="port">Best set (sim) — multi-entry tournaments</option>
-            <option value="top01">Top 0.1% rate (sim) — chasing 1st place</option>
-            <option value="top1">Top 1% rate (sim) — big tournaments</option>
-            <option value="varied">Best set, varied goalies &amp; stacks (NHL)</option>
-            <option value="portvaried">First-place set, varied goalies &amp; stacks (NHL, 10+)</option>
-            <option value="proj">Projection</option>
-            <option value="ceil">Ceiling</option>
-            <option value="ownhi">Highest ownership</option>
-            <option value="own">Lowest ownership</option>
-            <option value="dup">Fewest duplicates</option>
-          </select></div>
+    <div id="t-players">
+      <div class="pad row">
+        <div class="pills sm" id="posf"></div>
+        <input id="q" type="search" placeholder="Search player or team" style="margin-left:auto;width:210px">
       </div>
-      <div class="row" style="margin-top:10px;justify-content:space-between">
-        <span class="note" id="poolinfo"></span>
-        <span class="note" id="autoinfo" style="width:100%;order:-1;color:var(--acc)"></span>
-        <div class="note" id="sbs" style="width:100%;order:-1;display:none"></div>
-        <span class="row">
-          <button class="btn" id="build">Build lineups</button>
-          <button class="btn ghost" id="copy">Copy</button>
-          <button class="btn ghost" id="csv">Download DK CSV</button>
-        </span>
-      </div>
+      <div class="scroll"><table class="tbl" id="ptbl"><thead></thead><tbody></tbody></table></div>
+      <div class="pad note" id="pnote"></div>
     </div>
 
-    <div class="grid">
-      <div class="card pad"><div class="muted">Lineups</div><div class="stat" id="s-n">–</div></div>
-      <div class="card pad"><div class="muted">Avg projection</div><div class="stat" id="s-proj">–</div></div>
-      <div class="card pad"><div class="muted">Avg total own</div><div class="stat" id="s-own">–</div></div>
-      <div class="card pad"><div class="muted">Avg ceiling (sum)</div><div class="stat" id="s-ceil">–</div></div>
+    <div id="t-lineups" class="hide">
+      <div class="pad stats" id="sum"></div>
+      <div class="lus" id="lus"></div>
     </div>
 
-    <div class="card pad" id="feeds" style="display:none;border-left:4px solid #d33;background:rgba(221,51,51,.08)"></div>
-    <div class="card pad" id="checks" style="display:none;border-left:4px solid var(--warn)"></div>
-
-    <div class="card" id="lulist"></div>
-
-    <div class="card">
-      <div class="pad"><b>Exposure</b> <span class="muted">— share of your lineups each player is in, next to his projected field ownership</span></div>
-      <div class="scroll" style="max-height:50vh"><table class="tbl" id="xtbl"><thead><tr>
-        <th class="l">Player</th><th>Pos</th><th>Yours</th><th>Field</th><th class="l" style="width:35%"></th></tr></thead><tbody></tbody></table></div>
+    <div id="t-expo" class="hide">
+      <div class="scroll"><table class="tbl" id="xtbl"><thead><tr><th class="l">Player</th><th>Pos</th><th>Sal</th><th>Yours</th><th>Field</th><th class="l"></th></tr></thead><tbody></tbody></table></div>
+      <div class="pad note">Yours = share of your lineups with the player. Field = projected ownership.</div>
     </div>
-
-    <div class="card" id="optcard" style="display:none">
-      <div class="pad"><b>Optimal % vs ownership</b> <span class="muted">— how often each player was in the best lineup of a simulated version of this slate, next to his projected field ownership. Well above his ownership = under-owned for his upside.</span></div>
-      <div class="scroll" style="max-height:50vh"><table class="tbl" id="otbl"><thead><tr>
-        <th class="l">Player</th><th>Pos</th><th>Salary</th><th>Optimal</th><th>Field</th><th>Edge</th></tr></thead><tbody></tbody></table></div>
-    </div>
-  </section>
-
-  <div class="note" id="foot">
-    Proj is expected DraftKings points: your model blended with salary, refit weekly against real
-    box scores (projection_calibration.py); Ceil is your model's 97th-percentile outcome. Ownership = softmax by position of
-    z(projection) + z(value), fitted on a real DraftKings classic contest and refit per sport with
-    <code>fit_ownership.py</code> as contest exports come in. Lineups come from a pool solved per slate,
-    spread from pure projection to heavily ownership-penalised; hockey adds 4-3, 4-2 and 3-3 team
-    stacks and a 4-stack of each of the ten strongest teams, plus same-line (L1/L2), full line + defenceman, and PP1 stacks.
-    Lines and PP units are each team's deployment in its LAST game (NHL shift charts), not tonight's
-    confirmed lines.
   </div>
-  <div class="note" id="status"></div>
+
+  <details class="card pad note">
+    <summary>How it works</summary>
+    <p>Every slate is projected from recent usage, betting lines and player props, then simulated thousands of times with real correlations
+    (a quarterback and his receivers, a hockey line, a pitcher against the hitters he faces). The engine builds a few hundred
+    lineups per slate, plays each against a simulated contest field, and ranks them.</p>
+    <p><b>Tournament</b> takes lineups in the engine's portfolio order: high simulated win rate, spread across different stacks.
+    <b>Cash</b> takes the lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
+    one player can be in (locked players are exempt). If you lock a player who is rare in the engine's lineups, it swaps him in
+    for the closest fit under the cap; those lineups show <span class="chip">edited</span>.</p>
+    <p><b>Boom%</b> = chance of scoring at least <span id="boomx">5</span>× salary (in thousands): the score a tournament winner needs from that spot.
+    <b>Value</b> = projected points per $1,000.</p>
+  </details>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let SLATES = [], SLATE = null, LOCK = new Set(), EXCL = new Set();
-let SORT = {k: "proj", d: -1}, POS = "All", SPORT = null, PICKED = [];
+const BOOM_X = {nfl: 4, cfb: 4, nba: 6, nhl: 3.5, mlb: 4};
+const DEFENDERS = new Set(["G", "DST", "P", "SP", "RP"]);
+let SLATES = [], SLATE = null, SPORT = null, LOCK = new Set(), EXCL = new Set();
+let SORT = {k: "proj", d: -1}, POS = "All", MODE = "gpp", PICKED = [];
 
-const COLS = [
-  ["", ""], ["name", "Player"], ["salary", "Sal"], ["proj", "Proj"],
-  ["own", "Own%"], ["val", "Value"], ["ceil", "Ceil"], ["lev", "Lev"],
-];
-
+// ------------------------------------------------------------ loading
 async function boot() {
   let m;
   try { m = await (await fetch("data/manifest.json?" + Date.now())).json(); }
   catch (e) { $("status").textContent = "No published slates yet."; return; }
-  // Finished slates stay in the manifest until their sport publishes again
-  // (Saturday's college board was the page's default on Monday; an October
-  // MLB board was still listed). Hide anything that locked over 6 hours ago.
+  // Finished slates stay in the manifest until their sport publishes
+  // again: hide anything that locked over 6 hours ago.
   const cutoff = Date.now() - 6 * 3600e3;
   SLATES = (m.slates || []).filter(s => s.file && s.locks && new Date(s.locks) > cutoff);
-  $("updated").textContent = "Updated " + fmtTime(m.updated_at);
-  // Open on the sport whose next slate locks soonest, not whichever the
-  // manifest happens to list first.
+  $("updated").textContent = m.updated_at ? "Updated " + fmtTime(m.updated_at) : "";
   SLATES.sort((a, b) => new Date(a.locks) - new Date(b.locks));
   const sports = [...new Set(SLATES.map(s => s.sport))];
+  if (!sports.length) { $("status").textContent = "No upcoming slates right now. Boards appear a day or so before lock."; return; }
   $("sports").innerHTML = sports.map(s => `<button data-s="${s}">${s.toUpperCase()}</button>`).join("");
   $("sports").onclick = e => { const s = e.target.dataset.s; if (s) pickSport(s); };
   $("slate").onchange = () => loadSlate($("slate").value);
-  if (sports.length) pickSport(sports[0]);
+  const want = new URLSearchParams(location.search).get("sport");
+  pickSport(sports.includes(want) ? want : sports[0]);
 }
 
 function fmtTime(t) {
-  if (!t) return "";
   const d = new Date(t);
-  return isNaN(d) ? t : d.toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"});
+  return isNaN(d) ? String(t) : d.toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"});
 }
 
 function pickSport(s) {
@@ -240,7 +182,7 @@ function pickSport(s) {
   [...$("sports").children].forEach(b => b.classList.toggle("on", b.dataset.s === s));
   const list = SLATES.filter(x => x.sport === s);
   $("slate").innerHTML = list.map(x =>
-    `<option value="${esc(x.file)}">${esc(x.label || x.file)}</option>`).join("");
+    `<option value="${esc(x.file)}">${esc(x.label || x.file)} · ${esc(fmtTime(x.locks))}</option>`).join("");
   if (list.length) loadSlate(list[0].file);
 }
 
@@ -250,564 +192,298 @@ async function loadSlate(file) {
     const r = await fetch(file + "?" + Date.now());
     if (!r.ok) throw new Error("HTTP " + r.status);
     SLATE = await r.json();
-    // never show a malformed lineup (wrong size, a player twice, an unknown index)
-    { const n = ((SLATE.roster || {}).slots || []).length, P = SLATE.players || [];
-      SLATE.lineups = (SLATE.lineups || []).filter(L => Array.isArray(L.p) && (!n || L.p.length === n)
-        && new Set(L.p).size === L.p.length && L.p.every(i => i >= 0 && i < P.length)
-        && new Set(L.p.map(i => P[i].name)).size === L.p.length); }
-  } catch (e) { $("status").textContent = "Could not load " + file + " (" + e.message + ")"; return; }
-  $("status").textContent = "";
-  if (SLATE.sport === "nhl" && "market" in SLATE && !SLATE.market)
-    $("status").innerHTML = '<b style="color:#c0392b">No betting odds on this board.</b> ' +
-      "Goalie win chances and team totals are model-only - check moneylines before picking a goalie or stack.";
-  LOCK.clear(); EXCL.clear(); POS = "All";
-  SLATE.players.forEach((p, i) => {
+  } catch (e) { $("status").textContent = "Could not load this slate (" + e.message + ")."; return; }
+  const P = SLATE.players || [], R = SLATE.roster || {slots: []};
+  // Never show a malformed lineup (wrong size, a player twice, a bad index).
+  const n = R.slots.length;
+  SLATE.lineups = (SLATE.lineups || []).filter(L => Array.isArray(L.p) && L.p.length === n
+    && new Set(L.p).size === n && L.p.every(i => i >= 0 && i < P.length)
+    && new Set(L.p.map(i => P[i].name)).size === n);
+  const qs = SLATE.quantiles, bx = BOOM_X[SLATE.sport] || 5;
+  $("boomx").textContent = bx;
+  P.forEach((p, i) => {
     p.i = i;
-    // Calibrated expected points where the slate has them (see
-    // projection_calibration.py); the model median on older files.
-    p.proj = p.proj ?? p.med;
+    p.proj = p.proj ?? p.med ?? 0;
+    p.ceil = p.ceil ?? p.proj;
     p.val = p.salary ? p.proj / (p.salary / 1000) : 0;
+    p.boom = boomPct(p, qs, bx * (p.salary || 0) / 1000);
+    p.out = p.status === "out" || (p.pp != null && p.pp <= 0) || !(p.proj > 0);
   });
+  LOCK.clear(); EXCL.clear(); POS = "All"; PICKED = []; $("q").value = "";
   const lk = SLATE.locks ? new Date(SLATE.locks) : null;
-  $("lock").textContent = lk && !isNaN(lk) ? "Locks " + lk.toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"}) : "";
-  // Multi-position sports (NBA "PG/SG") filter by every slot a player fills.
-  const positions = [...new Set(SLATE.players.flatMap(p => (p.elig || [p.pos]).filter(x => x !== "UTIL")))];
-  const order = [...new Set(SLATE.roster.slots)].filter(p => positions.includes(p));
-  positions.forEach(p => { if (!order.includes(p)) order.push(p); });
+  $("lock").textContent = lk && !isNaN(lk) ? "Locks " + fmtTime(lk) : "";
+  let st = "";
+  if (!SLATE.lineups.length) st = "Projections are up; the engine's lineups for this slate arrive with the next refresh.";
+  if (SLATE.sport === "nhl" && "market" in SLATE && !SLATE.market)
+    st += ' <span class="warn">No betting odds on this board yet</span> - goalie win chances and team totals are model-only.';
+  $("status").innerHTML = st;
+  // Position filters: the roster's named slots (NBA "G"/"F" included),
+  // never the flex slots or combined labels like "SF/PF".
+  const order = [...new Set(R.slots)].filter(s => !["UTIL", "FLEX", "SFLEX"].includes(s)
+    && P.some(p => p.pos === s || (p.elig || []).includes(s)));
+  P.forEach(p => { if (!order.includes(p.pos) && !p.pos.includes("/") && !order.some(s => fits(p, s))) order.push(p.pos); });
   $("posf").innerHTML = ["All", ...order].map(p => `<button data-p="${p}" class="${p === "All" ? "on" : ""}">${p}</button>`).join("");
-  // Stacks: skaters (or hitters) per team in each pool lineup. Goalies and
-  // pitchers are not part of a stack.
-  const single = new Set(["G", "P"]);
-  (SLATE.lineups || []).forEach(L => {
-    const c = {};
-    L.p.forEach(i => { const q = SLATE.players[i]; if (!single.has(q.pos)) c[q.team] = (c[q.team] || 0) + 1; });
-    L.teams = c;
-    L.stk = Object.entries(c).sort((a, b) => b[1] - a[1]);
-    // Line and power-play groupings, where the slate carries them.
-    const ln = {}, pp = {};
-    L.p.forEach(i => {
-      const q = SLATE.players[i];
-      if (q.lg && /-L\d$/.test(q.lg)) ln[q.lg] = (ln[q.lg] || 0) + 1;
-      if (q.ppu === 1) { const k = q.team + "-PP1"; pp[k] = (pp[k] || 0) + 1; }
-    });
-    // Full line + D: a line's forwards, plus one if a defenceman from that
-    // team is in the lineup - so "4" means the whole line and a D.
-    const dt = {};
-    L.p.forEach(i => { const q = SLATE.players[i]; if (q.pos === "D") dt[q.team] = 1; });
-    const ld = Object.entries(ln).map(([k, c]) => [k + "+D", c + (dt[k.split("-")[0]] || 0)]);
-    L.grp = {team: L.stk,
-             lined: ld.sort((a, b) => b[1] - a[1]),
-             line: Object.entries(ln).sort((a, b) => b[1] - a[1]),
-             pp: Object.entries(pp).sort((a, b) => b[1] - a[1])};
-  });
-  const hasLines = SLATE.players.some(q => q.lg);
-  $("stkby").querySelectorAll("option").forEach(o => o.disabled = o.value !== "team" && !hasLines);
-  $("stkby").value = "team";
-  // Hockey only: NBA also has a "G" slot, but it is a guard, not a goalie.
-  const canStack = SLATE.sport === "nhl";
-  document.querySelectorAll(".stackf").forEach(e => e.classList.toggle("hide", !canStack));
-  document.querySelectorAll(".latef").forEach(e => e.classList.toggle("hide", !["nba", "nhl"].includes(SLATE.sport)));
-  const teams = [...new Set(SLATE.players.filter(q => !single.has(q.pos)).map(q => q.team))].sort();
-  $("stkteam").innerHTML = '<option value="">Any</option>' + teams.map(t => `<option>${esc(t)}</option>`).join("");
-  $("stk").value = "0"; $("stk2").value = "0";
-  const hasSim = (SLATE.lineups || []).some(L => L.top1 != null);
-  $("sort").querySelectorAll("option").forEach(o => { if (["top1", "cash"].includes(o.value)) o.disabled = !hasSim;
-    if (o.value === "top01") o.disabled = !(SLATE.lineups || []).some(L => L.top01 != null);
-    if (o.value === "varied") o.disabled = !hasSim || SLATE.sport !== "nhl";
-    if (o.value === "portvaried") o.disabled = !(SLATE.lineups || []).some(L => L.port != null) || SLATE.sport !== "nhl"; });
-  if (["varied", "portvaried"].includes($("sort").value) && SLATE.sport !== "nhl") $("sort").value = hasSim ? "top1" : "proj";
-  tierLabels();
-  setTierRoi();
-  $("sort").value = hasSim ? "cash" : "proj";
-  applyAuto();
-  drawPlayers(); drawLineups();
+  $("csv").disabled = $("copy").disabled = true;
+  $("nlu").textContent = "";
+  $("buildinfo").textContent = "Lock (✓) or remove (✕) players below, then build. Stacking and ownership are handled for you.";
+  $("go").disabled = !SLATE.lineups.length;
+  drawPlayers(); drawLineups(); tab("players");
 }
 
-// ---------------------------------------------------------------- Auto
-// Settings from the entry count, the slate size and history: the ownership
-// range the nights' actual best lineups came from on slates this size, and
-// (hockey) how they were stacked - docs/data/auto_settings.json, rebuilt
-// nightly by auto_settings.py. Sort by entries comes from the replay
-// backtest when it has enough nights.
-let AUTO = null;
-fetch("data/auto_settings.json?" + Date.now()).then(r => r.ok ? r.json() : null)
-  .then(j => { AUTO = j; if (SLATE) { applyAuto(); drawLineups(); } }).catch(() => {});
-try { const v = localStorage.getItem("dfs-auto"); if (v !== null) $("auto").checked = v === "1"; } catch (e) {}
-try { const v = localStorage.getItem("dfs-entries"); if (v) $("n").value = v; } catch (e) {}
-
-// ---------------------------------------------------------------- contest type
-// Each lineup carries a simulated ROI for the slate's small, mid and large
-// tournament (L.roit); L._r is the one for the contest type picked here.
-// An exact contest size, when typed, overrides the Contest menu (except a
-// cash game): near a size line it returns a blended tier such as "small-mid".
-function csize() { const v = +$("csize").value; return v >= 2 ? v : 0; }
-function tierNow() {
-  const v = $("ctier").value;
-  const e = csize();
-  if (e && v !== "cash") {
-    if (e < 250) return "small";
-    if (e < 1000) return "small-mid";
-    if (e < 5000) return "mid";
-    if (e < 20000) return "mid-large";
-    return "large";
-  }
-  // The contest type is always what you pick; entering 1 lineup no longer
-  // means "cash game" (a single tournament entry was getting cash settings).
-  return v && v !== "auto" ? v : "large";
-}
-const TIER_NAME = {cash: "cash game", small: "small tournament", mid: "mid tournament",
-  large: "large tournament", "small-mid": "small-to-mid tournament", "mid-large": "mid-to-large tournament"};
-// Weight of the bigger tier for a blended size, on a log scale: 500 and
-// 10,000 entries sit exactly halfway.
-function blendW(t) {
-  const e = csize();
-  if (t === "small-mid") return Math.min(1, Math.max(0, Math.log(e / 250) / Math.log(4)));
-  if (t === "mid-large") return Math.min(1, Math.max(0, Math.log(e / 5000) / Math.log(4)));
-  return null;
-}
-function tierContest(t) {
-  if (!SLATE) return null;
-  if (SLATE.tiers && SLATE.tiers[t]) return SLATE.tiers[t];
-  return t === "large" ? SLATE.contest : null;
-}
-function tierLabels() {
-  const base = {small: "Small tournament (under 500 entries)", mid: "Mid tournament (500–10K entries)",
-    large: "Large tournament (10K+ entries)"};
-  $("ctier").querySelectorAll("option").forEach(o => {
-    const c = tierContest(o.value);
-    if (base[o.value]) o.textContent = base[o.value] + (c && c.real !== false && c.name
-      ? ` — e.g. ${c.name.replace(/\s*\[.*$/, "")} ($${c.fee}, ${Number(c.entries).toLocaleString()})` : "");
-  });
-}
-function setTierRoi() {
-  const t = tierNow();
-  (SLATE.lineups || []).forEach(L => {
-    const rt = L.roit || {};
-    if (t.includes("-")) {
-      const [a, b] = t.split("-"), w = blendW(t);
-      const ra = rt[a] ?? (a === "large" ? L.roi : null), rb = rt[b] ?? (b === "large" ? L.roi : null);
-      L._r = ra != null && rb != null ? (1 - w) * ra + w * rb : (ra ?? rb ?? null);
-    } else {
-      L._r = t === "cash" ? null : (rt[t] ?? (t === "large" ? L.roi : null));
+// Chance of beating t, read off the player's simulated quantiles (or a
+// normal curve through his projection and ceiling where there are none).
+function boomPct(p, qs, t) {
+  if (!(t > 0)) return 0;
+  const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+  if (Array.isArray(p.q) && Array.isArray(qs) && p.q.length === qs.length) {
+    const q = p.q, k = q.length - 1;
+    if (t <= q[0]) return 100 * (1 - qs[0] * t / Math.max(q[0], 1e-9));
+    for (let j = 1; j <= k; j++) if (t <= q[j]) {
+      const f = (t - q[j - 1]) / Math.max(q[j] - q[j - 1], 1e-9);
+      return 100 * (1 - (qs[j - 1] + f * (qs[j] - qs[j - 1])));
     }
-  });
-  const has = t !== "cash" && (SLATE.lineups || []).some(L => L._r != null);
-  const ro = $("sort").querySelector('option[value="roi"]');
-  ro.disabled = !has;
-  $("sort").querySelector('option[value="roilow"]').disabled = !has;
-  const c = tierContest(t);
-  ro.textContent = has && c && c.name
-    ? `Simulated ROI — ${c.name.replace(/\s*\[.*$/, "")} ($${c.fee}, ${Number(c.entries).toLocaleString()} entries)`
-    : "Simulated ROI — " + (t === "cash" ? "not for cash games" : "this contest type");
-  if (!has && ["roi", "roilow"].includes($("sort").value)) $("sort").value = "cash";
-}
-try { const v = localStorage.getItem("dfs-ctier"); if (v && v !== "auto") $("ctier").value = v; } catch (e) {}
-try { const v = localStorage.getItem("dfs-csize"); if (v) $("csize").value = v; } catch (e) {}
-$("csize").oninput = () => {
-  try { localStorage.setItem("dfs-csize", $("csize").value); } catch (e) {}
-  setTierRoi(); applyAuto(); drawLineups();
-};
-$("ctier").oninput = () => {
-  try { localStorage.setItem("dfs-ctier", $("ctier").value); } catch (e) {}
-  setTierRoi(); applyAuto(); drawLineups();
-};
-
-function applyAuto() {
-  const on = $("auto").checked;
-  // Auto owns every lineup setting; only entry count and contest stay yours.
-  ["sort", "expo", "ownmin", "ownmax", "stk", "stk2", "stkby", "stkteam", "mpt", "late", "scenonly"].forEach(id => $(id).disabled = on);
-  if (!on || !SLATE) { $("autoinfo").textContent = ""; return; }
-  $("scenonly").checked = false; $("stkteam").value = ""; $("late").value = "1";
-  const N = Math.max(1, +$("n").value || 1);
-  const pool = SLATE.lineups || [];
-  const hasSim = pool.some(L => L.top1 != null), hasPort = pool.some(L => L.port != null);
-  const games = new Set(SLATE.players.map(p => p.game || p.team)).size;
-  const conf = (AUTO && AUTO[SLATE.sport]) || {};
-  const bucket = (conf.buckets || []).find(b => games >= b.games[0] && games <= b.games[1])
-    || (conf.all && conf.all.slates >= 3 ? conf.all : null);
-  const why = [`for a ${TIER_NAME[tierNow()]}${csize() && $("ctier").value !== "cash" ? ` (${csize().toLocaleString()} entries)` : ""} — change Contest above if that's wrong`];
-  // Rules learned by optimize_settings.py from the replay backtest, per
-  // entry count: sort, ownership filter (relative to this pool), exposure
-  // cap and (hockey/football) a stack floor. Falls back to the defaults.
-  const rk = N <= 1 ? "1" : N <= 3 ? "3" : N <= 7 ? "5" : N <= 14 ? "10" : N <= 30 ? "20" : "40";
-  const tier = tierNow();
-  const tr = conf.tier_rules || {};
-  // A blended size whose rules have not been learned yet falls back to the
-  // nearer of its two tiers.
-  const tkey = tr[tier] ? tier : tier.includes("-") ? tier.split("-")[blendW(tier) >= 0.5 ? 1 : 0] : tier;
-  const rule = (tr[tkey] || {})[rk]
-    || ((tier === "cash" && rk === "1") || (tier === "large" && rk !== "1") ? (conf.rules || {})[rk] : null);
-  // sort
-  let sort;
-  if (!hasSim) sort = "proj";
-  else if (rule && (rule.sort !== "port" || hasPort) &&
-           (!["roi", "roilow"].includes(rule.sort) || pool.some(L => L._r != null))) sort = rule.sort;
-  else if (N === 1) sort = "cash";
-  else sort = hasPort ? "port" : "top1";
-  if (SLATE.sport === "nhl" && hasSim && N >= 2 && tier !== "cash") sort = "varied";
-  // NHL 10+ entries (2026-12-02 replay, 16 slates on final results): the
-  // first-place set with the same goalie/stack limits - best lineup 93rd pct
-  // at 10 entries vs 88th for the varied top-1% order, 98th vs 95th at 20.
-  if (SLATE.sport === "nhl" && hasPort && N >= 10 && tier !== "cash") sort = "portvaried";
-  // First-place set (2026-12-02 replay, 13 NBA nights on final results):
-  // the set chosen to win the most simulated nights, from a pool with 600
-  // scenario lineups, held a top-1% lineup on 69% of nights at 20 entries
-  // (top-1% sort: 46%) and its best lineup averaged the 99.2nd percentile.
-  const fp = SLATE.sport === "nba" && hasPort && N >= 2 && tier !== "cash";
-  if (fp) sort = "port";
-  const fpAny = fp || sort === "portvaried";
-  $("sort").value = sort;
-  const label = {roi: "simulated ROI", roilow: "lowest simulated ROI", port: "best set (the set that wins the most simulated nights)", varied: "best set with varied goalies and stacks (max 30% of entries on any goalie or stack; 19-slate replay)", portvaried: "first-place set with varied goalies and stacks (max 30% on any goalie or stack; 16-slate replay)", top1: "top-1% rate", top01: "top-0.1% rate", cash: "cash rate", proj: "projection", ceil: "ceiling"};
-  why.push(!hasSim ? "no simulated lineups on this slate → sorted by projection" :
-    `${N} ${N === 1 ? "entry" : "entries"} in a ${TIER_NAME[tier]} → ${label[sort] || sort}` + (fpAny ? (SLATE.sport === "nba" ? " (replay of 13 NBA nights: top-1% lineup on 69% of nights at 20 entries vs 46% for top-1% sort)" : " (replay of 16 NHL slates: best lineup 93rd pct at 10 entries, 98th at 20)") : rule ? ` (backtest: ${rule.evidence})`
-      : " (standard default — not enough backtested slates for this sport yet)"));
-  // exposure
-  const expo = fpAny ? 100 : rule ? Math.round(rule.expo * 100) : N <= 4 ? 100 : N <= 10 ? 60 : N <= 20 ? 50 : 40;
-  $("expo").value = expo;
-  if (expo < 100) why.push(`max ${expo}% exposure`);
-  // ownership range (tournament entries only)
-  let lo = "", hi = "";
-  if (fpAny) {
-    why.push("first-place set: no ownership filter, exposure cap or stack floor - the set itself spreads the bets (replay of past slates)");
-  } else if (rule && rule.own && rule.own !== "none" && pool.length) {
-    const o = pool.map(L => L.own).sort((a, b) => a - b);
-    const qt = f => o[Math.min(o.length - 1, Math.floor(f * (o.length - 1)))];
-    if (rule.own === "low") { lo = 0; hi = Math.ceil(qt(0.5)); }
-    if (rule.own === "mid") { lo = Math.floor(qt(0.2)); hi = Math.ceil(qt(0.8)); }
-    if (rule.own === "high") { lo = Math.floor(qt(0.5)); hi = Math.ceil(o[o.length - 1]); }
-    why.push(`total own ${lo}–${hi}% (${rule.own === "low" ? "lower-owned half" : rule.own === "mid" ? "middle" : "higher-owned half"} of this pool, from the backtest)`);
-  } else if (!rule && N > 1 && bucket) {
-    lo = bucket.own_lo; hi = bucket.own_hi;
-    // never filter the pool below what the entries need
-    const need = Math.max(N + 5, 2 * N);
-    while (pool.filter(L => L.own >= lo && L.own <= hi).length < need && (lo > 0 || hi < 400)) {
-      lo = Math.max(0, lo - 10); hi += 10;
-    }
-    const size = !bucket.games ? "all sizes" : bucket.games[1] >= 99 ? `${bucket.games[0]}+ games`
-      : `${bucket.games[0]}–${bucket.games[1]} games`;
-    why.push(`total own ${lo}–${hi}% (where the best lineups came from on ${bucket.slates} past ` +
-      `${SLATE.sport.toUpperCase()} slates of ${size})`);
+    // Past the top quantile: a normal tail through the last two.
+    const z1 = zOf(qs[k - 1]), z2 = zOf(qs[k]), sd = Math.max((q[k] - q[k - 1]) / (z2 - z1), 1e-6);
+    return 100 * (1 - Phi(z2 + (t - q[k]) / sd));
   }
-  $("ownmin").value = lo; $("ownmax").value = hi;
-  // hockey stacks
-  if (SLATE.sport === "nhl") {
-    $("stkby").value = "team"; $("mpt").value = "0";
-    const st = fpAny ? 0 : rule ? (rule.stack || 0) : N > 1 && bucket && bucket.stack >= 2 ? bucket.stack : 0;
-    const st2 = fpAny || rule ? 0 : N > 1 && bucket && bucket.stack2 ? 2 : 0;
-    $("stk").value = String(st); $("stk2").value = String(st2);
-    if (st) why.push(`${st}+ from one team${st2 ? " and a second 2+ stack" : ""} (how those slates' best lineups were built)`);
-  }
-  if (SLATE.sport === "cfb") {
-    $("stkby").value = "team"; $("stk2").value = "0";
-    const st = rule && rule.stack ? rule.stack : 0;
-    $("stk").value = String(st);
-    if (st) why.push(`${st}+ from one team (QB stack; from the backtest)`);
-  }
-  // How much to trust this: nights behind the rule, and 1-3 entries learn
-  // from very few top-1% finishes, so the sorts are hard to tell apart there.
-  const nights = fpAny ? (SLATE.sport === "nba" ? 13 : 16) : +((((rule || {}).evidence || "").match(/(\d+) nights/) || [])[1] || 0);
-  const lv = ["weak", "medium", "strong"];
-  let li = nights >= 300 ? 2 : nights >= 80 ? 1 : 0;
-  if (N <= 3) li = Math.max(0, li - 1);
-  why.push(`evidence: ${lv[li]}${nights ? ` (${nights} past slates)` : " (defaults)"}` +
-    (N <= 3 ? " — with 1–3 entries the sorts are close; compare the #1 of each below" : ""));
-  $("autoinfo").textContent = "Auto: " + why.join(" · ");
+  const sd = Math.max((p.ceil - p.proj) / 1.2816, p.proj * 0.25, 1);
+  return 100 * (1 - Phi((t - p.proj) / sd));
 }
+function zOf(u) { let lo = -6, hi = 6; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (0.5 * (1 + erf(m / Math.SQRT2)) < u) lo = m; else hi = m; } return (lo + hi) / 2; }
+function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+  return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496735) * t + 0.254829592) * t * Math.exp(-x * x)); }
 
-// For 1-3 entries: the #1 lineup under each sort, side by side.
-function drawSbs() {
-  const N = Math.max(1, +$("n").value || 1), pool = SLATE && SLATE.lineups || [];
-  const box = $("sbs");
-  if (N > 3 || !pool.length) { box.style.display = "none"; return; }
-  const P = SLATE.players;
-  const sorts = [["Highest ROI", L => L._r ?? -1e9], ["Top 1%", L => L.top1 ?? -1e9],
-                 ["Cash", L => L.cash ?? -1e9], ["Projection", L => L.proj]];
-  box.innerHTML = "<b>#1 lineup by each sort</b>" + sorts.map(([lab, f]) => {
-    const so = $("scenonly").checked;
-    const cand = pool.filter(L => so ? L.src === "scenario"
-      : !L.optin && !(L.src === "scenario" && lab === "Highest ROI"));
-    if (!cand.length) return "";
-    const safe = cand.filter(L => !L.unl);
-    const L = (safe.length ? safe : cand).reduce((a, b) => f(b) > f(a) ? b : a);
-    return `<div style="margin-top:4px"><b>${lab}:</b> ${L.proj.toFixed(1)} proj` +
-      (L.top1 != null ? ` · ${L.top1.toFixed(1)}% top-1%` : "") +
-      (L._r != null ? ` · ${L._r > 0 ? "+" : ""}${L._r.toFixed(0)}% ROI` : "") +
-      ` · ${L.own.toFixed(0)}% own${L.src === "scenario" ? " · SCENARIO" : ""}<br><span class="muted">` +
-      L.p.map(i => esc(P[i].name)).join(", ") + "</span></div>";
-  }).join("");
-  box.style.display = "";
-}
-try { $("scenonly").checked = localStorage.getItem("dfs-scenonly") === "1"; } catch (e) {}
-$("scenonly").onchange = () => {
-  try { localStorage.setItem("dfs-scenonly", $("scenonly").checked ? "1" : "0"); } catch (e) {}
-  drawLineups();
-};
-$("auto").onchange = () => {
-  try { localStorage.setItem("dfs-auto", $("auto").checked ? "1" : "0"); } catch (e) {}
-  applyAuto(); drawLineups();
-};
-
-$("posf").onclick = e => {
-  const p = e.target.dataset.p; if (!p) return;
-  POS = p; [...$("posf").children].forEach(b => b.classList.toggle("on", b.dataset.p === p));
-  drawPlayers();
-};
-$("q").oninput = drawPlayers;
+// ------------------------------------------------------------ players
+const COLS = [["", "", ""], ["name", "Player", "l"], ["salary", "Sal"], ["proj", "Proj"], ["ceil", "Ceil"],
+  ["own", "Own%"], ["boom", "Boom%"], ["val", "Value"]];
 
 function drawPlayers() {
   if (!SLATE) return;
+  $("ptbl").tHead.innerHTML = "<tr>" + COLS.map(([k, t, c]) =>
+    `<th data-k="${k}" class="${c || ""} ${SORT.k === k ? "on" : ""}">${t}${SORT.k === k && k ? (SORT.d < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + "</tr>";
   const q = $("q").value.trim().toLowerCase();
-  const head = COLS.map(([k, h]) =>
-    `<th data-k="${k}" class="${["name",""].includes(k) ? "l" : ""}">${h}${SORT.k === k ? (SORT.d < 0 ? " ▾" : " ▴") : ""}</th>`).join("");
-  $("ptbl").tHead.innerHTML = "<tr>" + head + "</tr>";
-  let rows = SLATE.players.filter(p =>
-    (POS === "All" || (p.elig || [p.pos]).includes(POS)) &&
-    (!q || p.name.toLowerCase().includes(q) || String(p.team).toLowerCase().includes(q)));
-  const k = SORT.k;
-  rows.sort((a, b) => {
-    const A = a[k], B = b[k];
-    return (typeof A === "string" ? A.localeCompare(B) : (A ?? -1e9) - (B ?? -1e9)) * SORT.d;
-  });
-  $("ptbl").tBodies[0].innerHTML = rows.map(p => {
-    const cls = LOCK.has(p.i) ? "locked" : EXCL.has(p.i) ? "excl" : "";
-    const flag = (p.doubtful ? '<span class="tag">Q</span>' : "")
-      + (p.chalk ? `<span class="tag" style="background:#c0392b;color:#fff" title="in the optimal lineup ${Math.round((p.opt || 0) * 100)}% of the time">CHALK</span>` : "")
-      + (p.chk ? `<span class="tag" style="background:var(--warn)" title="${esc(p.chk)}">CHECK</span>` : "");
-    return `<tr class="${cls}">
-      <td class="l"><button class="tog ${LOCK.has(p.i) ? "lk" : ""}" data-lock="${p.i}">✓</button>
-        <button class="tog ${EXCL.has(p.i) ? "ex" : ""}" data-ex="${p.i}">✕</button></td>
-      <td class="l nm">${esc(p.name)}${flag}<div class="muted">${esc(p.pos)} · ${esc(p.team)}${p.opp ? " v " + esc(p.opp) : ""}${p.line ? " · " + esc(p.line) : ""}${p.ppu ? " · PP" + p.ppu : ""}${p.min ? " · " + Math.round(p.min) + " min" : ""}${p.implied ? " · team " + p.implied : ""}${p.gst && p.gst !== "backup" ? " · " + esc(p.gst) + " starter" : (p.g_started && !p.gst ? " · started last game" : "")}${p.news ? ' · <span class="tag">' + esc(p.news) + "</span>" : ""}</div></td>
-      <td>$${((p.salary || 0) / 1000).toFixed(1)}k</td><td><b>${num(p.proj)}</b></td>
-      <td><b>${num(100 * (p.own || 0))}</b></td><td>${num(p.val, 2)}</td><td>${num(p.ceil)}</td><td>${num(p.lev, 2)}</td></tr>`;
-  }).join("");
+  const P = SLATE.players;
+  const elig = p => POS === "All" || p.pos === POS || (p.elig || []).includes(POS);
+  let rows = P.filter(p => elig(p) && (!q || (p.name + " " + p.team).toLowerCase().includes(q)));
+  const outN = rows.filter(p => p.out && !LOCK.has(p.i)).length;
+  rows = rows.filter(p => !p.out || LOCK.has(p.i));
+  const k = SORT.k || "proj";
+  rows.sort((a, b) => k === "name" ? SORT.d * a.name.localeCompare(b.name) : SORT.d * ((a[k] ?? 0) - (b[k] ?? 0)));
+  const HOT = pctl(P.filter(p => !p.out).map(p => p.boom), 0.85);
+  $("ptbl").tBodies[0].innerHTML = rows.slice(0, 400).map(p => {
+    const tag = p.status && p.status !== "clear" ? `<span class="tag">${esc(p.status.toUpperCase())}</span>`
+      : p.pp != null && p.pp < 0.95 ? `<span class="tag" title="${Math.round(100 * p.pp)}% to play">Q</span>` : "";
+    const news = p.news ? ` title="${esc(typeof p.news === "string" ? p.news : JSON.stringify(p.news))}"` : "";
+    return `<tr class="${LOCK.has(p.i) ? "lk" : EXCL.has(p.i) ? "ex" : ""}">
+      <td class="l"><button class="tog ${LOCK.has(p.i) ? "lk" : ""}" data-lk="${p.i}" title="Lock in every lineup">✓</button>
+        <button class="tog ${EXCL.has(p.i) ? "ex" : ""}" data-ex="${p.i}" title="Remove from all lineups">✕</button></td>
+      <td class="l nm"${news}><b>${esc(p.name)}</b>${tag}<div class="sub">${esc(p.pos)} · ${esc(p.team)}${p.opp ? " vs " + esc(p.opp) : ""}</div></td>
+      <td>$${(p.salary || 0).toLocaleString()}</td>
+      <td><b>${p.proj.toFixed(1)}</b></td>
+      <td>${p.ceil.toFixed(1)}</td>
+      <td>${(100 * (p.own || 0)).toFixed(1)}</td>
+      <td class="${p.boom >= HOT && p.boom > 0 ? "hot" : ""}">${p.boom.toFixed(0)}</td>
+      <td>${p.val.toFixed(2)}</td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="l note pad">No players match.</td></tr>`;
+  $("pnote").textContent = (outN ? `${outN} players ruled out are hidden. ` : "") +
+    (LOCK.size || EXCL.size ? `${LOCK.size} locked · ${EXCL.size} removed.` : "");
 }
-const num = (v, d = 1) => (v == null || !isFinite(v)) ? "–" : Number(v).toFixed(d);
+const pctl = (xs, f) => { const s = xs.slice().sort((a, b) => a - b); return s.length ? s[Math.floor(f * (s.length - 1))] : 0; };
 
 $("ptbl").onclick = e => {
   const th = e.target.closest("th");
-  if (th && th.dataset.k) {
-    const k = th.dataset.k; SORT = {k, d: SORT.k === k ? -SORT.d : (["name","pos","team","opp"].includes(k) ? 1 : -1)};
-    return drawPlayers();
-  }
-  const l = e.target.dataset.lock, x = e.target.dataset.ex;
-  if (l != null) { const i = +l; LOCK.has(i) ? LOCK.delete(i) : (LOCK.add(i), EXCL.delete(i)); }
-  if (x != null) { const i = +x; EXCL.has(i) ? EXCL.delete(i) : (EXCL.add(i), LOCK.delete(i)); }
-  if (l != null || x != null) { drawPlayers(); drawLineups(); }
+  if (th && th.dataset.k) { const k = th.dataset.k; SORT = {k, d: SORT.k === k ? -SORT.d : (k === "name" ? 1 : -1)}; drawPlayers(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.lk) { const i = +b.dataset.lk; LOCK.has(i) ? LOCK.delete(i) : (LOCK.add(i), EXCL.delete(i)); }
+  if (b.dataset.ex) { const i = +b.dataset.ex; EXCL.has(i) ? EXCL.delete(i) : (EXCL.add(i), LOCK.delete(i)); }
+  drawPlayers();
 };
-
-document.querySelector(".tabs").onclick = e => {
-  const t = e.target.dataset.tab; if (!t) return;
-  [...document.querySelectorAll(".tabs button")].forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  $("tab-players").classList.toggle("hide", t !== "players");
-  $("tab-lineups").classList.toggle("hide", t !== "lineups");
-};
-["ownmin", "ownmax", "expo", "sort", "stkby", "stk", "stk2", "stkteam", "mpt", "late"].forEach(id => $(id).oninput = drawLineups);
-$("n").oninput = () => {
-  try { localStorage.setItem("dfs-entries", $("n").value); } catch (e) {}
-  setTierRoi(); applyAuto(); drawLineups();
-};
-// Lineups already update as settings change; the button re-runs and jumps to them.
-$("build").onclick = () => { drawLineups(); $("lulist").scrollIntoView({behavior: "smooth"}); };
-
-function drawFeeds() {
-  const box = $("feeds"), f = (SLATE && SLATE.feeds) || [];
-  if (!f.length) { box.style.display = "none"; box.innerHTML = ""; return; }
-  box.style.display = "";
-  box.innerHTML = `<b style="color:#d33">Data feed problem</b>`
-    + f.map(x => `<div style="margin-top:4px"><b>${esc(x.feed)}</b> — ${esc(x.msg)}</div>`).join("");
+$("posf").onclick = e => { const p = e.target.dataset.p; if (!p) return; POS = p;
+  [...$("posf").children].forEach(b => b.classList.toggle("on", b.dataset.p === p)); drawPlayers(); };
+$("q").oninput = drawPlayers;
+$("mode").onclick = e => { const m = e.target.dataset.m; if (!m) return; MODE = m;
+  [...$("mode").children].forEach(b => b.classList.toggle("on", b.dataset.m === m));
+  $("expo").value = m === "cash" ? 100 : 50; };
+$("tabs").onclick = e => { const t = e.target.closest("button"); if (t) tab(t.dataset.t); };
+function tab(t) {
+  [...$("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  ["players", "lineups", "expo"].forEach(x => $("t-" + x).classList.toggle("hide", x !== t));
 }
 
-function drawChecks() {
-  drawFeeds();
-  const box = $("checks"), c = (SLATE && SLATE.checks) || [];
-  if (!c.length) { box.style.display = "none"; box.innerHTML = ""; return; }
-  box.style.display = "";
-  box.innerHTML = `<b>Check before lock</b> <span class="muted">(${c.length})</span>`
-    + c.map(x => `<div style="margin-top:4px"><b>${esc(x.name)}</b>${x.top ? ` <span class="muted">· in ${x.top} of top 13</span>` : ""} — ${esc(x.msg)}</div>`).join("");
+// ------------------------------------------------------------ slots
+// Can player p fill roster slot s?
+function fits(p, s) {
+  if (p.pos === s || (p.elig || []).includes(s)) return true;
+  const fx = SLATE.roster.flex_positions || [];
+  if (s === "SFLEX") return fx.includes(p.pos);
+  if (s === "FLEX") return fx.includes(p.pos) && !(SLATE.roster.slots.includes("SFLEX") && p.pos === "QB");
+  if (s === "UTIL") return fx.length ? fx.includes(p.pos) : !DEFENDERS.has(p.pos);
+  return false;
 }
 
-function drawLineups() {
-  if (!SLATE) return;
-  drawChecks();
-  const pool = SLATE.lineups || [];
-  if (!pool.length) {
-    $("poolinfo").textContent = "This slate has no lineup pool yet — it appears on the next publish.";
-    $("lulist").innerHTML = ""; $("xtbl").tBodies[0].innerHTML = ""; PICKED = [];
-    ["s-n","s-proj","s-own","s-ceil"].forEach(id => $(id).textContent = "–");
-    return;
+// Slot each player: builders that assign slots (NBA) say so; otherwise
+// a matching over the roster (named slots first, flex slots last).
+function slotOrder(L) {
+  const P = SLATE.players, slots = SLATE.roster.slots;
+  if (L.s && L.s.length === L.p.length) return L.s.map((s, k) => [s, L.p[k]]);
+  const out = slots.map(s => [s, null]), used = new Set();
+  const order = slots.map((s, k) => k).sort((a, b) =>
+    L.p.filter(i => fits(P[i], slots[a])).length - L.p.filter(i => fits(P[i], slots[b])).length);
+  const assign = (j) => {
+    if (j === order.length) return true;
+    const k = order[j];
+    for (const i of L.p) if (!used.has(i) && fits(P[i], slots[k])) {
+      used.add(i); out[k][1] = i;
+      if (assign(j + 1)) return true;
+      used.delete(i); out[k][1] = null;
+    }
+    return false;
+  };
+  if (!assign(0)) { const left = L.p.filter(i => !out.some(o => o[1] === i)); out.forEach(o => { if (o[1] == null) o[1] = left.shift(); }); }
+  return out;
+}
+
+// ------------------------------------------------------------ build
+// Swap locked players in and removed players out of an engine lineup:
+// the swap that costs the least projection and stays under the cap.
+function repair(L) {
+  const P = SLATE.players, cap = SLATE.roster.salary_cap || 50000, maxTeam = SLATE.roster.max_per_team || 99;
+  let sl = slotOrder(L).map(([s, i]) => [s, i]), changed = false;
+  const sal = () => sl.reduce((t, [, i]) => t + (P[i].salary || 0), 0);
+  const inL = i => sl.some(o => o[1] === i);
+  const teamN = (t, skip) => sl.filter(([, i], k) => k !== skip && P[i].team === t && !DEFENDERS.has(P[i].pos)).length;
+  for (const x of LOCK) {
+    if (inL(x)) continue;
+    let best = null;
+    sl.forEach(([s, i], k) => {
+      if (LOCK.has(i) || !fits(P[x], s)) return;
+      if (sal() - (P[i].salary || 0) + (P[x].salary || 0) > cap) return;
+      if (!DEFENDERS.has(P[x].pos) && teamN(P[x].team, k) + 1 > maxTeam) return;
+      const cost = P[i].proj - P[x].proj;
+      if (!best || cost < best.cost) best = {k, cost};
+    });
+    if (!best) return null;
+    sl[best.k][1] = x; changed = true;
   }
-  const lo = +$("ownmin").value || 0, hi = +$("ownmax").value || 1e9;
-  const N = Math.max(1, +$("n").value || 1), cap = Math.max(1, +$("expo").value || 100) / 100;
-  const k = $("sort").value;
-  const s1 = +$("stk").value, s2 = +$("stk2").value, st = $("stkteam").value;
-  const by = $("stkby").value;
-  const mpt = SPORT === "nhl" ? +$("mpt").value : 0;
-  // Players in the last games (NBA): the latest tip time on the slate, and
-  // any other game tipping at that same time (within 5 minutes).
-  const starts = SLATE.players.map(p => p.start ? Date.parse(p.start) : NaN);
-  const lastTip = Math.max(...starts.filter(x => !isNaN(x)));
-  const lateN = (SPORT === "nba" || SPORT === "nhl") && isFinite(lastTip) && new Set(starts.filter(x => !isNaN(x))).size > 1 ? +$("late").value : 0;
-  const isLate = i => starts[i] >= lastTip - 5 * 60e3;
-  // Lineups without stored stacks (college): count teams on the fly, once.
-  const teamCounts = L => L._tc || (L._tc = Object.entries(L.p.reduce((m, i) => {
-    const t = SLATE.players[i].team; m[t] = (m[t] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]));
-  const G = L => (L.grp || {team: L.stk || teamCounts(L)})[by] || [];
-  let ok = pool.filter(L =>
-    L.own >= lo && L.own <= hi &&
-    (!mpt || ((L.stk || [])[0] || [, 0])[1] <= mpt) &&
-    (!lateN || L.p.filter(isLate).length >= lateN) &&
-    (!s1 || (G(L)[0] || [, 0])[1] >= s1) &&
-    (!s2 || (G(L)[1] || [, 0])[1] >= s2) &&
-    (!st || G(L).some(([k, c]) => (k === st || k.startsWith(st + "-")) && c >= Math.max(s1, 2))) &&
-    // NHL goalie x stack grid lineups only for 10+ entries (14-slate replay).
-    !(N < 10 && String(L.src || "").startsWith("grid ")) &&
-    [...LOCK].every(i => L.p.includes(i)) &&
-    !L.p.some(i => EXCL.has(i)) &&
-    ($("scenonly").checked ? L.src === "scenario"
-      // Scenario lineups' simulated ROI runs ahead of their real results
-      // (NFL 2019-21, NBA 2017-21 backtests), so the ROI sorts skip them;
-      // opt-in sports (NBA) show them only when asked for.
-      : !L.optin && !(L.src === "scenario" && (k === "roi" || k === "roilow"))));
-  if (!ok.length && $("scenonly").checked) {
-    $("poolinfo").textContent = pool.some(L => L.src === "scenario")
-      ? "No SCENARIO lineups pass these settings - loosen a filter, or untick SCENARIO lineups only."
-      : "This slate has no SCENARIO lineups (it was built before they were added, or has not been rebuilt yet).";
-    $("lulist").innerHTML = ""; $("xtbl").tBodies[0].innerHTML = ""; PICKED = [];
-    ["s-n","s-proj","s-own","s-ceil"].forEach(id => $(id).textContent = "–");
-    return;
+  for (let k = 0; k < sl.length; k++) {
+    const [s, i] = sl[k];
+    if (!EXCL.has(i) && !P[i].out) continue;
+    if (LOCK.has(i)) continue;
+    const room = cap - sal() + (P[i].salary || 0);
+    let best = null;
+    for (const z of P) if (!z.out && !EXCL.has(z.i) && !inL(z.i) && fits(z, s) && (z.salary || 0) <= room
+        && (DEFENDERS.has(z.pos) || teamN(z.team, k) + 1 <= maxTeam) && (!best || z.proj > best.proj)) best = z;
+    if (!best) return null;
+    sl[k][1] = best.i; changed = true;
   }
-  ok.sort((a, b) => (k === "port" || k === "portvaried") ? ((a.port ?? 1e3 - (a.top1 || 0)) - (b.port ?? 1e3 - (b.top1 || 0)))
-    : k === "roilow" ? (a._r ?? 1e9) - (b._r ?? 1e9)
-    : k === "roi" ? (b._r ?? -1e9) - (a._r ?? -1e9)
-    : k === "ownhi" ? b.own - a.own
-    : k === "varied" ? (b.top1 || 0) - (a.top1 || 0)
-    : k === "top01" ? ((b.top01 || 0) - (a.top01 || 0)) || ((b.top1 || 0) - (a.top1 || 0))
-    : (k === "own" || k === "dup") ? a[k] - b[k] : b[k] - a[k]);
-  // Lineups built on a player under 50% to play always go after the rest.
-  ok.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
-  // Greedy portfolio: best first, skipping any lineup that would push a
-  // player past the exposure cap. Locked players are exempt - you asked
-  // for them in every lineup.
-  let count, capUsed = cap;
-  // NHL varied set: no goalie and no main stack team in more than 30% of
-  // the entries (3 of 10, 2 of 5, 1 of 3). Nobody can call the night's
-  // goalie or the no-name goal scorer, so the set spreads its bets. Replay
-  // of 19 graded NHL slates, ranked by Top 1% with these limits vs without:
-  // a top-1% finish 47% vs 37% of slates with 10 entries, 32% vs 26% with 5,
-  // 26% vs 16% with 3, 53% vs 37% with 20.
-  const varied = k === "varied" || k === "portvaried", vcap = Math.max(1, Math.ceil(0.3 * N));
-  const gOf = L => L.p.find(i => SLATE.players[i].pos === "G");
-  const sOf = L => ((L.stk || [])[0] || [""])[0];
+  if (!changed) return L;
+  const p = sl.map(o => o[1]), sum = f => p.reduce((t, i) => t + (P[i][f] || 0), 0);
+  const d = f => sum(f) - L.p.reduce((t, i) => t + (P[i][f] || 0), 0);
+  return {p, s: sl.map(o => o[0]), proj: sum("proj"), ceil: L.ceil + d("ceil"), sal: sum("salary"),
+          own: 100 * sum("own"), edited: true, rank: L.rank};
+}
+
+function build() {
+  if (!SLATE || !SLATE.lineups.length) return;
+  const P = SLATE.players;
+  const N = Math.min(150, Math.max(1, Math.round(+$("n").value || 1))); $("n").value = N;
+  const cap = Math.min(100, Math.max(1, +$("expo").value || 100)) / 100;
+  // Order: Tournament = the engine's portfolio order (simulated win rate,
+  // spread across stacks), then the rest by win rate. Cash = the lineups
+  // that most often finish in the top half. A lineup leaning on a player
+  // who may sit always goes last.
+  const pool = SLATE.lineups.slice();
+  const gpp = L => (L.port ?? 1e4 - 100 * (L.top1 || 0));
+  pool.sort(MODE === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj : (a, b) => gpp(a) - gpp(b));
+  pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
+  pool.forEach((L, k) => L.rank = k);
+  const clean = [], fixed = [], seen = new Set();
+  for (const L of pool) {
+    const r = repair(L);
+    if (!r) continue;
+    const key = r.p.slice().sort((a, b) => a - b).join(",");
+    if (seen.has(key)) continue; seen.add(key);
+    (r.edited ? fixed : clean).push(r);
+  }
+  const ok = clean.concat(fixed);
+  let used = cap, count;
   const pick = c => {
-    count = new Map(); PICKED = [];
-    const gc = new Map(), sc = new Map();
+    PICKED = []; count = new Map();
     const maxN = Math.max(1, Math.floor(c * N));
     for (const L of ok) {
       if (PICKED.length >= N) break;
       if (L.p.some(i => !LOCK.has(i) && (count.get(i) || 0) >= maxN)) continue;
-      if (varied) {
-        const g = gOf(L), t = sOf(L);
-        if ((gc.get(g) || 0) >= vcap && !LOCK.has(g)) continue;
-        if ((sc.get(t) || 0) >= vcap) continue;
-        gc.set(g, (gc.get(g) || 0) + 1); sc.set(t, (sc.get(t) || 0) + 1);
-      }
       PICKED.push(L); L.p.forEach(i => count.set(i, (count.get(i) || 0) + 1));
     }
   };
   pick(cap);
-  // Auto never leaves entries empty: when the pool is too concentrated for
-  // the exposure cap, raise it just enough to fill them, and say so.
-  while ($("auto").checked && PICKED.length < Math.min(N, ok.length) && capUsed < 1) {
-    capUsed = Math.min(1, capUsed + 0.1); pick(capUsed);
+  // Never leave entries empty: when the pool leans on a few players,
+  // raise the cap just enough to fill them, and say so.
+  while (PICKED.length < Math.min(N, ok.length) && used < 1) { used = Math.min(1, used + 0.05); pick(used); }
+  let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
+  if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
+  if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
+  if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;
+  $("buildinfo").innerHTML = info;
+  $("csv").disabled = $("copy").disabled = !PICKED.length;
+  $("nlu").textContent = PICKED.length ? `(${PICKED.length})` : "";
+  drawLineups(); tab("lineups");
+}
+$("go").onclick = build;
+
+function stacks(L) {
+  const P = SLATE.players, c = {};
+  L.p.forEach(i => { const q = P[i]; if (!DEFENDERS.has(q.pos)) c[q.team] = (c[q.team] || 0) + 1; });
+  return Object.entries(c).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+}
+
+function drawLineups() {
+  const P = SLATE ? SLATE.players : [];
+  if (!PICKED.length) {
+    $("sum").innerHTML = ""; $("xtbl").tBodies[0].innerHTML = "";
+    $("lus").innerHTML = `<div class="note">Press <b>Build lineups</b> to make your set.</div>`;
+    return;
   }
-  if (capUsed > cap) $("expo").value = Math.round(capUsed * 100);
-  $("poolinfo").textContent = `${ok.length} of ${pool.length} pool lineups match your filters` +
-    (ok.length < N ? ` · fewer than ${N} match — widen the ownership range or drop a lock`
-      : PICKED.length < N ? ` · only ${PICKED.length} fit the ${Math.round(capUsed * 100)}% exposure cap — raise it`
-      : capUsed > cap ? ` · Auto raised max exposure to ${Math.round(capUsed * 100)}% to fill all ${N} (the pool leans hard on a few players)` : "");
-  const avg = f => PICKED.length ? (PICKED.reduce((s, L) => s + L[f], 0) / PICKED.length).toFixed(1) : "–";
-  $("s-n").textContent = PICKED.length; $("s-proj").textContent = avg("proj");
-  $("s-own").textContent = PICKED.length ? avg("own") + "%" : "–"; $("s-ceil").textContent = avg("ceil");
-  const P = SLATE.players;
-  $("lulist").innerHTML = PICKED.map((L, n) => {
-    const ps = slotOrder(L.p).map(([s, i]) =>
-      `<span><span class="muted">${s}</span> ${esc(P[i].name)}</span>`).join(" ");
-    return `<div class="lu"><div class="top"><b>#${n + 1}</b>${L.src === "scenario" ? `<span title="New: the best lineup in one simulated version of tonight's slate" style="background:#e8f0fe;color:#1a4fb4;border-radius:4px;padding:0 5px;font-size:11px;font-weight:700">SCENARIO</span>` : ""}<span><b>${L.proj.toFixed(1)}</b> proj</span>
-      <span>${L.ceil.toFixed(0)} ceil</span>${L.top1 != null ? `<span title="share of simulated nights this lineup beats 99% of the field"><b>${L.top1.toFixed(1)}%</b> top-1%</span>${L.top01 != null ? `<span title="share of simulated nights this lineup beats 99.9% of the field"><b>${L.top01.toFixed(2)}%</b> top-0.1%</span>` : ""}<span>${L.cash.toFixed(0)}% cash</span>` : ""}${L._r != null ? `<span title="estimated return per entry in ${esc((tierContest(tierNow()) || {}).name || "this contest")} - use it to compare lineups; the field model is softer than a real contest, so the level runs high"><b>${L._r > 0 ? "+" : ""}${L._r.toFixed(0)}%</b> ROI</span>` : ""}<span><b>${L.own.toFixed(0)}%</b> own</span>
-      <span>$${L.sal.toLocaleString()}</span>${stackTag(L)}${L.dup >= 0.5 ? `<span>~${L.dup.toFixed(1)} dupes</span>` : ""}</div>
-      <div class="ps">${ps}</div></div>`;
-  }).join("") || `<div class="pad note">No lineups match. Widen the ownership range or remove a lock.</div>`;
-  drawOpt();
-  drawSbs();
-  const xs = [...count.entries()].sort((a, b) => b[1] - a[1]);
-  $("xtbl").tBodies[0].innerHTML = xs.map(([i, c]) => {
-    const mine = 100 * c / Math.max(1, PICKED.length), field = 100 * (P[i].own || 0);
-    return `<tr><td class="l">${esc(P[i].name)}</td><td>${esc(P[i].pos)}</td><td><b>${mine.toFixed(0)}%</b></td>
-      <td>${field.toFixed(0)}%</td><td class="l"><div class="bar"><i style="width:${Math.min(100, mine)}%"></i></div></td></tr>`;
+  const avg = f => PICKED.reduce((s, L) => s + (L[f] || 0), 0) / PICKED.length;
+  const sims = PICKED.filter(L => L.top1 != null);
+  $("sum").innerHTML = [["Lineups", PICKED.length], ["Avg proj", avg("proj").toFixed(1)], ["Avg ceiling", avg("ceil").toFixed(0)],
+    ["Avg own (sum)", avg("own").toFixed(0) + "%"],
+    sims.length ? ["Sim top-1% rate", (sims.reduce((s, L) => s + L.top1, 0) / sims.length).toFixed(1) + "%"] : null,
+    sims.length ? ["Sim cash rate", (sims.reduce((s, L) => s + (L.cash || 0), 0) / sims.length).toFixed(0) + "%"] : null]
+    .filter(Boolean).map(([k, v]) => `<div><span class="muted">${k}</span><b>${v}</b></div>`).join("");
+  $("lus").innerHTML = PICKED.map((L, n) => {
+    const st = stacks(L).map(([t, k]) => `<span class="chip">${esc(t)} ${k}</span>`).join(" ");
+    const rows = slotOrder(L).map(([s, i]) => { const p = P[i];
+      return `<tr class="${LOCK.has(i) ? "mine" : ""}"><td class="s">${esc(s)}</td><td>${esc(p.name)} <span class="sub">${esc(p.team)}</span></td>
+        <td class="r">$${((p.salary || 0) / 1000).toFixed(1)}k</td><td class="r">${p.proj.toFixed(1)}</td></tr>`; }).join("");
+    return `<div class="lu"><div class="hd"><span><b>#${n + 1}</b></span><span><b>${L.proj.toFixed(1)}</b> proj</span>
+      <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(0)}% own</span>
+      ${L.top1 != null ? `<span title="Share of simulated slates where this lineup beats 99% of the field">${L.top1.toFixed(1)}% top-1%</span>` : ""}
+      <span>$${L.sal.toLocaleString()}</span>${L.edited ? '<span class="chip">edited</span>' : ""}${st ? `<span>${st}</span>` : ""}</div>
+      <table>${rows}</table></div>`;
   }).join("");
+  const xs = [...new Set(PICKED.flatMap(L => L.p))].map(i => [i, PICKED.filter(L => L.p.includes(i)).length]).sort((a, b) => b[1] - a[1]);
+  $("xtbl").tBodies[0].innerHTML = xs.map(([i, c]) => { const p = P[i], mine = 100 * c / PICKED.length;
+    return `<tr><td class="l">${esc(p.name)} <span class="sub">${esc(p.team)}</span></td><td>${esc(p.pos)}</td><td>$${(p.salary || 0).toLocaleString()}</td>
+      <td><b>${mine.toFixed(0)}%</b></td><td>${(100 * (p.own || 0)).toFixed(0)}%</td>
+      <td class="l"><div class="bar"><i style="width:${Math.min(100, mine)}%"></i></div></td></tr>`; }).join("");
 }
 
-function drawOpt() {
-  const P = SLATE.players || [];
-  const rows = P.map((p, i) => [i, p.sopt]).filter(([, o]) => o != null && o > 0);
-  $("optcard").style.display = rows.length ? "" : "none";
-  if (!rows.length) return;
-  rows.sort((a, b) => b[1] - a[1]);
-  $("otbl").tBodies[0].innerHTML = rows.slice(0, 40).map(([i, o]) => {
-    const f = 100 * (P[i].own || 0), e = o - f;
-    return `<tr><td class="l">${esc(P[i].name)}</td><td>${esc(P[i].pos)}</td><td>$${(P[i].salary || 0).toLocaleString()}</td>
-      <td><b>${o.toFixed(0)}%</b></td><td>${f.toFixed(0)}%</td>
-      <td style="color:${e >= 5 ? "#1a7f37" : e <= -10 ? "#b42318" : "inherit"}"><b>${e > 0 ? "+" : ""}${e.toFixed(0)}</b></td></tr>`;
-  }).join("");
-}
-
-function stackTag(L) {
-  if (SLATE.sport !== "nhl") return "";
-  const g = L.grp || {team: L.stk || []};
-  const bits = (g.team || []).filter(([, n]) => n >= 2).map(([t, n]) => esc(t) + " " + n)
-    .concat((g.line || []).filter(([, n]) => n >= 2).map(([k, n]) => esc(k.replace("-", " ")) + "×" + n))
-    .concat((g.pp || []).filter(([, n]) => n >= 2).map(([k, n]) => esc(k.replace("-", " ")) + "×" + n));
-  return bits.length ? `<span class="stk">${bits.join(" · ")}</span>` : "";
-}
-
-// DraftKings upload order: each named slot filled by position, then the
-// flex slots from what is left, in the order the roster lists them.
-function slotOrder(idx) {
-  const P = SLATE.players, slots = SLATE.roster.slots, flex = new Set(["UTIL", "FLEX", "SFLEX"]);
-  // Builders that assign slots themselves (NBA) say so; trust them.
-  const L = (SLATE.lineups || []).find(x => x.p === idx);
-  if (L && L.s) return L.s.map((s, k) => [s, L.p[k]]);
-  const left = [...idx], out = [];
-  slots.forEach(s => {
-    if (flex.has(s)) { out.push([s, null]); return; }
-    const j = left.findIndex(i => P[i].pos === s);
-    out.push([s, j >= 0 ? left.splice(j, 1)[0] : null]);
-  });
-  // FLEX/UTIL first, and never with a quarterback - in college football only
-  // the superflex takes a QB. SFLEX gets whoever is left.
-  const fill = ok => out.forEach(o => {
-    if (o[1] != null || !ok(o[0])) return;
-    const j = left.findIndex(i => o[0] === "SFLEX" || P[i].pos !== "QB");
-    if (j >= 0) o[1] = left.splice(j, 1)[0];
-  });
-  fill(s => s !== "SFLEX"); fill(s => s === "SFLEX");
-  out.forEach(o => { if (o[1] == null && left.length) o[1] = left.shift(); });
-  return out;
-}
-
-// ids=true is the DraftKings upload: the slot header, then the slate's
-// draftable id (the "ID" column of DKSalaries.csv) in each cell. DK's
-// permanent player id (pid) is a different number and DK rejects it.
+// ------------------------------------------------------------ export
+// DraftKings upload: the slot header, then each slot's draftable id (the
+// "ID" column of DKSalaries.csv). DK's permanent player id is a different
+// number and DK rejects it.
 function exportRows(ids) {
-  const P = SLATE.players, slots = SLATE.roster.slots;
-  return [slots, ...PICKED.map(L => slotOrder(L.p).map(([, i]) =>
+  const P = SLATE.players;
+  return [SLATE.roster.slots, ...PICKED.map(L => slotOrder(L).map(([, i]) =>
     ids ? String(P[i].did) : P[i].did && P[i].did !== "0" ? `${P[i].name} (${P[i].did})` : P[i].name))];
 }
 $("csv").onclick = () => {
   if (!PICKED.length) return;
   const okId = p => p.did && p.did !== "0";
   const miss = [...new Set(PICKED.flatMap(L => L.p).filter(i => !okId(SLATE.players[i])).map(i => SLATE.players[i].name))];
-  if (miss.length) { alert("DraftKings upload ids are missing for: " + miss.slice(0, 8).join(", ") + (miss.length > 8 ? " ..." : "") + ". The next slate refresh adds them; until then this file would be rejected, so it was not downloaded."); return; }
+  if (miss.length) { alert("DraftKings upload ids are missing for: " + miss.slice(0, 8).join(", ") + (miss.length > 8 ? " ..." : "") +
+    ". The next slate refresh adds them; until then DraftKings would reject the file, so it was not downloaded."); return; }
   const csv = exportRows(true).map(r => r.map(c => /[",]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
@@ -816,7 +492,7 @@ $("csv").onclick = () => {
 $("copy").onclick = async () => {
   if (!PICKED.length) return;
   try { await navigator.clipboard.writeText(exportRows().map(r => r.join("\t")).join("\n"));
-        $("poolinfo").textContent = PICKED.length + " lineups copied"; } catch (e) {}
+        $("buildinfo").textContent = PICKED.length + " lineups copied."; } catch (e) {}
 };
 
 boot();

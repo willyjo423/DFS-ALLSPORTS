@@ -230,7 +230,9 @@ def cap_unlikely(payload: dict, log=None) -> dict:
 
 # How long before lock each feed should be posted. Earlier than this an empty
 # feed is normal (props for Sunday's NFL slate go up through the week).
-PROPS_WINDOW_H = {"nba": 6, "nhl": 6, "cfb": 24, "nfl": 30}
+# Sports whose boards blend player props, and how close to lock the props
+# feed must be answering. NFL has no props blend yet, so no props check.
+PROPS_WINDOW_H = {"nba": 6, "nhl": 6, "cfb": 24}
 
 
 def feeds(payload: dict, now=None) -> list[dict]:
@@ -252,7 +254,7 @@ def feeds(payload: dict, now=None) -> list[dict]:
     skill = [p for p in P if p.get("pos") not in ("DST", "K", "G")
              and str(p.get("status") or "clear").lower() != "out"]
     key = sorted(skill, key=lambda p: -(_num(p.get("proj")) or 0))[:40]
-    if key and hrs <= PROPS_WINDOW_H.get(sport, 6):
+    if key and sport in PROPS_WINDOW_H and hrs <= PROPS_WINDOW_H[sport]:
         have = sum(p.get("props") is not None for p in key)
         if have < 0.25 * len(key):
             bad.append({"feed": "props", "msg": f"player props on only {have} of the top {len(key)} "

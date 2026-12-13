@@ -177,6 +177,12 @@ def project_rows(df: pd.DataFrame, p: dict) -> pd.DataFrame:
     df["vacated"] = (out_use / team_use.replace(0, np.nan)).fillna(0)
 
     a = df[df["avail"] == 1].copy()
+    # A game with no betting line arrives as None, which makes the whole
+    # column object dtype and .abs() raise (draft group 158234, 2026-12-12:
+    # the slate was not published). Missing means "no line": NaN, which the
+    # blowout and vegas terms below already treat as neutral.
+    for c in ("spread", "total"):
+        a[c] = pd.to_numeric(a[c], errors="coerce") if c in a else np.nan
     tot = a.groupby(keys)["base_min"].transform("sum").replace(0, np.nan)
     scale = (p["team_minutes"] / tot).fillna(1.0)
     a["min_p"] = a["base_min"] * scale.clip(0.6, 2.0) ** p["fill_gamma"]

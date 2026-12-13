@@ -157,15 +157,22 @@ def test_bonus_actually_moves_the_ceiling():
        f"and he clears it often enough to matter ({100 * share:.0f}% of games)")
 
 
+def _no_market(day):
+    # Tests stay offline: the board's no-market fallback is the path under
+    # test, so the odds loader fails the way it does when no source answers.
+    raise RuntimeError("no odds in tests")
+
+
 def test_build_shape():
     sk, go = fake_published()
-    saved = NP.load
+    saved, saved_odds = NP.load, NP.NO.load
     NP.load = lambda day, base=None, look_back=0: (sk, go, {"date": day,
                                                             "days_stale": 0})
+    NP.NO.load = _no_market
     try:
         proj, meta = NP.build("2026-10-09", sims=4000)
     finally:
-        NP.load = saved
+        NP.load, NP.NO.load = saved, saved_odds
     need = ["player_id", "name", "team", "position", "median", "ceiling",
             "mean", "cond_mean", "spread", "p_play", "ewm_time_on_ice",
             "ewm_pp_time_on_ice"] + [NS.SKATERS.qcol(q)
@@ -193,13 +200,18 @@ def test_build_shape():
 
 
 def test_availability():
+    # availability() returns (p_play, doubtful).
     d = pd.DataFrame({"gp_30d": [0, 0, 0]})
-    ok((NP.availability(d) == 1.0).all(),
+    p, doubtful = NP.availability(d)
+    ok((p == 1.0).all(),
        "with nobody having a 30-day record, availability stays at 1.0")
+    ok(not doubtful.any(), "and nobody is marked doubtful")
     d = pd.DataFrame({"gp_30d": [0, 3, 12]})
-    p = NP.availability(d)
+    p, doubtful = NP.availability(d)
     ok(p[0] < p[1] <= p[2], "otherwise it rises with recent games")
-    ok(p[0] >= NP.MIN_P_PLAY, "and never collapses to zero")
+    ok(p[0] > 0, "and never collapses to zero")
+    ok(doubtful.tolist() == [True, False, False],
+       "a player with no games in thirty days is doubtful, the rest are not")
 
 
 def test_win_probability():
@@ -246,13 +258,14 @@ def test_join_does_not_collide_with_the_board():
     sk, go = fake_published(n=4)
     sk.loc[0, "name"] = "Auston Matthews"
     sk.loc[1, "name"] = "Cale Makar"
-    saved = NP.load
+    saved, saved_odds = NP.load, NP.NO.load
     NP.load = lambda day, base=None, look_back=0: (sk, go, {"date": day,
                                                             "days_stale": 0})
+    NP.NO.load = _no_market
     try:
         proj, _ = NP.build("2026-10-09", sims=500)
     finally:
-        NP.load = saved
+        NP.load, NP.NO.load = saved, saved_odds
 
     out = PUB.join_board(board, proj)
     ok(len(out) == len(board), "the join does not change the row count")

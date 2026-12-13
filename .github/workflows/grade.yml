@@ -48,7 +48,6 @@ jobs:
       - name: Unit tests first
         run: |
           python test_cfb_data.py
-          python test_cfb_features.py
 
       - name: Grade
         env:

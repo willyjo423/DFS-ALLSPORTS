@@ -35,6 +35,7 @@ import pandas as pd
 import cfb_cache as C
 import cfb_data as D
 import cfb_odds as CO
+import cfb_props as CP
 import cfb_publish as P
 import cfb_sport as S
 
@@ -262,6 +263,9 @@ class Stub:
             (D, "upcoming_games", self.upcoming),
             (D, "cfbd", self.cfbd),
             (CO, "fetch", self.fetch_odds),
+            # FanDuel props: a live download, and a cache keyed on today's
+            # date. Neither belongs in a test.
+            (CP, "load", lambda day=None: {}),
         ):
             self.old[(mod, name)] = getattr(mod, name)
             setattr(mod, name, fn)
@@ -317,9 +321,31 @@ def run_publish(stub, tmp, argv):
     P.DOCS, P.DATA = Path(tmp), Path(tmp) / "data"
     os.environ["CFBD_API_KEY"] = "not-a-real-key-every-call-is-stubbed"
     stub.install()
+    # The field sim's defaults (25,000 nights, 5,000 field lineups) are sized
+    # for a real slate. On this eight-school board nearly every sampled field
+    # lineup is rejected, and the full-size run takes many minutes. A small
+    # sim still exercises every line of the ranking.
+    from engine import cfb_sim as CSIM
+    old_rank = CSIM.rank_pool
+    CSIM.rank_pool = lambda payload, sims=2000, field=600, seed=13: old_rank(
+        payload, sims=sims, field=field, seed=seed)
+    # Likewise the server lineups: 120 candidate solves per objective is for
+    # a real slate; 20 still exercises both objectives and the entry checks.
+    old_build = P.O.build
+    P.O.build = lambda *a, **k: old_build(*a, **{"n_candidates": 20, **k})
+    # And the lineup and scenario pools, which are most of the run time: 600
+    # simulated slates and 12 lineups per objective become 40 and 3.
+    from engine import lineup_pool as LP
+    from engine import scenario_pool as SP
+    old_pool, old_scen = LP.build, SP.N_SCENARIOS
+    LP.build = lambda *a, **k: old_pool(*a, **{"per_objective": 3, **k})
+    SP.N_SCENARIOS = 40
     try:
         rc = P.main(argv)
     finally:
+        CSIM.rank_pool = old_rank
+        P.O.build = old_build
+        LP.build, SP.N_SCENARIOS = old_pool, old_scen
         stub.restore()
         P.DOCS, P.DATA = old_docs, old_data
         if old_key is None:
@@ -1022,6 +1048,19 @@ def test_showdown_is_skipped(tmp):
     ok("and the reason says nothing published", died and "publish" in str(rc))
 
 
+def test_out_of_rotation_uses_this_seasons_box_scores():
+    import pandas as pd
+    import cfb_publish as CP
+    rows = []
+    for w in range(1, 9):
+        rows.append({"season": 2026, "week": w, "school": "WVU", "athlete_id": 1, "name": "Starter"})
+    rows.append({"season": 2026, "week": 2, "school": "WVU", "athlete_id": 2, "name": "Old backup"})
+    rows.append({"season": 2026, "week": 8, "school": "WVU", "athlete_id": 3, "name": "New starter"})
+    rows.append({"season": 2025, "week": 5, "school": "WVU", "athlete_id": 4, "name": "Last year only"})
+    pool = pd.DataFrame({"athlete_id": [1.0, 2.0, "3", 4]})
+    assert CP.out_of_rotation(pool, pd.DataFrame(rows), 2026).tolist() == [False, True, False, True]
+
+
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="cfbpub-")
     try:
@@ -1037,6 +1076,12 @@ def main() -> int:
         test_end_to_end(Path(tmp) / "a")
         test_no_market_still_publishes(Path(tmp) / "b")
         test_showdown_is_skipped(Path(tmp) / "c")
+        head("OUT OF ROTATION")
+        try:
+            test_out_of_rotation_uses_this_seasons_box_scores()
+            ok("out_of_rotation reads this season's box scores", True)
+        except AssertionError as exc:
+            ok("out_of_rotation reads this season's box scores", False, str(exc))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1054,16 +1099,3 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING,
                         format="%(levelname)s %(name)s: %(message)s")
     sys.exit(main())
-
-
-def test_out_of_rotation_uses_this_seasons_box_scores():
-    import pandas as pd
-    import cfb_publish as CP
-    rows = []
-    for w in range(1, 9):
-        rows.append({"season": 2026, "week": w, "school": "WVU", "athlete_id": 1, "name": "Starter"})
-    rows.append({"season": 2026, "week": 2, "school": "WVU", "athlete_id": 2, "name": "Old backup"})
-    rows.append({"season": 2026, "week": 8, "school": "WVU", "athlete_id": 3, "name": "New starter"})
-    rows.append({"season": 2025, "week": 5, "school": "WVU", "athlete_id": 4, "name": "Last year only"})
-    pool = pd.DataFrame({"athlete_id": [1.0, 2.0, "3", 4]})
-    assert CP.out_of_rotation(pool, pd.DataFrame(rows), 2026).tolist() == [False, True, False, True]

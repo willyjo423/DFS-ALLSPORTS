@@ -107,6 +107,33 @@ def test_props_pull_the_projection_toward_the_market():
     assert qb["ceil"] == qb["q"][4] and rows[1]["proj"] == 8.0 and "props" not in rows[1]
 
 
+def test_team_shares_cannot_exceed_the_whole_team():
+    # A returning starter (recent share 0.7) and his fill-in (0.7): together
+    # they cannot both get 70% of the carries.
+    base = {"game_id": "g", "team": "KC", "t": 202615, "position": "RB", "avail": 1,
+            "te_targets": 30.0, "te_carries": 25.0, "te_attempts": 34.0, "e_targets": 1.0,
+            "e_attempts": 0.0, "fp_prior": 100.0, "opps_prior": 120.0, "te_pts": 24.0,
+            "implied": 24.0, "e_fp": 12.0}
+    rows = pd.DataFrame([dict(base, player_id="a", e_carries=17.5),
+                         dict(base, player_id="b", e_carries=17.5)])
+    p = dict(M.params(), share_norm_down=1.0, share_norm_up=0.0)
+    off = M.project(rows, dict(p, share_norm_down=0.0), {"RB": 0.8})
+    on = M.project(rows, p, {"RB": 0.8})
+    # carries scaled by 1/1.4 (targets were not over-allocated)
+    assert on.iloc[0] < off.iloc[0] * 0.85
+
+
+def test_history_match_prefers_the_full_name():
+    pg = pd.DataFrame({"player_id": ["bijan", "brian"], "name": ["Bijan Robinson", "Brian Robinson"],
+                       "team": ["ATL", "ATL"], "position": ["RB", "RB"], "t": [202613, 202607]})
+    b = pd.DataFrame({"name": ["Bijan Robinson", "Brian Robinson Jr.", "Dillon Bell", "Nick Singleton"],
+                      "team": ["ATL", "ATL", "CLE", "TEN"], "position": ["RB", "RB", "WR", "RB"]})
+    pg = pd.concat([pg, pd.DataFrame({"player_id": ["dbell", "nsing"], "name": ["David Bell", "Nicholas Singleton"],
+                                      "team": ["CLE", "TEN"], "position": ["WR", "RB"], "t": [202412, 202613]})])
+    got = [None if pd.isna(x) else x for x in NP.match_history(b, pg)]
+    assert got == ["bijan", "brian", None, "nsing"], got
+
+
 def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
     P, T, G = D.load()
     pg = D.player_games(P)

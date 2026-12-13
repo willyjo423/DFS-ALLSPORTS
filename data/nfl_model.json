@@ -7,7 +7,9 @@
   "vegas_a": 0.5,
   "recent_w": 0.3,
   "dst_a": 17.209,
-  "dst_b": -0.4893
+  "dst_b": -0.4893,
+  "share_norm_down": 1.0,
+  "share_norm_up": 0.25
  },
  "pos_eff": {
   "QB": 0.4815,
@@ -177,8 +179,10 @@
  "eval": {
   "from": 2025,
   "n": 8778,
-  "mae": 4.497,
-  "mae_recent_avg": 4.639
+  "mae": 4.425,
+  "mae_recent_avg": 4.639,
+  "corr": 0.671
  },
- "note": "vacated_fill set to 0.3 by hand: MAE is flat between 0 and 0.3 (4.521 vs 4.526) but at 0 players on teams missing a regular are under-projected by 0.27; 0.3 removes it."
+ "note": "vacated_fill set to 0.3 by hand: MAE is flat between 0 and 0.3 (4.521 vs 4.526) but at 0 players on teams missing a regular are under-projected by 0.27; 0.3 removes it.",
+ "note_2026_12_13": "Team share normalisation (share_norm_down 1.0, share_norm_up 0.25) and the returning-regular adjustment (nfl_model.with_returners) added. Walk-forward 2025-26, same other params: MAE 4.497 -> 4.425, corr 0.666 -> 0.671; both seasons improve separately. Box-score extras tested and NOT adopted (no gain): air yards, target share, WOPR, first downs, EPA, defence vs position, spread, snap counts."
 }

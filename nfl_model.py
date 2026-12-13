@@ -42,6 +42,8 @@ DEFAULTS = {
     "vacated_fill": 0.85,   # share of an absent player's volume redistributed
     "vegas_a": 0.9,         # exponent on implied / usual points
     "recent_w": 0.0,        # weight on his plain recent DK average
+    "share_norm_down": 1.0,  # team target/carry shares over 100%: scale down fully
+    "share_norm_up": 0.25,   # ... under 100%: a quarter of the way up
     "dst_a": 12.4, "dst_b": -0.26,   # DST pts = a + b * opponent implied
 }
 # Points per opportunity counts targets at 1.6x a carry for backs, which is
@@ -110,6 +112,72 @@ def features(pg: pd.DataFrame, games: pd.DataFrame, p: dict) -> pd.DataFrame:
     return df
 
 
+RETURN_MIN_GAMES = 2      # shared games needed before a "with him" share is trusted
+# Missed his team's last game = returning. A 3-game window scored 0.006
+# better in the 2025-26 backtest (noise), but on the 2026-12-13 board it cut
+# backs whose roles had grown since the games they shared with the returner
+# (Jonah Coleman 15.5 -> 11.8, props 16.3); the props blend covers the rest.
+RETURN_WINDOW = 1
+GROUP = {"RB": "RB", "WR": "REC", "TE": "REC"}
+
+
+RETURN_MIN_OPPS = ABSENT_MIN_OPPS   # 4 and 5 scored worse in the 2025-26 backtest
+
+
+def mark_returning(rows: pd.DataFrame, hist: pd.DataFrame, window: int = RETURN_WINDOW,
+                   min_opps: float = RETURN_MIN_OPPS) -> pd.Series:
+    """True for an available back or receiver with a real role (EWM opps)
+    who missed any of his team's last `window` games before this one."""
+    played = set(zip(hist["player_id"], hist["t"]))
+    team_ts = {t: sorted(set(g["t"])) for t, g in hist.groupby("team")}
+    out = pd.Series(False, index=rows.index)
+    cand = rows[rows["avail"].eq(1) & rows["position"].isin(list(GROUP))
+                & (rows["e_opps"] >= min_opps)]
+    for r in cand.itertuples():
+        ts = [x for x in team_ts.get(r.team, []) if x < r.t][-window:]
+        out[r.Index] = any((r.player_id, x) not in played for x in ts)
+    return out
+
+
+def with_returners(rows: pd.DataFrame, hist: pd.DataFrame, p: dict) -> pd.DataFrame:
+    """A regular back from a missed game takes his role back, and the players
+    who filled it go back to theirs: for teammates in his group (backs with a
+    back, receivers with a receiver), shares come from the games they played
+    WITH him, not from the recent games he missed.
+
+    rows: one team-game per (game_id, team) with `features` columns, `avail`
+          and `returning` (bool). hist: player-games with `opps` (any t).
+    Returns rows with e_targets / e_carries replaced where that applies."""
+    rows = rows.copy()
+    if "returning" not in rows or not rows["returning"].any():
+        return rows
+    hl = p["halflife"]
+    tv = hist.groupby(["game_id", "team"])[["targets", "carries"]].sum()
+    for (gid, team), g in rows[rows["returning"] & rows["avail"].eq(1)].groupby(["game_id", "team"]):
+        t0 = int(g["t"].iloc[0])
+        h = hist[(hist["team"] == team) & (hist["t"] < t0)]
+        for r in g.itertuples():
+            grp = GROUP.get(r.position)
+            if not grp:
+                continue
+            his = set(h.loc[h["player_id"] == r.player_id, "game_id"])
+            mates = rows[(rows["game_id"] == gid) & (rows["team"] == team) & rows["avail"].eq(1)
+                         & (rows["player_id"] != r.player_id) & ~rows["returning"]
+                         & rows["position"].map(GROUP).eq(grp)]
+            for m in mates.itertuples():
+                mine = h[(h["player_id"] == m.player_id) & h["game_id"].isin(his)].sort_values("t")
+                if len(mine) < RETURN_MIN_GAMES:
+                    continue
+                vol = tv.loc[list(zip(mine["game_id"], mine["team"]))].to_numpy()
+                w = 0.5 ** ((len(mine) - 1 - np.arange(len(mine))) / hl)
+                for j, k in enumerate(("targets", "carries")):
+                    den = (w * vol[:, j]).sum()
+                    if den > 0:
+                        share = (w * mine[k].to_numpy()).sum() / den
+                        rows.loc[m.Index, "e_" + k] = share * rows.loc[m.Index, "te_" + k]
+    return rows
+
+
 def position_eff(df: pd.DataFrame) -> dict:
     d = df[df["opps"] > 0]
     return (d.groupby("position")["fp"].sum() / d.groupby("position")["opps"].sum()).to_dict()
@@ -140,6 +208,14 @@ def project(rows: pd.DataFrame, p: dict, pos_eff: dict) -> pd.Series:
             in_share = share.where(r["avail"].eq(1), 0).groupby([r[c] for c in key]).transform("sum")
             boost = 1 + p["vacated_fill"] * out_share / in_share.replace(0, np.nan)
             share = share * boost.fillna(1.0).clip(upper=2.5)
+            # The players taking the field can't have more than all of the
+            # team's volume (a returning starter and his fill-in both carry
+            # their recent shares) nor much less: pull the total toward 1.
+            dn, up = p.get("share_norm_down", 0.0), p.get("share_norm_up", 0.0)
+            if dn or up:
+                tot = share.where(r["avail"].eq(1), 0).groupby([r[c] for c in key]).transform("sum")
+                f = (1.0 / tot.replace(0, np.nan)).fillna(1.0).clip(0.5, 2.0)
+                share = share * np.where(f < 1, f ** dn, f ** up)
         r["v_" + k] = share * r[team_col]
     tw = r["position"].map(TARGET_WEIGHT).fillna(1.0)
     qb = r["position"].eq("QB")
@@ -238,6 +314,8 @@ def backtest(first_eval: int = 2025, grid: bool = True) -> dict:
     def run(pp):
         F = features(pg, G, pp)
         rows = _game_rows(F[F["season"] >= first_eval - 1], implied)
+        rows["returning"] = mark_returning(rows, F)
+        rows = with_returners(rows, F, pp)
         eff = position_eff(F[F["season"] < first_eval])
         rows["proj"] = project(rows, pp, eff).to_numpy()
         ev = rows[(rows["season"] >= first_eval) & (rows["avail"] == 1)

@@ -76,18 +76,38 @@ def slate_week(games: pd.DataFrame, teams: set, now=None) -> pd.DataFrame:
               for gid, h, a in zip(g["game_id"], g["home_team"], g["away_team"])]]
 
 
+def _first(name: str) -> str:
+    return "".join(ch for ch in str(name).split(" ")[0].lower() if ch.isalpha())
+
+
+def _same_first(a: str, b: str) -> bool:
+    return bool(a and b) and (a.startswith(b) or b.startswith(a) or a[:3] == b[:3])
+
+
 def match_history(b: pd.DataFrame, pg: pd.DataFrame) -> pd.Series:
     last = pg.sort_values("t").groupby("player_id").tail(1)
     idx: dict = {}
     for r in last.itertuples():
         for k in name_keys(r.name):
-            idx.setdefault(k, []).append((r.player_id, r.team, r.position))
+            idx.setdefault(k, []).append((r.player_id, r.team, r.position, _first(r.name)))
 
     def one(name, team, pos):
-        c = [x for k in name_keys(name) for x in idx.get(k, []) if x[2] == pos]
-        same = [x for x in c if x[1] == team]
-        pick = same or c
-        return pick[0][0] if pick else None
+        # Full-name spellings first; "initial + surname" only when no full
+        # name matches. On 2026-12-13 "b robinson" matched Bijan Robinson to
+        # Brian Robinson (both Falcons backs): Bijan was projected from
+        # Brian's games and capped as "returning after 6 missed games".
+        keys = name_keys(name)
+        full = {k for k in keys if len(k.split()[0]) > 1}
+        c = [x for k in full for x in idx.get(k, []) if x[2] == pos]
+        if c:
+            same = [x for x in c if x[1] == team]
+            return (same or c)[0][0]
+        # Initial + surname: same team, and first names that could be the
+        # same person (Nick/Nicholas, Matt/Matthew; not Dillon/David).
+        first = _first(name)
+        c = [x for k in keys - full for x in idx.get(k, [])
+             if x[2] == pos and x[1] == team and _same_first(first, x[3])]
+        return c[0][0] if c else None
     return pd.Series([one(n, t, p) for n, t, p in zip(b["name"], b["team"], b["position"])],
                      index=b.index)
 
@@ -156,6 +176,11 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     cur = F[F["t"] == T_NOW].copy()
     cur = cur.merge(now[["player_id", "team", "avail", "bix"]], on=["player_id", "team"])
     cur["implied"] = cur["team"].map(imp["implied"])
+    # Back from a missed game with a real role: his group's shares come
+    # from the games they played with him (M.with_returners).
+    hist = F[F["t"] < T_NOW]
+    cur["returning"] = M.mark_returning(cur, hist)
+    cur = M.with_returners(cur, hist, p)
     cur["proj"] = M.project(cur, p, eff).to_numpy()
     cur = cur[cur["bix"].notna()]
     out = pd.Series(0.0, index=b.index)

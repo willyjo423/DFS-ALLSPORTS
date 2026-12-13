@@ -138,8 +138,8 @@ details summary{cursor:pointer;font-weight:650}
     lineups per slate, plays each against a simulated contest field, and ranks them.</p>
     <p>The <b>contest</b> sets the lineup count, max exposure and order. Multi-entry tournaments take lineups in the engine's
     portfolio order: high simulated win rate, spread across different stacks. <b>Single entry</b> takes the lineup most
-    often in the simulated top 1%, which picked the best single lineups on past graded nights; NBA 3-max takes the best
-    simulated return in a contest that size. <b>Cash</b> takes the
+    often in the simulated top 1% among lineups projecting within 10% of the best, which picked the best single lineups on past
+    graded nights. <b>3-max</b> leans on how often a lineup cashes, then on its top-1% rate. <b>Cash</b> takes the
     lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
     one player can be in (locked players are exempt). If you lock a player who is rare in the engine's lineups, it swaps him in
     for the closest fit under the cap; those lineups show <span class="chip">edited</span>.</p>
@@ -174,7 +174,10 @@ const CONTESTS = {
   // ROI and the sim score (NBA 67.8 vs 64.6 / 51.0 pool percentile; 7 real
   // NBA contests: 78th vs 57th) and kept more of the chalk that booms.
   se:   {n: 1, expo: 100, tier: "mid", sort: "top1"},
-  m3:   {n: 3, expo: 67, tier: "small", sort: {nba: "roi"}},
+  // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
+  // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
+  // CFB backtests (props_gap-style replay, 12-13).
+  m3:   {n: 3, expo: 67, tier: "small", sort: "blend"},
   m20:  {n: 20, expo: 40, tier: "mid", sort: "port"},
   m150: {n: 150, expo: 30, tier: "large", sort: "port"},
 };
@@ -430,6 +433,9 @@ function build() {
   const how = contestSort(), tier = CONTESTS[MODE].tier;
   const live = pool.filter(L => !L.p.some(i => SLATE.players[i].out));
   const best = Math.max(0, ...(live.length ? live : pool).map(L => L.proj || 0));
+  const rank = f => { const m = new Map(), s = pool.slice().sort((a, b) => (f(b) ?? 0) - (f(a) ?? 0));
+    s.forEach((L, k) => m.set(L, k / Math.max(1, s.length - 1))); return m; };
+  const rkC = how === "blend" ? rank(L => L.cash) : null, rkT = how === "blend" ? rank(L => L.top1) : null;
   const roi = L => ((L.roit || {})[tier] ?? L.roi ?? -1e9);
   const scen = L => String(L.src || "").startsWith("scenario") ? 1 : 0;
   pool.sort(how === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj
@@ -437,6 +443,7 @@ function build() {
     // Top 1%, among lineups projecting 90%+ of the slate's best: NBA/NHL picks
     // are always there already (45 nights, no change); the NFL sim once picked
     // a 5-man stack at 85% (12-13 afternoon: 111.5 vs 131.6).
+    : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));
   pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));

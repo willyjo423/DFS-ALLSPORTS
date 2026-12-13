@@ -23,6 +23,7 @@ import pandas as pd
 
 import nfl_data as D
 import nfl_model as M
+import nfl_news as NEWS
 import sanity as SANITY
 from availability import name_keys
 from engine import lineup_pool as LP
@@ -113,8 +114,11 @@ def match_history(b: pd.DataFrame, pg: pd.DataFrame) -> pd.Series:
 
 
 def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
-                  week: pd.DataFrame, p: dict, eff: dict) -> pd.DataFrame:
-    """Projection (if he plays) for every skill player on the board."""
+                  week: pd.DataFrame, p: dict, eff: dict, news: dict | None = None) -> pd.DataFrame:
+    """Projection (if he plays) for every skill player on the board.
+
+    news (optional): {"report": official injury report, "espn": live
+    statuses, "wind": {team: mph}, "now": timestamp} - see nfl_news.py."""
     imp = D.implied_totals(week).set_index("team")
     teams = set(b["team"])
     b = b.copy()
@@ -122,6 +126,13 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     tag = b["dk_status"].fillna("").astype(str).str.upper()
     b["avail"] = (~tag.isin(OUT_DK)).astype(int)
     b["pp"] = np.where(b["avail"] == 0, 0.0, tag.map(P_PLAY).fillna(1.0))
+    news = news or {}
+    kick = {}
+    if "kick" in week:
+        for r in week.itertuples():
+            kick[r.home_team] = kick[r.away_team] = r.kick
+    b = NEWS.apply_injuries(b, news.get("report", {}), news.get("espn", {}), kick,
+                            news.get("now") or pd.Timestamp.now(tz=EASTERN))
     # Dummy "this week" rows, appended after each player's history, so the
     # same backward-looking features the backtest graded are computed now.
     T_NOW = int(pg["t"].max()) + 1
@@ -196,6 +207,11 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     b.loc[nohist, "cond"] = (pd.to_numeric(b.loc[nohist, "dk_ppg"], errors="coerce")
                              .fillna(0) * 0.8)
     b.loc[b["stale"], "cond"] = 0.0
+    # Questionable players who play score less; wind cuts passing.
+    wind = news.get("wind", {})
+    b["wind"] = b["team"].map(wind)
+    wf = [NEWS.wind_factor(ps, w) for ps, w in zip(b["position"], b["wind"])]
+    b["cond"] = b["cond"] * b["q_eff"] * np.array(wf)
     # Defences.
     opp_imp = b["opponent"].map(imp["implied"])
     dst = b["position"] == "DST"
@@ -232,6 +248,37 @@ def ownership(players: list[dict]) -> np.ndarray:
 
 
 _PROPS: dict | None = None
+_NEWS_CACHE: dict = {}
+
+
+def _news(week: pd.DataFrame) -> dict:
+    """Injury report, ESPN statuses and wind for this board (nfl_news.py).
+    Each source is read once per run; any that fails is left out."""
+    out = {"now": pd.Timestamp.now(tz=EASTERN)}
+    if not len(week):
+        return out
+    season, wk = int(week["season"].iloc[0]), int(week["week"].iloc[0])
+    try:
+        if ("report", season, wk) not in _NEWS_CACHE:
+            _NEWS_CACHE[("report", season, wk)] = NEWS.official_report(season, wk)
+        out["report"] = _NEWS_CACHE[("report", season, wk)]
+        if "espn" not in _NEWS_CACHE:
+            _NEWS_CACHE["espn"] = NEWS.espn_statuses()
+        out["espn"] = _NEWS_CACHE["espn"]
+        wind = {}
+        for r in week.itertuples():
+            k = ("wind", r.game_id)
+            if k not in _NEWS_CACHE:
+                _NEWS_CACHE[k] = NEWS.wind_forecast(week[week["game_id"] == r.game_id])
+            wind.update(_NEWS_CACHE[k])
+        out["wind"] = wind
+        log.info("news: %d on the injury report, %d ESPN statuses, wind for %d teams%s",
+                 len(out["report"]), len(out["espn"]), len(wind),
+                 (" (" + ", ".join(f"{t} {w:.0f}mph" for t, w in sorted(wind.items()) if w >= 12) + ")")
+                 if any(w >= 12 for w in wind.values()) else "")
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("NFL news not applied (%s)", str(exc)[:80])
+    return out
 
 
 def _blend_props(players: list[dict]) -> int:
@@ -257,7 +304,7 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
     week = slate_week(games, teams)
     if week.empty:
         log.warning("draft group %s: no unplayed schedule rows for %s", dg, sorted(teams))
-    b = project_board(b, pg, games, week, p, cfg["pos_eff"])
+    b = project_board(b, pg, games, week, p, cfg["pos_eff"], _news(week))
     kick = {}
     for r in week.itertuples():
         for t in (r.home_team, r.away_team):
@@ -273,6 +320,10 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
         tag = str(r.dk_status or "")
         if tag:
             news.append(f"DraftKings: {tag}")
+        if getattr(r, "inj_note", None):
+            news.append(str(r.inj_note))
+        if pd.notna(getattr(r, "wind", np.nan)) and NEWS.wind_factor(r.position, r.wind) < 1:
+            news.append(f"wind {r.wind:.0f} mph: x{NEWS.wind_factor(r.position, r.wind):.2f}")
         if r.position in D.SKILL and pd.isna(r.hid):
             news.append("no NFL history found - DraftKings average used")
         if r.stale:

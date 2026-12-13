@@ -118,6 +118,14 @@ touchdown-scorer markets become expected DraftKings points, which get 85-95%
 of the weight; injury and depth-chart news reach the market first. Each
 day's props are saved in `docs/data/props/nfl/`.
 
+Injury reports and weather (`nfl_news.py`) are read inside every build. The
+official practice report (nflverse) and ESPN's live feed set each player's
+chance to play. From 2023-26 history, Questionable players play 86% as
+often as a cleared player after a full Friday practice, 69% after a limited
+one and 57% after none. After inactives they count as active. Wind at
+kickoff (Open-Meteo, open-air stadiums) cuts quarterbacks about 1% per mph
+over 10 and receivers 2% per mph over 13.
+
 ## Projection quality
 
 `projection_audit.py` scores every graded night's lock-time projections

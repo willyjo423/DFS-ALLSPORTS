@@ -134,6 +134,38 @@ def test_history_match_prefers_the_full_name():
     assert got == ["bijan", "brian", None, "nsing"], got
 
 
+def test_injury_report_sets_the_chance_to_play():
+    import nfl_news as NEWS
+    b = pd.DataFrame({"name": ["Out Guy", "Q Limited", "Q Espn", "Clear", "Dk Q"],
+                      "team": ["DET"] * 5, "position": ["RB", "RB", "WR", "WR", "TE"],
+                      "hid": ["a", "b", "c", "d", "e"], "avail": [1, 1, 1, 1, 1],
+                      "pp": [1.0, 1.0, 1.0, 1.0, 0.85]})
+    report = {"a": ("out", "dnp"), "b": ("questionable", "limited")}
+    espn = {"q espn": "questionable"}
+    kick = {"DET": pd.Timestamp("2026-12-13 13:00", tz=NP.EASTERN)}
+    early = NEWS.apply_injuries(b, report, espn, kick, pd.Timestamp("2026-12-13 09:00", tz=NP.EASTERN))
+    assert early["avail"].tolist() == [0, 1, 1, 1, 1]
+    assert early["pp"].tolist() == [0.0, NEWS.Q_PLAY["limited"], NEWS.Q_PLAY["none"], 1.0, NEWS.Q_PLAY["none"]]
+    assert early["q_eff"].tolist() == [1.0, NEWS.Q_EFF, NEWS.Q_EFF, 1.0, NEWS.Q_EFF]
+    late = NEWS.apply_injuries(b, report, espn, kick, pd.Timestamp("2026-12-13 11:45", tz=NP.EASTERN))
+    assert late["pp"].tolist() == [0.0, 0.97, 0.97, 1.0, 0.97]
+
+
+def test_wind_cuts_passing_not_running():
+    import nfl_news as NEWS
+    assert NEWS.wind_factor("QB", 8) == 1.0 and NEWS.wind_factor("WR", 12) == 1.0
+    assert abs(NEWS.wind_factor("QB", 20) - 0.90) < 1e-9
+    assert abs(NEWS.wind_factor("WR", 18) - 0.90) < 1e-9
+    assert NEWS.wind_factor("RB", 30) == 1.0 and NEWS.wind_factor("QB", 60) == 0.75
+    k = pd.Timestamp("2026-12-13 13:00", tz=NP.EASTERN)
+    week = pd.DataFrame({"game_id": ["g1", "g2"], "home_team": ["BUF", "DET"], "away_team": ["NE", "GB"],
+                         "roof": ["outdoors", "dome"], "stadium_id": ["BUF00", "DET00"], "kick": [k, k]})
+    hours = pd.date_range("2026-12-13 00:00", periods=48, freq="h")
+    fake = {"hourly": {"time": [h.strftime("%Y-%m-%dT%H:%M") for h in hours],
+                       "wind_speed_10m": [20.0 if 18 <= h.hour <= 20 else 5.0 for h in hours]}}
+    w = NEWS.wind_forecast(week, fetch=lambda url: fake)
+    assert w == {"BUF": 20.0, "NE": 20.0}          # dome skipped; kickoff 18:00 UTC
+
 def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
     P, T, G = D.load()
     pg = D.player_games(P)
@@ -160,8 +192,10 @@ def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
 
     from engine import cfb_sim  # noqa: F401  (import check only)
     from engine import scenario_pool as SP
-    old = (D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS)
+    old = (D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS, NP._news)
     D.board = lambda dg: b.copy()
+    NP._news = lambda week: {"report": {}, "espn": {}, "wind": {},
+                             "now": pd.Timestamp("2026-12-13 04:00", tz=NP.EASTERN)}
     qb = max(b.loc[b["position"] == "QB", "name"], key=lambda n: avg.get(n, 0))
     NP._PROPS = {f"{qb}|": QB_PROPS}       # no network: one QB with a market
     SP.N_SCENARIOS = 20
@@ -173,7 +207,7 @@ def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
         pay = NP.build_slate(1, pd.Timestamp("2026-12-13T18:00Z"), "test", pg, G,
                              M.params(), cfg)
     finally:
-        D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS = old
+        D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS, NP._news = old
 
     pl, R = pay["players"], pay["roster"]
     hit = [p for p in pl if p["name"] == qb]

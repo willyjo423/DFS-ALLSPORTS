@@ -41,6 +41,20 @@ def nba_snapshot() -> dict:
     return out
 
 
+def nfl_snapshot() -> dict:
+    """ESPN's live NFL injury statuses (read inside every NFL build by
+    nfl_news.py; here for the news probe)."""
+    r = requests.get(ESPN_INJ.replace("basketball/nba", "football/nfl"), headers=UA, timeout=20)
+    r.raise_for_status()
+    out = {}
+    for t in r.json().get("injuries") or []:
+        for i in t.get("injuries") or []:
+            nm = (i.get("athlete") or {}).get("displayName") or ""
+            if nm:
+                out[nm] = str(i.get("status") or "").lower()
+    return out
+
+
 def nhl_snapshot() -> dict:
     r = requests.get(DFO_GOALIES, headers={**UA, "Accept": "text/html"}, timeout=20)
     r.raise_for_status()

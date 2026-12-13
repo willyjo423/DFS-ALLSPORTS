@@ -20,7 +20,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import news_watch as W
-          for name in ("nba_snapshot", "nba_lineups_snapshot", "nhl_snapshot", "nhl_lines_snapshot"):
+          for name in ("nba_snapshot", "nba_lineups_snapshot", "nhl_snapshot", "nhl_lines_snapshot", "nfl_snapshot"):
               try:
                   s = getattr(W, name)()
                   print(f"{name}: {len(s)} entries")

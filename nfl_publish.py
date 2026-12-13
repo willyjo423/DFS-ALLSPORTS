@@ -49,6 +49,11 @@ FIELD_SIZE = 100_000
 # Set so the top player at each spot lands where NFL main slates usually do
 # (QB ~15-20%, RB ~35-45%, WR ~25-35%, TE/DST ~15-25%), until there are NFL
 # contest exports to fit it on (fit_ownership.py).
+# Missed this many of his team's games in a row: not projected, unless his
+# salary says DraftKings expects him back in a starting role.
+STALE_GAMES = 3
+STARTER_PRICE = {"QB": 6000, "RB": 6000, "WR": 6000, "TE": 4500}
+RETURNING_PP = 0.85
 POS_CONCENTRATION = {"QB": 1.5, "RB": 0.6, "WR": 0.8, "TE": 1.3, "DST": 1.0}
 
 
@@ -97,8 +102,6 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     tag = b["dk_status"].fillna("").astype(str).str.upper()
     b["avail"] = (~tag.isin(OUT_DK)).astype(int)
     b["pp"] = np.where(b["avail"] == 0, 0.0, tag.map(P_PLAY).fillna(1.0))
-    sk = b[b["position"].isin(D.SKILL) & b["hid"].notna()]
-
     # Dummy "this week" rows, appended after each player's history, so the
     # same backward-looking features the backtest graded are computed now.
     T_NOW = int(pg["t"].max()) + 1
@@ -106,6 +109,27 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     this = pg[(pg["season"] == season) & pg["team"].isin(teams)]
     tg = this.drop_duplicates(["game_id", "team"]).sort_values("t")
     last_game = tg.groupby("team")["t"].max()
+
+    # How many of his team's games this season he has missed in a row. A
+    # player whose usage is months old is not this week's player: on
+    # 2026-12-13 the first live board projected Aidan O'Connell (last start
+    # 2025) over the Raiders' starter and Joe Mixon (last game 2024) as a
+    # value play. Unless DraftKings prices him like a starter - which is what
+    # a return from injury looks like - he is not projected.
+    last_t = pg.groupby("player_id")["t"].max()
+    team_ts = {t: sorted(g["t"]) for t, g in tg.groupby("team")}
+    def missed(pid, team):
+        lt = last_t.get(pid)
+        ts = team_ts.get(team, [])
+        return len(ts) if lt is None else sum(1 for x in ts if x > lt)
+    b["missed"] = [missed(h, t) if pd.notna(h) else None
+                   for h, t in zip(b["hid"], b["team"])]
+    starter_price = b["position"].map(STARTER_PRICE).fillna(99_999)
+    stale = b["missed"].fillna(0) >= STALE_GAMES
+    b["returning"] = stale & (b["salary"] >= starter_price) & (b["avail"] == 1)
+    b["stale"] = stale & ~b["returning"]
+    b.loc[b["returning"], "pp"] = np.minimum(b.loc[b["returning"], "pp"], RETURNING_PP)
+    sk = b[b["position"].isin(D.SKILL) & b["hid"].notna() & ~b["stale"]]
     # Regulars who played their team's last game and are not on the board,
     # or are on it but ruled out, free their volume for the rest.
     regs = this[pd.Series(M._opps(this), index=this.index) >= M.ABSENT_MIN_OPPS]
@@ -146,6 +170,7 @@ def project_board(b: pd.DataFrame, pg: pd.DataFrame, games: pd.DataFrame,
     nohist = b["position"].isin(D.SKILL) & b["hid"].isna() & (b["avail"] == 1)
     b.loc[nohist, "cond"] = (pd.to_numeric(b.loc[nohist, "dk_ppg"], errors="coerce")
                              .fillna(0) * 0.8)
+    b.loc[b["stale"], "cond"] = 0.0
     # Defences.
     opp_imp = b["opponent"].map(imp["implied"])
     dst = b["position"] == "DST"
@@ -208,6 +233,10 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
             news.append(f"DraftKings: {tag}")
         if r.position in D.SKILL and pd.isna(r.hid):
             news.append("no NFL history found - DraftKings average used")
+        if r.stale:
+            news.append(f"has not played in his team's last {int(r.missed)} games - not projected")
+        elif r.returning:
+            news.append(f"returning after {int(r.missed)} missed games (priced as a starter)")
         st, game = kick.get(r.team, (None, "@".join(sorted([r.team, r.opponent]))))
         players.append({
             "name": r.name, "pos": r.position, "elig": r.elig, "team": r.team,

@@ -133,3 +133,10 @@ against the box scores. It compares them with DraftKings' season average and
 with a salary line fitted on earlier nights. The nightly grade writes the
 report to `docs/data/grades/projections.json` and a table to the run summary.
 NFL is graded from nflverse once a week's stats are posted.
+
+`props_gap.py` checks who was right when our model and the player props
+disagreed, grouped by how far apart they were and in which direction. It also
+checks whether disagreement predicted a boom. The nightly grade writes it to
+`docs/data/grades/props_gap.json`. The first run (22 NBA and NHL nights) found
+that the books deserve less weight, not more, when the gap is large. NBA and
+NHL now use one learned props weight whatever the gap.

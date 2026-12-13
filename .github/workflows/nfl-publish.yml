@@ -56,7 +56,8 @@ jobs:
           case "${{ github.event.schedule }}" in
             "18 17 "*|"33 20 "*|"33 0 "*) ARGS="--soon 50" ;;
           esac
-          [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
+          # adds to a chosen slate rather than replacing it
+          [ -n "${{ inputs.soon }}" ] && ARGS="$ARGS --soon ${{ inputs.soon }}"
           echo "ARGS: $ARGS"
           python nfl_publish.py $ARGS 2>&1 | tee publish.txt
       - name: Say what happened

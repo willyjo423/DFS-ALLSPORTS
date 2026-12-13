@@ -47,8 +47,9 @@ def test_market_dk_and_blend():
     assert PR.market_dk({"R": 9.0}, rates, 34.0) is None
 
 
-def test_big_gap_leans_on_market():
+def test_big_gap_same_weight():
+    # props_gap.py (22 nights): a big gap earned the books LESS weight, so
+    # the weight no longer rises with the gap.
     v, w = PR.blend(55.6, (40.3, 0.95))
-    assert w > 0.8 and v < 43.5          # LeBron 11/18: actual 34.75
     v2, w2 = PR.blend(40.0, (41.0, 0.95))
-    assert abs(w2 - PR.W_MARKET) < 1e-9
+    assert abs(w - w2) < 1e-9 and abs(w2 - PR.W_MARKET) < 1e-9 and 40.3 < v < 55.6

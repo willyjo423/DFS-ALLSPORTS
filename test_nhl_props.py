@@ -61,4 +61,4 @@ def test_goalie_saves_line_moves_projection():
 
 def test_gap_weight():
     assert P.weight(10, 10.5) == P.W_MARKET
-    assert P.weight(10, 14) == P.W_GAP_MAX
+    assert P.weight(10, 14) == P.W_GAP_MAX == P.W_MARKET   # flat: see props_gap.py

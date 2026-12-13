@@ -111,3 +111,17 @@ Run `python nfl_model.py` to refit it walk-forward. On 2025-26 it averages
 4.50 points of error per player-game, against 4.64 for a plain recent
 average. Correlations in the contest sim (`engine/nfl_sim.py`) are measured
 from the same backtest.
+
+FanDuel player props (`nfl_props.py`) are blended in before ownership and
+lineups are built. Yardage ladders, receptions, passing TDs and the
+touchdown-scorer markets become expected DraftKings points, which get 85-95%
+of the weight; injury and depth-chart news reach the market first. Each
+day's props are saved in `docs/data/props/nfl/`.
+
+## Projection quality
+
+`projection_audit.py` scores every graded night's lock-time projections
+against the box scores. It compares them with DraftKings' season average and
+with a salary line fitted on earlier nights. The nightly grade writes the
+report to `docs/data/grades/projections.json` and a table to the run summary.
+NFL is graded from nflverse once a week's stats are posted.

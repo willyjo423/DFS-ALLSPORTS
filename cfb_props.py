@@ -237,8 +237,8 @@ def market_dk(stats: dict, pos: str) -> dict | None:
 
 
 
-def fetch() -> dict:
-    js = _get("content-managed-page", page="CUSTOM", customPageId="ncaaf")
+def fetch(page: str = "ncaaf") -> dict:
+    js = _get("content-managed-page", page="CUSTOM", customPageId=page)
     games = [e for e in ((js.get("attachments") or {}).get("events") or {}).values()
              if " @ " in str(e.get("name")) and "(" not in str(e.get("name"))]
     out: dict = {}
@@ -255,7 +255,7 @@ def fetch() -> dict:
             cur = out.setdefault(key, {})
             for stat, pts in st.items():
                 cur.setdefault(stat, []).extend(pts)
-    log.info("fanduel: college props for %d players from %d games", len(out), len(games))
+    log.info("fanduel %s: props for %d players from %d games", page, len(out), len(games))
     return out
 
 

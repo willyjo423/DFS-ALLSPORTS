@@ -206,6 +206,23 @@ def ownership(players: list[dict]) -> np.ndarray:
     return own
 
 
+_PROPS: dict | None = None
+
+
+def _blend_props(players: list[dict]) -> int:
+    """FanDuel player props into the projections (nfl_props.py), fetched
+    once per run. A failure leaves the model's projections as they were."""
+    global _PROPS
+    try:
+        import nfl_props
+        if _PROPS is None:
+            _PROPS = nfl_props.load()
+        return nfl_props.apply(players, _PROPS, M.QUANTILES)
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("NFL props not applied (%s)", str(exc)[:80])
+        return 0
+
+
 def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
     b = D.board(dg)
     if b.empty or not D.is_classic_board(b):
@@ -254,6 +271,7 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
             "avg": (round(float(r.e_fp), 1) if pd.notna(r.e_fp) else None),
             "value": round(cond * pp / (r.salary / 1000), 2) if r.salary and not out else 0.0,
         })
+    n_props = _blend_props(players)
     own = ownership(players)
     for x, o in zip(players, own):
         x["own"] = round(float(o), 5)
@@ -271,6 +289,7 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
         "market": ({"source": "nflverse closing lines", "teams": int(b["implied"].notna().sum() and
                     b.loc[b["implied"].notna(), "team"].nunique())}
                    if b["implied"].notna().any() else None),
+        "props": {"source": "FanDuel", "players": n_props} if n_props else None,
         "model": {"eval": cfg.get("eval"), "params": {k: p[k] for k in
                   ("halflife", "shrink_opps", "vacated_fill", "vegas_a", "recent_w")}},
     }

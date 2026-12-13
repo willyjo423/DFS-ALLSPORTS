@@ -39,6 +39,20 @@ jobs:
             python grade_nightly.py | tee grade.md
           fi
           cat grade.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Projection audit (every sport vs DK average and salary)
+        continue-on-error: true
+        run: |
+          python projection_audit.py --refresh-nfl --out docs/data/grades/projections.json > audit.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("docs/data/grades/projections.json"))["sports"]
+          print("| sport | nights | ours corr | DK avg corr | salary corr | ours MAE |")
+          print("|---|---|---|---|---|---|")
+          for s, x in r.items():
+              a = x["all"]
+              g = lambda k, f: a.get(k, {}).get(f, "")
+              print(f"| {s} | {x['graded_nights']} | {g('proj','corr')} | {g('dkppg','corr')} | {g('salary_line','corr')} | {g('proj','mae')} |")
+          PY
       - name: Relearn Auto lineup settings
         continue-on-error: true
         run: |
@@ -50,7 +64,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A docs/data/grades docs/data/auto_settings.json data/actuals data/nba_team_proj.csv data/nhl_team_proj.csv data/ceiling_weight.json
+          git add -A docs/data/grades docs/data/auto_settings.json data/actuals data/nfl data/nba_team_proj.csv data/nhl_team_proj.csv data/ceiling_weight.json
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -m "Grades: $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4 5; do

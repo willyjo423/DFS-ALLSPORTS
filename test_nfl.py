@@ -82,6 +82,31 @@ def test_quantile_grids_are_ordered():
             assert all(a <= b + 1e-9 for a, b in zip(q, q[1:])), (pos, cond, q)
 
 
+# ~265 passing yards, ~1.9 passing TDs, a little rushing: about 20 DK points.
+QB_PROPS = {"PY": [(225, 0.72), (250, 0.58), (275, 0.42), (300, 0.27)],
+            "PTD": [(1, 0.86), (2, 0.55), (3, 0.22)],
+            "RY": [(15, 0.5)], "INT": [(1, 0.5)], "TD": [(1, 0.12)]}
+
+
+def test_props_pull_the_projection_toward_the_market():
+    import nfl_props
+    mk = nfl_props.CP.market_dk(QB_PROPS, "QB")
+    assert 17 < mk["dk"] < 24, mk
+    qs = M.QUANTILES
+    rows = [{"name": "Joe Test", "team": "CIN", "pos": "QB", "salary": 6000, "pp": 0.85,
+             "status": "clear", "proj": 0.85 * 12.0, "mean": 0.85 * 12.0,
+             "q": [5.0, 8.0, 11.5, 15.0, 19.0, 22.0], "med": 11.5, "ceil": 19.0},
+            {"name": "Nobody", "team": "CIN", "pos": "WR", "salary": 4000, "pp": 1.0,
+             "status": "clear", "proj": 8.0, "q": [1, 3, 7, 11, 15, 18], "med": 7, "ceil": 15}]
+    assert nfl_props.apply(rows, {"Joe Test|": QB_PROPS}, qs) == 1
+    qb = rows[0]
+    assert qb["model"] == 12.0 and qb["props"] == mk["dk"]
+    cond = qb["proj"] / 0.85                 # chance to play applied after the blend
+    assert mk["dk"] * 0.8 < cond < mk["dk"] * 1.01
+    assert all(a <= b for a, b in zip(qb["q"], qb["q"][1:]))
+    assert qb["ceil"] == qb["q"][4] and rows[1]["proj"] == 8.0 and "props" not in rows[1]
+
+
 def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
     P, T, G = D.load()
     pg = D.player_games(P)
@@ -108,8 +133,10 @@ def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
 
     from engine import cfb_sim  # noqa: F401  (import check only)
     from engine import scenario_pool as SP
-    old = (D.board, SP.N_SCENARIOS, NP.SIM.rank_pool)
+    old = (D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS)
     D.board = lambda dg: b.copy()
+    qb = max(b.loc[b["position"] == "QB", "name"], key=lambda n: avg.get(n, 0))
+    NP._PROPS = {f"{qb}|": QB_PROPS}       # no network: one QB with a market
     SP.N_SCENARIOS = 20
     rank = NP.SIM.rank_pool
     NP.SIM.rank_pool = lambda payload: rank(payload, sims=1500, field=1000)
@@ -119,9 +146,11 @@ def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
         pay = NP.build_slate(1, pd.Timestamp("2026-12-13T18:00Z"), "test", pg, G,
                              M.params(), cfg)
     finally:
-        D.board, SP.N_SCENARIOS, NP.SIM.rank_pool = old
+        D.board, SP.N_SCENARIOS, NP.SIM.rank_pool, NP._PROPS = old
 
     pl, R = pay["players"], pay["roster"]
+    hit = [p for p in pl if p["name"] == qb]
+    assert hit and hit[0].get("props") and pay["props"]["players"] == 1
     assert len(pay["lineups"]) >= 10
     for L in pay["lineups"]:
         ps = [pl[i] for i in L["p"]]

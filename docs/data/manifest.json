@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T23:58:23+00:00",
+ "updated_at": "2026-12-13T04:30:46+00:00",
  "slates": [
   {
    "sport": "cfb",
@@ -34,12 +34,28 @@
    "locks": "2026-12-13T02:30:00+00:00"
   },
   {
-   "sport": "nhl",
+   "sport": "nfl",
    "site": "dk",
    "kind": "classic",
-   "label": "8 teams \u00b7 1:00pm \u00b7 (Early)",
-   "file": "data/nhl_dk_classic_158120.json",
-   "locks": "2026-12-12T18:00:00+00:00"
+   "label": "Main \u00b7 sun 1pm \u00b7 12 games",
+   "file": "data/nfl_dk_classic_157848.json",
+   "locks": "2026-12-13T18:00:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "classic",
+   "label": "Early Only \u00b7 sun 1pm \u00b7 9 games",
+   "file": "data/nfl_dk_classic_157849.json",
+   "locks": "2026-12-13T18:00:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "classic",
+   "label": "Afternoon Only \u00b7 sun 4:05pm \u00b7 3 games",
+   "file": "data/nfl_dk_classic_157851.json",
+   "locks": "2026-12-13T21:05:00+00:00"
   },
   {
    "sport": "nhl",
@@ -56,6 +72,14 @@
    "label": "4 teams \u00b7 10:00pm \u00b7 (Late)",
    "file": "data/nhl_dk_classic_158129.json",
    "locks": "2026-12-13T03:00:00+00:00"
+  },
+  {
+   "sport": "nhl",
+   "site": "dk",
+   "kind": "classic",
+   "label": "6 teams \u00b7 6:00pm",
+   "file": "data/nhl_dk_classic_158131.json",
+   "locks": "2026-12-13T23:00:00+00:00"
   }
  ]
 }

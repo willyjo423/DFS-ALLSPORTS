@@ -428,11 +428,16 @@ function build() {
   const pool = SLATE.lineups.slice();
   const gpp = L => (L.port ?? 1e4 - 100 * (L.top1 || 0));
   const how = contestSort(), tier = CONTESTS[MODE].tier;
+  const live = pool.filter(L => !L.p.some(i => SLATE.players[i].out));
+  const best = Math.max(0, ...(live.length ? live : pool).map(L => L.proj || 0));
   const roi = L => ((L.roit || {})[tier] ?? L.roi ?? -1e9);
   const scen = L => String(L.src || "").startsWith("scenario") ? 1 : 0;
   pool.sort(how === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj
     : how === "roi" ? (a, b) => scen(a) - scen(b) || roi(b) - roi(a) || gpp(a) - gpp(b)
-    : how === "top1" ? (a, b) => (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
+    // Top 1%, among lineups projecting 90%+ of the slate's best: NBA/NHL picks
+    // are always there already (45 nights, no change); the NFL sim once picked
+    // a 5-man stack at 85% (12-13 afternoon: 111.5 vs 131.6).
+    : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));
   pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
   pool.forEach((L, k) => L.rank = k);

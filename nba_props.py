@@ -59,7 +59,11 @@ N = NormalDist()
 # against docs/data/props/nba history once there are ~30 nights of it.
 import props_weight as _PW
 W_MARKET = _PW.weight("nba", 0.85)   # learned from nightly grades once 10+ nights
-W_GAP_MAX = min(0.97, max(W_MARKET + 0.10, 0.95))          # market weight once model and props are 25%+ apart
+# No extra props weight when model and props are far apart. Graded
+# 2026-12-13 on 22 nights (props_gap.py): the further apart they were,
+# the LESS the props deserved (NBA 0.85 / 0.73 / 0.63 at <10% / 10-25% / 25%+); escalating to 0.95 lost to a
+# flat weight on 13 of 15 nights, walk-forward.
+W_GAP_MAX = W_MARKET
 DK_W = {"P": 1.0, "R": 1.25, "A": 1.5}
 
 
@@ -286,10 +290,8 @@ def blend(model_cond: float, mkt: tuple[float, float] | None) -> tuple[float, fl
         return model_cond, 0.0
     total, share = mkt
     w = W_MARKET
-    # When the model and the books disagree by a lot, it is nearly always our
-    # usage bump for absent teammates running hot - 11/18: LeBron model 55.6
-    # vs props 40.3 (actual 34.75), Quickley 50.5 vs 42.4 (38.75). The books
-    # price absences well; trust them more the further apart we are.
+    # (W_GAP_MAX equals W_MARKET: see its note. Kept so a regrade can
+    # bring a gap-dependent weight back in one line.)
     gap = abs(total - model_cond) / model_cond
     if gap > 0.10:
         w = W_MARKET + (W_GAP_MAX - W_MARKET) * min(1.0, (gap - 0.10) / 0.15)

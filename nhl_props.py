@@ -39,12 +39,17 @@ LIST_URL = ("https://www.bovada.lv/services/sports/event/coupon/events/A/descrip
             "hockey/nhl?marketFilterId=def&preMatchOnly=true&lang=en")
 EVENT_URL = "https://www.bovada.lv/services/sports/event/v2/events/A/description{}?lang=en"
 
-# Same logic as NBA: the books carry most of the weight, more when they
-# disagree with us. NBA graded 0.98 on props over 114 players (2026-11-18);
+# Same logic as NBA: the books' weight is learned from the nightly grades. NBA graded 0.98 on props over 114 players (2026-11-18);
 # NHL is set to match and is regraded nightly from docs/data/props/nhl.
 import props_weight as _PW
 W_MARKET = _PW.weight("nhl", 0.85)   # learned from nightly grades once 10+ nights
-W_GAP_MAX = min(0.97, max(W_MARKET + 0.10, 0.95))         # once model and props are 25%+ apart
+# No extra props weight when model and props are far apart. Graded
+# 2026-12-13 on 22 nights (props_gap.py): the further apart they were,
+# the LESS the props deserved (NHL skaters 0.56 at 10-25%, 0.42 at 25%+); escalating to 0.95 lost to a
+# flat weight on 14 of 15 nights, walk-forward.
+W_GAP_MAX = W_MARKET
+# Goalies (saves lines) were not in that grade: they keep the old escalation.
+G_GAP_MAX = min(0.97, max(W_MARKET + 0.10, 0.95))
 ONE_SIDED_POW = 1.12     # a milestone posts only the "yes" price: p_true = p^1.12
                          # (power de-vig; shades long shots more, as books do)
 SHOOTING_PCT = 0.105     # league goals per shot on goal
@@ -289,13 +294,14 @@ def load(day: str) -> dict:
 
 
 # ------------------------------------------------------------------ blending
-def weight(model: float, market: float) -> float:
+def weight(model: float, market: float, gap_max: float | None = None) -> float:
+    top = W_GAP_MAX if gap_max is None else gap_max
     if model <= 0:
         return W_MARKET
     gap = abs(market - model) / model
     if gap <= 0.10:
         return W_MARKET
-    return W_MARKET + (W_GAP_MAX - W_MARKET) * min(1.0, (gap - 0.10) / 0.15)
+    return W_MARKET + (top - W_MARKET) * min(1.0, (gap - 0.10) / 0.15)
 
 
 def _apply_goalie(p: dict, st: dict) -> int:
@@ -314,7 +320,7 @@ def _apply_goalie(p: dict, st: dict) -> int:
     pp = min(float(p.get("pp") or 1.0), 1.0)
     delta = (0.7 * (sv_mkt - sv_mod)
              + 3 * (poisson_tail(sv_mkt, 35) - poisson_tail(sv_mod, 35)))
-    w = weight(model, model + delta * pp)
+    w = weight(model, model + delta * pp, G_GAP_MAX)
     target = max(0.5, model + w * delta * pp)
     f = target / model
     p["proj"] = round(target, 2)

@@ -53,6 +53,13 @@ jobs:
               g = lambda k, f: a.get(k, {}).get(f, "")
               print(f"| {s} | {x['graded_nights']} | {g('proj','corr')} | {g('dkppg','corr')} | {g('salary_line','corr')} | {g('proj','mae')} |")
           PY
+      - name: Props vs model (who is right when they disagree)
+        continue-on-error: true
+        run: |
+          echo '### Props vs model' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python props_gap.py --out docs/data/grades/props_gap.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
       - name: Relearn Auto lineup settings
         continue-on-error: true
         run: |

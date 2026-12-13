@@ -1,7 +1,7 @@
 # DFS All-Sports
 
 Projections, ownership, and lineup pools for DraftKings classic contests in
-**NBA, NHL, MLB and college football**. GitHub Actions builds the boards on a
+**NFL, NBA, NHL, MLB and college football**. GitHub Actions builds the boards on a
 schedule, and a static page in `docs/` (served by GitHub Pages) reads them.
 
 Each player is modeled as a distribution rather than a single number. The
@@ -24,7 +24,7 @@ often they win a simulated contest field, not just by projected points.
 |---|---|---|
 | Shared engine | `engine/` | The parts that don't depend on a sport: canonical frame (`frame.py`), features, quantile model (`model.py`), correlated simulation (`simulate.py`, `*_sim.py`), ownership, MILP optimiser (`optimise.py`), lineup pool, portfolio selection, contest ROI |
 | Sport declaration | `{sport}_sport.py` | Scoring, roster slots, and what a sport tells the engine about itself (`engine/spec.py`) |
-| Data | `{sport}_data.py`, `{sport}_fetch.py` | The DraftKings board plus history (MoneyPuck, ESPN, CFBD, MLB box scores), cached in `data/` |
+| Data | `{sport}_data.py`, `{sport}_fetch.py` | The DraftKings board plus history (nflverse, MoneyPuck, ESPN, CFBD, MLB box scores), cached in `data/` |
 | Market | `nhl_odds.py`, `cfb_odds.py`, `*_props.py`, `fd_props.py`, `props_match.py` | Implied team totals and player props, matched to DraftKings players |
 | Publish | `{sport}_publish.py` | One slate becomes `docs/data/{sport}_dk_classic_{draft_group}.json` |
 | Late news | `availability.py`, `news_watch.py`, `nhl_news.py`, `sanity.py` | Who's out, starting goalies, line changes, and pre-lock sanity checks |
@@ -66,7 +66,7 @@ Set these under **Settings → Secrets and variables → Actions**:
 
 **Scheduled:**
 
-- **Publish:** `nba-publish`, `nhl-publish`, `mlb-publish`, `cfb-publish`, `props-fetch`, `slate-clock`, `availability`
+- **Publish:** `nfl-publish`, `nba-publish`, `nhl-publish`, `mlb-publish`, `cfb-publish`, `props-fetch`, `slate-clock`, `availability`
 - **History:** `nba-fetch`, `nhl-fetch`, `mlbfetch`, `cfb-fetch`
 - **Grading and calibration:** `nightly-grade`, `calibrate`, `backtest`
 
@@ -92,3 +92,22 @@ docs/              the GitHub Pages site and the JSON boards it reads
 docs/data/archive/ every published board, by date, for grading and replay
 scripts/           small helpers called from workflows
 ```
+
+## NFL
+
+`nfl_publish.py` builds the DraftKings classic boards (QB, 2 RB, 3 WR, TE,
+FLEX, DST). History is nflverse's weekly player and team stats, refreshed
+inside every build and cached in `data/nfl/`. The projection (`nfl_model.py`)
+is volume x efficiency x the line:
+
+- **Volume:** each player's recent share of his team's targets, carries and
+  pass attempts. When a regular is out, part of his volume goes to the
+  teammates still playing.
+- **Efficiency:** DraftKings points per opportunity, shrunk toward the
+  position average.
+- **The line:** scaled by the team's implied total.
+
+Run `python nfl_model.py` to refit it walk-forward. On 2025-26 it averages
+4.50 points of error per player-game, against 4.64 for a plain recent
+average. Correlations in the contest sim (`engine/nfl_sim.py`) are measured
+from the same backtest.

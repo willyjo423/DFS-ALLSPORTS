@@ -1,0 +1,79 @@
+name: NFL publish
+
+# NFL DraftKings classic boards. Times are UTC (EST = UTC-5).
+#   Sunday:   builds through the morning, one right after inactives
+#             (11:30am ET), and lock runs for the 1pm and 4pm windows.
+#   Thursday / Monday night: an afternoon build and a lock run.
+# History (nflverse) is refreshed inside every build. Run it by hand from
+# the Actions tab for Saturday or holiday slates.
+
+on:
+  workflow_dispatch:
+    inputs:
+      draft_group:
+        description: "One draft group (blank = the busiest unlocked classic slates)"
+        required: false
+      soon:
+        description: "Only the slate locking within N minutes (lock-time runs)"
+        required: false
+  schedule:
+    - cron: "37 13 * 9,10,11,12,1 0"    # Sun 8:37am ET
+    - cron: "37 15 * 9,10,11,12,1 0"    # Sun 10:37am ET
+    - cron: "41 16 * 9,10,11,12,1 0"    # Sun 11:41am ET - after inactives
+    - cron: "18 17 * 9,10,11,12,1 0"    # Sun 12:18pm ET - lock run, 1pm
+    - cron: "33 20 * 9,10,11,12,1 0"    # Sun 3:33pm ET - lock run, 4pm window
+    - cron: "37 21 * 9,10,11,12,1 4"    # Thu 4:37pm ET
+    - cron: "33 0 * 9,10,11,12,1 5"     # Thu 7:33pm ET - lock run
+    - cron: "37 21 * 9,10,11,12,1 1"    # Mon 4:37pm ET
+    - cron: "33 0 * 9,10,11,12,1 2"     # Mon 7:33pm ET - lock run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nfl-publish-${{ (inputs.soon || contains(fromJSON('["18 17 * 9,10,11,12,1 0","33 20 * 9,10,11,12,1 0","33 0 * 9,10,11,12,1 5","33 0 * 9,10,11,12,1 2"]'), github.event.schedule)) && 'lock' || 'full' }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Build
+        id: build
+        run: |
+          set -o pipefail
+          ARGS=""
+          [ -n "${{ inputs.draft_group }}" ] && ARGS="--draft-group ${{ inputs.draft_group }}"
+          case "${{ github.event.schedule }}" in
+            "18 17 "*|"33 20 "*|"33 0 "*) ARGS="--soon 50" ;;
+          esac
+          [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
+          echo "ARGS: $ARGS"
+          python nfl_publish.py $ARGS 2>&1 | tee publish.txt
+      - name: Say what happened
+        if: always()
+        run: |
+          { echo "### NFL publish: ${{ steps.build.outcome }}"; echo '```'; tail -n 60 publish.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish
+        if: steps.build.outcome == 'success'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          find . -path ./.git -prune -o -name '__pycache__' -print0 | xargs -0 rm -rf || true
+          git add -A docs data/nfl
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "NFL slate: $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X ours origin main && git push && exit 0
+            sleep $((i * 8))
+          done
+          exit 1

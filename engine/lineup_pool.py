@@ -55,6 +55,9 @@ SWAP_GOALIES = 6            # hockey: likely starters swapped into the pool
 SWAP_PER_GOALIE = 6
 FORCED_PER_GOALIE = 4
 GOALIES = {"G"}
+# Who scores AGAINST the offence they face: never stacked, not counted in
+# per-team caps, and never rostered with a player from the team they face.
+DEFENDERS = {"G", "DST"}
 PITCHERS = {"P", "SP", "RP"}
 
 
@@ -101,7 +104,7 @@ def _rules(players: list[dict], roster: dict):
     mpt = roster.get("max_per_team")
     if mpt:
         for t in set(team):
-            row([tm == t and x not in PITCHERS | GOALIES
+            row([tm == t and x not in PITCHERS | DEFENDERS
                  for tm, x in zip(team, pos)], 0, mpt)
     mpg = roster.get("max_per_game")
     if mpg:
@@ -112,9 +115,9 @@ def _rules(players: list[dict], roster: dict):
     # outcome bet in two directions. Off only if the roster says so.
     if roster.get("no_hitter_vs_pitcher", True):
         for i, p in enumerate(players):
-            if pos[i] in PITCHERS | GOALIES:
+            if pos[i] in PITCHERS | DEFENDERS:
                 for j, q in enumerate(players):
-                    if (j != i and pos[j] not in PITCHERS | GOALIES
+                    if (j != i and pos[j] not in PITCHERS | DEFENDERS
                             and team[j] == str(p.get("opp") or "~")):
                         m = np.zeros(n)
                         m[i] = m[j] = 1
@@ -179,7 +182,7 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
     extra = []          # (group values per player, minimum, excluded pos)
     if roster.get("min_skater_teams"):
         extra.append(("team", int(roster["min_skater_teams"]),
-                      GOALIES | PITCHERS))
+                      DEFENDERS | PITCHERS))
     if roster.get("min_games"):
         extra.append(("game", int(roster["min_games"]), frozenset()))
     helpers = []
@@ -214,7 +217,7 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
 
     # Stack binaries: for every team, p_t (primary stack) and q_t (secondary).
     # Always present; only constrained when a stacked family asks for it.
-    skater = np.array([x not in GOALIES | PITCHERS for x in pos])
+    skater = np.array([x not in DEFENDERS | PITCHERS for x in pos])
     teams = sorted({str(p.get("team") or "") for p in pl} - {""})
     tmask = {t: np.array([str(p.get("team")) == t for p in pl]) & skater
              for t in teams}

@@ -140,8 +140,7 @@ details summary{cursor:pointer;font-weight:650}
     portfolio order: high simulated win rate, spread across different stacks. <b>Single entry</b> takes the lineup most
     often in the simulated top 1% among lineups projecting within 10% of the best, which picked the best single lineups on past
     graded nights. <b>3-max</b> leans on how often a lineup cashes, then on its top-1% rate. For NFL, 3-max uses the
-    Single entry order instead, and lineups with 4 or more players from one team (not counting the DST) go last: that is what
-    did best when 52 Sunday main slates from 2019-21 were replayed (the stack rule skips slates under 6 games). <b>Cash</b> takes the
+    Single entry order instead: that did best when 52 Sunday main slates from 2019-21 were replayed. <b>Cash</b> takes the
     lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
     one player can be in (locked players are exempt). If you lock a player who is rare in the engine's lineups, it swaps him in
     for the closest fit under the cap; those lineups show <span class="chip">edited</span>.</p>
@@ -189,11 +188,6 @@ const CONTESTS = {
 };
 const contestSort = () => { const s = CONTESTS[MODE].sort;
   return typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port"); };
-// NFL lineups with 4+ non-DST players from one team go after the rest: in the
-// 2019-21 replay they cashed 44% / top 1% 1.1% vs 49% / 2.6% for 3-stacks.
-// The replay was 9-15 game main slates, so short slates (under 6 games, where
-// 4+ stacks are hard to avoid) are left alone.
-const bigStack = L => SLATE.sport === "nfl" && SLATE.nTeams >= 12 && (stacks(L)[0] || [, 0])[1] >= 4 ? 1 : 0;
 
 // ------------------------------------------------------------ loading
 async function boot() {
@@ -440,7 +434,6 @@ function build() {
   // that most often finish in the top half. A lineup leaning on a player
   // who may sit always goes last.
   const pool = SLATE.lineups.slice();
-  SLATE.nTeams = new Set(SLATE.players.map(p => p.team)).size;
   const gpp = L => (L.port ?? 1e4 - 100 * (L.top1 || 0));
   const how = contestSort(), tier = CONTESTS[MODE].tier;
   const live = pool.filter(L => !L.p.some(i => SLATE.players[i].out));
@@ -458,7 +451,6 @@ function build() {
     : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));
-  pool.sort((a, b) => bigStack(a) - bigStack(b));
   pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
   pool.forEach((L, k) => L.rank = k);
   const clean = [], fixed = [], seen = new Set();

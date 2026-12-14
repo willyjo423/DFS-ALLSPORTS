@@ -1,6 +1,9 @@
 """NFL lineup backtest over past Sunday main slates, with real DraftKings
 salaries and points (RotoGuru weekly pages).
 
+RotoGuru's DraftKings NFL pages cover 2014-2021 (2022 on are empty), so the
+backtest runs 2019-2021.
+
 Each regular-season week becomes the Sunday main slate: every game kicking
 off between noon and 5pm Eastern on the Sunday (the 1pm and 4pm windows).
 
@@ -198,11 +201,25 @@ def season_avg(sal: pd.DataFrame, season: int, week: int) -> pd.Series:
     return s.groupby(["name", "team"])["pts"].mean()
 
 
+def load_history(season: int):
+    """nflverse players, defences and the full schedule from the season
+    before the backtested one, with team codes made current (OAK -> LV,
+    SD -> LAC, STL -> LA) so every source agrees with RotoGuru's."""
+    P, T, _ = D.load(first=min(season - 1, D.FIRST_SEASON))
+    G = D._download(D.GAMES_URL)
+    for df, cols in ((P, ("team", "opponent_team")), (T, ("team", "opponent_team")),
+                     (G, ("home_team", "away_team"))):
+        for c in cols:
+            if c in df:
+                df[c] = df[c].map(D.canon)
+    return P, T, G
+
+
 def run(season: int, sims: int | None = None, weeks=None, force=False) -> dict:
     OWN.use_fit("nfl")
     cfg = json.loads(M.PARAMS_PATH.read_text())
     p = M.params()
-    P, T, G = D.load()
+    P, T, G = load_history(season)
     pg_all = D.player_games(P)
     sal = scrape(season, weeks or range(1, 19))
     if sal.empty:

@@ -139,7 +139,7 @@ details summary{cursor:pointer;font-weight:650}
     <p>The <b>contest</b> sets the lineup count, max exposure and order. Multi-entry tournaments take lineups in the engine's
     portfolio order: high simulated win rate, spread across different stacks. <b>Single entry</b> takes the lineup most
     often in the simulated top 1% among lineups projecting within 10% of the best, which picked the best single lineups on past
-    graded nights. <b>3-max</b> leans on how often a lineup cashes, then on its top-1% rate. For NFL, 3-max and 150-max use the
+    graded nights. <b>3-max</b> leans on how often a lineup cashes, then on its top-1% rate. For NFL, 3-max uses the
     Single entry order instead, and lineups with 4 or more players from one team (not counting the DST) go last: that is what
     did best when 52 Sunday main slates from 2019-21 were replayed (the stack rule skips slates under 6 games). <b>Cash</b> takes the
     lineups that most often finish in the top half. <b>Max exposure</b> caps how many of your lineups
@@ -179,12 +179,13 @@ const CONTESTS = {
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
-  // NFL: Top 1% (90% guard) for 3-max and 150-max. The 2019-21 replay (52
-  // main slates, real DK salaries/scores, nfl_hist_backtest.py) scored it 4.06
-  // vs 1.46 for the blend at 3-max and 2.54 vs 2.29 for port at 150-max.
+  // NFL: Top 1% (90% guard) for 3-max. The 2019-21 replay (52 main slates,
+  // real DK salaries/scores, nfl_hist_backtest.py) scored it 4.06 vs 1.46 for
+  // the blend. 150-max stays on port: its 150 held a lineup beating the winner
+  // on 56% of slates (Top 1%: 50%) and a top-1% lineup on 88% (81%).
   m3:   {n: 3, expo: 67, tier: "small", sort: {nfl: "top1", _: "blend"}},
   m20:  {n: 20, expo: 40, tier: "mid", sort: "port"},
-  m150: {n: 150, expo: 30, tier: "large", sort: {nfl: "top1", _: "port"}},
+  m150: {n: 150, expo: 30, tier: "large", sort: "port"},
 };
 const contestSort = () => { const s = CONTESTS[MODE].sort;
   return typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port"); };

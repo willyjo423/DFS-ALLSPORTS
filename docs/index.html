@@ -127,6 +127,8 @@ details summary{cursor:pointer;font-weight:650}
 
     <div id="t-lineups" class="hide">
       <div class="pad stats" id="sum"></div>
+      <label class="pad note" style="display:block;padding-top:0"><input type="checkbox" id="undersort"> Most under the field first
+        <span class="muted">(players whose share of your lineups is below their projected field ownership; ties go to the bigger total gap)</span></label>
       <div class="lus" id="lus"></div>
     </div>
 
@@ -497,7 +499,8 @@ const dropFromBuild = e => { const b = e.target.closest("button[data-ex]"); if (
   const i = +b.dataset.ex, y = window.scrollY;
   EXCL.has(i) ? EXCL.delete(i) : (EXCL.add(i), LOCK.delete(i));
   drawPlayers(); drawLineups(); window.scrollTo(0, y); };
-$("lus").onclick = dropFromBuild; $("xtbl").onclick = dropFromBuild;
+$("lus").onclick = dropFromBuild;
+$("undersort").onchange = () => drawLineups(); $("xtbl").onclick = dropFromBuild;
 
 function stacks(L) {
   const P = SLATE.players, c = {};
@@ -530,7 +533,12 @@ function drawLineups() {
   const head = `<tr><th></th><th></th><th title="Your exposure: share of your lineups with the player (red = below the field)">Ours</th><th title="Projected field ownership">Field</th><th>Sal</th><th>Proj</th><th></th></tr>`;
   const pend = [...EXCL].filter(i => PICKED.some(L => L.p.includes(i)));
   $("sum").insertAdjacentHTML("beforeend", pend.length ? `<div id="pending">${pend.length} removed player${pend.length === 1 ? "" : "s"} still in these lineups - press Build lineups to rebuild without ${pend.length === 1 ? "him" : "them"}.</div>` : "");
-  $("lus").innerHTML = PICKED.map((L, n) => {
+  const under = L => { let k = 0, pts = 0;
+    L.p.forEach(i => { const g = 100 * (P[i].own || 0) - (EXP.get(i) || 0); if (g > 0) { k++; pts += g; } }); return [k, pts]; };
+  const U = new Map(PICKED.map(L => [L, under(L)]));
+  const shown = PICKED.map((L, n) => [L, n]);
+  if ($("undersort").checked) shown.sort((a, b) => U.get(b[0])[0] - U.get(a[0])[0] || U.get(b[0])[1] - U.get(a[0])[1] || a[1] - b[1]);
+  $("lus").innerHTML = shown.map(([L, n]) => {
     const st = stacks(L).map(([t, k]) => `<span class="chip">${esc(t)} ${k}</span>`).join(" ");
     const rows = slotOrder(L).map(([s, i]) => { const p = P[i], mine = EXP.get(i) || 0, fld = 100 * (p.own || 0);
       return `<tr class="${EXCL.has(i) ? "gone" : LOCK.has(i) ? "mine" : ""}"><td class="s">${esc(s)}</td><td>${esc(p.name)} <span class="sub">${esc(p.team)}</span></td>
@@ -542,6 +550,7 @@ function drawLineups() {
       <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(0)}% own</span>
       ${L.top1 != null ? `<span title="Share of simulated slates where this lineup beats 99% of the field">${L.top1.toFixed(1)}% top-1%</span>` : ""}
       ${roiTag(L)}
+      <span title="Players in this lineup below the field (your exposure under their projected ownership), and the total gap in points">${U.get(L)[0]}/${L.p.length} under field · ${U.get(L)[1].toFixed(0)} pts</span>
       <span>$${L.sal.toLocaleString()}</span>${L.edited ? '<span class="chip">edited</span>' : ""}${st ? `<span>${st}</span>` : ""}</div>
       <table>${head}${rows}</table></div>`;
   }).join("");

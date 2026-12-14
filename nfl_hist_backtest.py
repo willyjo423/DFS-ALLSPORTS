@@ -68,7 +68,7 @@ def parse(text: str, season: int, week: int) -> list[dict]:
     lines = [ln.strip() for ln in body.splitlines() if ";" in ln]
     head = next((i for i, ln in enumerate(lines) if "salary" in ln.lower()), None)
     if head is None:
-        return []
+        return parse_table(text, season, week)
     cols = [c.strip().lower() for c in lines[head].split(";")]
     ix = {k: next((i for i, c in enumerate(cols) if k in c), None)
           for k in ("name", "pos", "team", "h/a", "oppt", "points", "salary")}
@@ -96,6 +96,43 @@ def parse(text: str, season: int, week: int) -> list[dict]:
     return out
 
 
+ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S | re.I)
+CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S | re.I)
+
+
+def parse_table(text: str, season: int, week: int) -> list[dict]:
+    """RotoGuru's HTML table (the NBA daily pages' layout): Pos, Name, DK
+    points, $salary, team, opponent ("v buf" / "@ buf")."""
+    out = []
+    for r in ROW.findall(text):
+        if not re.search(r"\$\d{1,2},\d{3}", r):
+            continue
+        c = [re.sub(r"<[^>]+>", "", x).replace("&nbsp;", " ").strip() for x in CELL.findall(r)]
+        if len(c) < 6:
+            continue
+        sal_i = next((i for i, x in enumerate(c) if re.fullmatch(r"\$\d{1,2},\d{3}", x)), None)
+        if sal_i is None or sal_i < 2:
+            continue
+        pos = POS.get(c[0].upper())
+        team = TEAM.get(c[sal_i + 1].lower()) if len(c) > sal_i + 1 else None
+        if not pos or not team:
+            continue
+        name = c[1]
+        if "," in name:
+            last, _, first = name.partition(",")
+            name = f"{first.strip()} {last.strip()}"
+        opp = c[sal_i + 2].split() if len(c) > sal_i + 2 else []
+        try:
+            pts = float(c[sal_i - 1] or 0)
+        except ValueError:
+            continue
+        out.append({"season": season, "week": week, "name": name, "pos": pos, "team": team,
+                    "opp": TEAM.get(opp[-1].lower(), "") if opp else "",
+                    "home": bool(opp) and opp[0].lower() == "v", "pts": pts,
+                    "salary": int(c[sal_i].replace("$", "").replace(",", ""))})
+    return out
+
+
 def scrape(season: int, weeks=range(1, 19)) -> pd.DataFrame:
     path = HIST / f"nfl_dk_{season}.csv"
     have = pd.read_csv(path) if path.exists() else pd.DataFrame()
@@ -113,6 +150,10 @@ def scrape(season: int, weeks=range(1, 19)) -> pd.DataFrame:
             r = []
         if not r:
             print(season, w, "no rows; page starts:", re.sub(r"\s+", " ", t[:300]), flush=True)
+            dbg = HIST / f"rotoguru_unparsed_{season}.html"
+            if t and not dbg.exists():
+                HIST.mkdir(parents=True, exist_ok=True)
+                dbg.write_text(t)
         else:
             print(season, w, len(r), "players", flush=True)
         rows += r

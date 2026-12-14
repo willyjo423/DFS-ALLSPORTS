@@ -10,7 +10,7 @@ on:
       seasons:
         description: "Seasons, comma separated"
         required: false
-        default: "2024,2025,2026"
+        default: "2019,2020,2021"
       weeks:
         description: "Weeks, e.g. 1-9 (blank = all)"
         required: false

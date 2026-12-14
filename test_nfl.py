@@ -232,3 +232,20 @@ def test_a_synthetic_board_publishes_legal_lineups(tmp_path):
     assert any("top1" in L for L in pay["lineups"])
     stars = [p for p in pl if p["pos"] != "DST" and p["proj"] >= 15]
     assert stars and all(p["ceil"] < 3 * p["med"] for p in stars)
+
+
+def test_hist_backtest_parse_and_slate():
+    import nfl_hist_backtest as H
+    html = ("<pre>Week;Year;GID;Name;Pos;Team;h/a;Oppt;DK points;DK salary\n"
+            "10;2025;1523;Allen, Josh;QB;buf;a;mia;28.56;8200\n"
+            "10;2025;7001;Buffalo Defense;Def;buf;a;mia;9;3100\n"
+            "10;2025;1600;St. Brown, Amon-Ra;WR;det;h;was;0;8500\n</pre>")
+    r = H.parse(html, 2025, 10)
+    assert [x["name"] for x in r] == ["Josh Allen", "Buffalo Defense", "Amon-Ra St. Brown"]
+    assert r[1]["pos"] == "DST" and r[2]["team"] == "DET" and r[0]["salary"] == 8200
+    assert H.parse("<html>nothing here</html>", 2025, 10) == []
+    g = pd.DataFrame({"season": 2025, "week": 10, "game_type": "REG",
+                      "gameday": ["2025-11-09"] * 4 + ["2025-11-06", "2025-11-10"],
+                      "gametime": ["09:30", "13:00", "16:25", "20:20", "20:15", "20:15"],
+                      "home_team": list("ABCDEF"), "away_team": list("GHIJKL")})
+    assert list(H.main_slate(g, 2025, 10)["home_team"]) == ["B", "C"]

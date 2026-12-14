@@ -305,6 +305,14 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
     if week.empty:
         log.warning("draft group %s: no unplayed schedule rows for %s", dg, sorted(teams))
     b = project_board(b, pg, games, week, p, cfg["pos_eff"], _news(week))
+    return assemble(b, week, dg, starts, label, p, cfg)
+
+
+def assemble(b: pd.DataFrame, week: pd.DataFrame, dg: int, starts, label: str, p, cfg,
+             props: bool = True, keep_sim: bool = False) -> dict:
+    """A projected board (project_board) into the published payload: quantile
+    grids, props, ownership, lineup pool and contest sim. Shared by the live
+    build and the historical backtest (nfl_hist_backtest.py)."""
     kick = {}
     for r in week.itertuples():
         for t in (r.home_team, r.away_team):
@@ -347,7 +355,7 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
             "avg": (round(float(r.e_fp), 1) if pd.notna(r.e_fp) else None),
             "value": round(cond * pp / (r.salary / 1000), 2) if r.salary and not out else 0.0,
         })
-    n_props = _blend_props(players)
+    n_props = _blend_props(players) if props else 0
     own = ownership(players)
     for x, o in zip(players, own):
         x["own"] = round(float(o), 5)
@@ -381,6 +389,8 @@ def build_slate(dg: int, starts, label: str, pg, games, p, cfg) -> dict | None:
         from engine import contest_roi as CR
         CR.attach(payload, inner)
         SP.safe_trim(payload, log)
+        if keep_sim:
+            payload["_sim"] = inner          # the backtest scores the simulated field
     except Exception as exc:                                   # noqa: BLE001
         log.warning("contest sim failed (%s); lineups published unranked", exc)
     log.info("draft group %s: %d players, %d out, %d lineups", dg, len(players),

@@ -1,0 +1,95 @@
+name: NFL backtest
+
+# Replays past Sunday main slates with real DraftKings salaries and points
+# (RotoGuru) through the live NFL engine, then grades every way of picking
+# lineups (pick_rules.py). Run by hand; each season is its own job.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Seasons, comma separated"
+        required: false
+        default: "2024,2025,2026"
+      weeks:
+        description: "Weeks, e.g. 1-9 (blank = all)"
+        required: false
+      force:
+        description: "Redo weeks already in the dumps (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      seasons: ${{ steps.s.outputs.seasons }}
+    steps:
+      - id: s
+        run: echo "seasons=[$(echo '${{ inputs.seasons }}' | sed 's/ //g')]" >> "$GITHUB_OUTPUT"
+
+  replay:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        season: ${{ fromJSON(needs.plan.outputs.seasons) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Replay season ${{ matrix.season }}
+        run: |
+          ARGS="--season ${{ matrix.season }}"
+          [ -n "${{ inputs.weeks }}" ] && ARGS="$ARGS --weeks ${{ inputs.weeks }}"
+          [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
+          python nfl_hist_backtest.py $ARGS 2>&1 | grep -v "^INFO" | tee replay.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/hist/nfl_dk_${{ matrix.season }}.csv data/backtest_dumps/nfl-hist-${{ matrix.season }}.json || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "NFL backtest: ${{ matrix.season }}"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X ours origin main && git push && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+
+  grade:
+    needs: replay
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Grade every pick rule
+        run: |
+          git pull origin main
+          python pick_rules.py --out docs/data/grades/pick_rules.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/grades/pick_rules.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Pick-rule grades"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X ours origin main && git push && exit 0
+            sleep $((i * 8))
+          done
+          exit 1

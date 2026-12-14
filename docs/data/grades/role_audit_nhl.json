@@ -6738,20 +6738,167 @@
     "line": null,
     "news": "not in tonight's lines"
    }
+  ],
+  "2026-12-13": [
+   {
+    "name": "Joel Hofer",
+    "team": "STL",
+    "pos": "G",
+    "salary": 7300,
+    "proj": 7.41,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 94,
+    "of": 619,
+    "top13": 11,
+    "own": 0.17542,
+    "signals": [
+     "chance to play 60%",
+     "pre-lock flag"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Cam Talbot",
+    "team": "CBJ",
+    "pos": "G",
+    "salary": 7200,
+    "proj": 6.39,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 81,
+    "of": 619,
+    "top13": 2,
+    "own": 0.10348,
+    "signals": [
+     "chance to play 60%",
+     "pre-lock flag"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Joonas Korpisalo",
+    "team": "NYR",
+    "pos": "G",
+    "salary": 8200,
+    "proj": 6.9,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 147,
+    "of": 619,
+    "top13": 0,
+    "own": 0.14192,
+    "signals": [
+     "chance to play 60%"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Andrei Vasilevskiy",
+    "team": "TBL",
+    "pos": "G",
+    "salary": 8100,
+    "proj": 6.71,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 60,
+    "of": 619,
+    "top13": 0,
+    "own": 0.12271,
+    "signals": [
+     "chance to play 60%"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Anthony Stolarz",
+    "team": "TOR",
+    "pos": "G",
+    "salary": 7900,
+    "proj": 5.89,
+    "act": 0.0,
+    "reason": "goalie did not start",
+    "role_proj": 0.6,
+    "role_act": 0.0,
+    "lineups": 39,
+    "of": 619,
+    "top13": 0,
+    "own": 0.10299,
+    "signals": [
+     "chance to play 60%"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "saves line 24.7 vs model 30.3"
+   },
+   {
+    "name": "Otto Stenberg",
+    "team": "STL",
+    "pos": "W",
+    "salary": 2600,
+    "proj": 5.18,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 13.26,
+    "role_act": 0.0,
+    "lineups": 7,
+    "of": 619,
+    "top13": 0,
+    "own": 0.0275,
+    "signals": [],
+    "kind": "blind",
+    "line": "L2",
+    "news": "moved up (L3 -> L2)"
+   },
+   {
+    "name": "Jake Christiansen",
+    "team": "CBJ",
+    "pos": "D",
+    "salary": 2500,
+    "proj": 3.81,
+    "act": 0.0,
+    "reason": "scratched",
+    "role_proj": 14.82,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 619,
+    "top13": 0,
+    "own": 0.01757,
+    "signals": [],
+    "kind": "blind",
+    "line": "D3",
+    "news": null
+   }
   ]
  },
  "summary": {
-  "nights": 21,
-  "misses_in_lineups": 307,
-  "blind": 79,
-  "warned": 228,
+  "nights": 22,
+  "misses_in_lineups": 314,
+  "blind": 81,
+  "warned": 233,
   "by_reason": {
-   "scratched": 249,
+   "scratched": 251,
    "ice time cut": 45,
-   "goalie did not start": 13
+   "goalie did not start": 18
   },
   "warning_ignored": {
-   "chance": 214,
+   "chance": 219,
    "news: not in": 190,
    "doubtful tag": 63,
    "0 games in 30 days": 49,
@@ -6760,7 +6907,7 @@
    "4 games in 30 days": 21,
    "1 games in 30 days": 19,
    "5 games in 30 days": 15,
-   "pre-lock flag": 8
+   "pre-lock flag": 10
   },
   "repeat_players": [
    "Kenny Connors",
@@ -6772,15 +6919,15 @@
    "Justin Holl",
    "Alex Gagne",
    "Filip Bystedt",
-   "Eric Pohlkamp"
+   "Cam Talbot"
   ],
   "repeat_teams": [
    "ANA",
    "LAK",
-   "UTA",
-   "TOR",
-   "SEA",
    "STL",
+   "TOR",
+   "UTA",
+   "SEA",
    "OTT",
    "SJS"
   ]

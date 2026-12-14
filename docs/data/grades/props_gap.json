@@ -88,7 +88,7 @@
     "model": 8.0,
     "props": 5.57,
     "actual": 7.54,
-    "best_w": 0.254,
+    "best_w": 0.253,
     "props_closer": 54.8,
     "boom": 20.4,
     "hit_ceil": 12.9
@@ -106,8 +106,8 @@
    },
    {
     "group": "within 10%",
-    "n": 1806,
-    "model": 8.59,
+    "n": 1805,
+    "model": 8.6,
     "props": 8.63,
     "actual": 8.54,
     "best_w": 0.207,
@@ -119,21 +119,21 @@
     "group": "props 10-25% over",
     "n": 908,
     "model": 7.07,
-    "props": 8.21,
+    "props": 8.2,
     "actual": 7.56,
-    "best_w": 0.394,
-    "props_closer": 38.0,
+    "best_w": 0.399,
+    "props_closer": 38.1,
     "boom": 15.7,
     "hit_ceil": 1.7
    },
    {
     "group": "props 25%+ over model",
-    "n": 530,
+    "n": 531,
     "model": 5.36,
     "props": 7.55,
-    "actual": 6.24,
-    "best_w": 0.457,
-    "props_closer": 35.5,
+    "actual": 6.23,
+    "best_w": 0.453,
+    "props_closer": 35.4,
     "boom": 14.3,
     "hit_ceil": 0.8
    }
@@ -150,11 +150,11 @@
     "beats_flat": 1
    },
    "flat_cap25": {
-    "mae": 5.06,
+    "mae": 5.059,
     "nights": 15,
     "beats_flat": 8
    }
   },
-  "best_w_all": 0.505
+  "best_w_all": 0.504
  }
 }

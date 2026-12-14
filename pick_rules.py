@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 DUMPS = Path(__file__).resolve().parent / "data" / "backtest_dumps"
-SETS = {"NFL 2024-26 (main slates)": "nfl-hist-",
+SETS = {"NFL 2019-21 (main slates)": "nfl-hist-",
         "NBA 2017-21": "nba-hist-",
         "NBA 2026": "nba.json",
         "NHL 2026": "nhl.json",

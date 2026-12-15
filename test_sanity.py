@@ -34,3 +34,18 @@ def test_real_11_20_board_catches_chaney():
         return
     names = {c["name"] for c in sanity.check(json.loads(f.read_text()))}
     assert {"Chaney Johnson", "Ajay Mitchell"} <= names
+
+
+def test_cheap_player_projected_heavily_owned_is_flagged():
+    """12-14: Cormac Ryan, $3,000, 95% projected (0.28% real), no warning."""
+    from sanity import check
+    pl = [{"name": "Cormac Ryan", "salary": 3000, "own": 0.95, "proj": 20.4, "min": 23.7, "status": "clear"},
+          {"name": "Cheap But Normal", "salary": 3500, "own": 0.15, "proj": 14.0, "min": 22.0, "status": "clear"},
+          {"name": "Star Chalk", "salary": 10500, "own": 0.55, "proj": 55.0, "min": 36.0, "status": "clear"}]
+    for p, t in zip(pl, ("MIL", "DAL", "MIA")):
+        p["team"] = t
+    pl += [{"name": f"Filler {t}", "team": t, "salary": 5000, "own": 0.05, "proj": 20.0, "min": 25.0, "status": "clear"}
+           for t in ("CHI", "GSW", "MEM")]
+    c = check({"sport": "nba", "players": pl, "lineups": [{"p": [0, 1, 2]}], "roster": {"salary_cap": 50000}})
+    flagged = {x["name"] for x in c if x["kind"] == "own"}
+    assert flagged == {"Cormac Ryan"}

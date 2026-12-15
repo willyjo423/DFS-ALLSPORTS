@@ -25,6 +25,9 @@ CHALK_OWN = 0.25
 NBA_MIN_MINUTES = 20.0
 CFB_BLOWOUT = 0.08
 TOP_N = 13               # the lineups anyone actually plays
+CHEAP_SHARE = 0.09       # salary at or under 9% of the cap ($4,500 of $50K) is "cheap"
+CHEAP_OWN = 0.40         # projected ownership a cheap player almost never really gets
+OWN_CEILING = 0.90       # any player this high is the ownership model maxing out
 
 
 def _num(v):
@@ -59,8 +62,24 @@ def check(payload: dict, today: str | None = None) -> list[dict]:
         out.append({"i": j, "name": players[j]["name"], "kind": kind,
                     "msg": msg, "top": top[j]})
 
+    cap = _num((payload.get("roster") or {}).get("salary_cap")) or 50_000
+    n_teams = len({p.get("team") for p in players if p.get("team")})
     for j, p in enumerate(players):
         used = counts[j] > 0
+        # 2026-12-14, NBA 8pm: Cormac Ryan, $3,000 two-way player, projected
+        # 23.7 minutes off last April's tank games and 95% owned (0.28% real),
+        # in 80 of 337 lineups. Real fields almost never put 40% on a cheap
+        # player; when the model does, the projection behind it is the suspect.
+        # Short slates (under 3 games) and defenses concentrate for real.
+        own, sal = _num(p.get("own")) or 0.0, _num(p.get("salary")) or 0.0
+        if p.get("status") != "out":
+            if (sal and sal <= CHEAP_SHARE * cap and own >= CHEAP_OWN and n_teams >= 6
+                    and p.get("pos") not in ("DST", "G")):
+                add(j, "own", f"projected {100 * own:.0f}% owned at ${sal:,.0f} — real fields almost never "
+                    "do this; his projection is probably wrong. Check his role before playing him")
+            elif own >= OWN_CEILING and n_teams >= 6:
+                add(j, "own", f"projected {100 * own:.0f}% owned — the ownership estimate is at its ceiling; "
+                    "real ownership will be lower, so don't read leverage off this number")
         model, props = _num(p.get("model")), _num(p.get("props"))
         # A tiny props number is the loudest warning there is (the books
         # price him as barely playing), so it must not be filtered out:
@@ -94,7 +113,7 @@ def check(payload: dict, today: str | None = None) -> list[dict]:
                     f"projection cut {100 * blow:.0f}% for sitting in a blowout")
 
     # one row per player, the most important reason first
-    order = {"gap": 0, "status": 1, "role": 2, "goalie": 3, "pool": 4, "blowout": 5}
+    order = {"own": 0, "gap": 1, "status": 2, "role": 3, "goalie": 4, "pool": 5, "blowout": 6}
     out.sort(key=lambda c: (order.get(c["kind"], 9), -c["top"]))
     return out
 

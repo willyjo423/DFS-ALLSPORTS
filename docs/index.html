@@ -76,6 +76,9 @@ tr.gone td:not(.x):not(:last-child){opacity:.45;text-decoration:line-through}
 .hide{display:none!important}
 .note{font-size:12px;color:var(--mute)}
 .warn{color:var(--bad);font-weight:600}
+.checks{margin-top:10px;border:2px solid var(--bad);border-radius:9px;padding:9px 12px;font-size:13px;background:rgba(200,40,40,.06)}
+.checks b.h{color:var(--bad)}.checks ul{margin:6px 0 0 18px;padding:0}.checks li{margin:2px 0}
+.chk{display:inline-block;margin-left:5px;padding:0 5px;border-radius:4px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;vertical-align:1px;cursor:help}
 a{color:var(--acc)}
 details summary{cursor:pointer;font-weight:650}
 </style>
@@ -94,6 +97,7 @@ details summary{cursor:pointer;font-weight:650}
       <span class="muted" id="lock"></span>
     </div>
     <div id="status" class="note"></div>
+    <div id="checks" class="checks hide"></div>
   </div>
 
   <div class="card pad build">
@@ -264,6 +268,12 @@ async function loadSlate(file) {
   if (SLATE.sport === "nhl" && "market" in SLATE && !SLATE.market)
     st += ' <span class="warn">No betting odds on this board yet</span> - goalie win chances and team totals are model-only.';
   $("status").innerHTML = st;
+  // Pre-lock warnings from the publish checks (sanity.py) and feed health:
+  // the names that need a look before lock, at the top of every tab.
+  const C = (SLATE.checks || []).concat((SLATE.feeds || []).map(f => ({name: f.feed || "Data feed", msg: f.msg})));
+  $("checks").classList.toggle("hide", !C.length);
+  $("checks").innerHTML = C.length ? `<b class="h">Check before lock (${C.length})</b><ul>` +
+    C.map(c => `<li><b>${esc(c.name)}</b>: ${esc(c.msg)}${c.top ? ` <span class="muted">(in ${c.top} of the top lineups)</span>` : ""}</li>`).join("") + "</ul>" : "";
   // Position filters: the roster's named slots (NBA "G"/"F" included),
   // never the flex slots or combined labels like "SF/PF".
   const order = [...new Set(R.slots)].filter(s => !["UTIL", "FLEX", "SFLEX"].includes(s)
@@ -324,7 +334,7 @@ function drawPlayers() {
     return `<tr class="${LOCK.has(p.i) ? "lk" : EXCL.has(p.i) ? "ex" : ""}">
       <td class="l"><button class="tog ${LOCK.has(p.i) ? "lk" : ""}" data-lk="${p.i}" title="Lock in every lineup">✓</button>
         <button class="tog ${EXCL.has(p.i) ? "ex" : ""}" data-ex="${p.i}" title="Remove from all lineups">✕</button></td>
-      <td class="l nm"${news}><b>${esc(p.name)}</b>${tag}<div class="sub">${esc(p.pos)} · ${esc(p.team)}${p.opp ? " vs " + esc(p.opp) : ""}</div></td>
+      <td class="l nm"${news}><b>${esc(p.name)}</b>${tag}${p.chk ? `<span class="chk" title="${esc(p.chk)}">CHECK</span>` : ""}<div class="sub">${esc(p.pos)} · ${esc(p.team)}${p.opp ? " vs " + esc(p.opp) : ""}</div></td>
       <td>$${(p.salary || 0).toLocaleString()}</td>
       <td><b>${p.proj.toFixed(1)}</b></td>
       <td>${p.ceil.toFixed(1)}</td>
@@ -541,7 +551,7 @@ function drawLineups() {
   $("lus").innerHTML = shown.map(([L, n]) => {
     const st = stacks(L).map(([t, k]) => `<span class="chip">${esc(t)} ${k}</span>`).join(" ");
     const rows = slotOrder(L).map(([s, i]) => { const p = P[i], mine = EXP.get(i) || 0, fld = 100 * (p.own || 0);
-      return `<tr class="${EXCL.has(i) ? "gone" : LOCK.has(i) ? "mine" : ""}"><td class="s">${esc(s)}</td><td>${esc(p.name)} <span class="sub">${esc(p.team)}</span></td>
+      return `<tr class="${EXCL.has(i) ? "gone" : LOCK.has(i) ? "mine" : ""}"><td class="s">${esc(s)}</td><td>${esc(p.name)}${p.chk ? `<span class="chk" title="${esc(p.chk)}">CHECK</span>` : ""} <span class="sub">${esc(p.team)}</span></td>
         <td class="r${mine < fld ? " under" : ""}" title="Share of your ${PICKED.length} lineups with ${esc(p.name)}">${mine.toFixed(0)}%</td>
         <td class="r" title="Projected field ownership">${fld.toFixed(0)}%</td>
         <td class="r">$${((p.salary || 0) / 1000).toFixed(1)}k</td><td class="r">${p.proj.toFixed(1)}</td>

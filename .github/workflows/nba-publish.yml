@@ -74,6 +74,15 @@ jobs:
           [ -n "${{ inputs.soon }}" ] && ARGS="--soon ${{ inputs.soon }}"
           echo "ARGS: $ARGS"
           python nba_publish.py $ARGS 2>&1 | tee publish.txt
+      # Showdown (Captain mode) boards for the games on DraftKings, projected
+      # from the classic boards this run just wrote (showdown_publish.py).
+      - name: Showdown boards
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          SOON=""
+          [ -n "${{ inputs.soon }}" ] && SOON="--soon ${{ inputs.soon }}"
+          python showdown_publish.py --sport nba $SOON 2>&1 | tee showdown.txt
       - name: Say what happened
         if: always()
         run: |

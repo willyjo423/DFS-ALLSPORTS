@@ -435,12 +435,14 @@ function repair(L) {
   let sl = slotOrder(L).map(([s, i]) => [s, i]), changed = false;
   const sal = () => sl.reduce((t, [, i]) => t + (P[i].salary || 0), 0);
   const inL = i => sl.some(o => o[1] === i);
+  // Showdown lists each player twice (CPT and FLEX): never the same person twice.
+  const named = (z, skip) => sl.some(([, i], k) => k !== skip && P[i].name === z.name && P[i].team === z.team);
   const teamN = (t, skip) => sl.filter(([, i], k) => k !== skip && P[i].team === t && !DEFENDERS.has(P[i].pos)).length;
   for (const x of LOCK) {
     if (inL(x)) continue;
     let best = null;
     sl.forEach(([s, i], k) => {
-      if (LOCK.has(i) || !fits(P[x], s)) return;
+      if (LOCK.has(i) || !fits(P[x], s) || named(P[x], k)) return;
       if (sal() - (P[i].salary || 0) + (P[x].salary || 0) > cap) return;
       if (!DEFENDERS.has(P[x].pos) && teamN(P[x].team, k) + 1 > maxTeam) return;
       const cost = P[i].proj - P[x].proj;
@@ -455,7 +457,7 @@ function repair(L) {
     if (LOCK.has(i)) continue;
     const room = cap - sal() + (P[i].salary || 0);
     let best = null;
-    for (const z of P) if (!z.out && !EXCL.has(z.i) && !inL(z.i) && fits(z, s) && (z.salary || 0) <= room
+    for (const z of P) if (!z.out && !EXCL.has(z.i) && !inL(z.i) && !named(z, k) && fits(z, s) && (z.salary || 0) <= room
         && (DEFENDERS.has(z.pos) || teamN(z.team, k) + 1 <= maxTeam) && (!best || z.proj > best.proj)) best = z;
     if (!best) return null;
     sl[k][1] = best.i; changed = true;
@@ -618,6 +620,8 @@ function lsValid(ids) {
   if (R.max_per_team && [...teams.values()].some(n => n > R.max_per_team)) return false;
   if (R.min_skater_teams && teams.size < R.min_skater_teams) return false;
   if (new Set(ids.map(i => P[i].game)).size < (R.min_games || 2)) return false;
+  if (R.min_teams && new Set(ids.map(i => P[i].team)).size < R.min_teams) return false;
+  if (new Set(ids.map(i => P[i].name + "|" + P[i].team)).size < ids.length) return false;
   return true;
 }
 function lsSolve(fixed, slots, val, now, start) {

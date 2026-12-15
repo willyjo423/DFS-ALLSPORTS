@@ -49,7 +49,8 @@ def plan(slates: list[dict], now: datetime, lo: int, hi: int) -> list[tuple[str,
     """[(workflow, inputs)] to dispatch at `now` (UTC)."""
     out: list[tuple[str, dict]] = []
     for s in slates:
-        if s.get("sport") not in SPORTS or s.get("site", "dk") != "dk" or s.get("kind", "classic") != "classic":
+        kind = s.get("kind", "classic")
+        if s.get("sport") not in SPORTS or s.get("site", "dk") != "dk" or kind not in ("classic", "showdown"):
             continue
         try:
             lock = datetime.fromisoformat(s["locks"])
@@ -58,7 +59,10 @@ def plan(slates: list[dict], now: datetime, lo: int, hi: int) -> list[tuple[str,
         mins = (lock - now).total_seconds() / 60
         if lo <= mins <= hi:
             inputs = {"soon": str(int(mins) + 10)}
-            if s["sport"] in ("nhl", "nfl"):
+            # A showdown board is rebuilt by its sport's run with soon only:
+            # the classic step finds nothing locking and exits clean, the
+            # showdown step rebuilds the showdowns locking in the window.
+            if s["sport"] in ("nhl", "nfl") and kind == "classic":
                 inputs["draft_group"] = draft_group(s)
             out.append((f"{s['sport']}-publish.yml", inputs))
     local = now.astimezone(ET)

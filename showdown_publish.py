@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -25,7 +26,9 @@ log = logging.getLogger("showdown_publish")
 DATA = Path(__file__).resolve().parent / "docs" / "data"
 ET = ZoneInfo("America/New_York")
 SKIP = "Tiers|Pick|Snake|Arcade|Best Ball|Points|Classic"
-MAX_BOARDS = 8
+MAX_BOARDS = 6
+MAX_FETCH = 8
+MIN_CONTESTS = 3
 MIN_MATCH = 0.70
 
 
@@ -71,15 +74,24 @@ def main(argv=None) -> int:
     if not classic:
         log.warning("no %s classic board to project from; no showdowns", a.sport)
         return 0
-    keep, games = set(), set()
+    # DraftKings rate-limits by IP (403s), so this run asks for few files:
+    # the busiest candidate per start time, at most MAX_FETCH, spaced out.
+    sl = sl[sl["contests"] >= MIN_CONTESTS].drop_duplicates(["starts", "suffix"])
+    keep, games, fetched = set(), set(), 0
     for r in sl.itertuples():
-        if len(keep) >= MAX_BOARDS:
+        if len(keep) >= MAX_BOARDS or fetched >= MAX_FETCH:
             break
         dg = int(r.draft_group)
+        if fetched:
+            time.sleep(2.0)
+        fetched += 1
         try:
             raw = ND._get(ND.DK_SALARY_CSV.replace("contestTypeId={ct}&", "").format(dg=dg))
             sd = SD.parse_salaries(raw)
         except Exception as exc:                               # noqa: BLE001
+            if "403" in str(exc):
+                log.warning("DraftKings refused (403) - stopping here, try again later")
+                break
             log.info("draft group %s: not a showdown board (%s)", dg, str(exc)[:70])
             continue
         game = sd["game"].iloc[0]

@@ -8,6 +8,7 @@ them on boards built within 90 minutes of lock.
 
     python late_pass.py snap nba /tmp/news0.json        # before the build
     python late_pass.py wait nba /tmp/news0.json 105    # after publishing
+    python late_pass.py wait nhl /tmp/news0.json 105 158146   # one draft group
 
 `wait` sleeps until LEAD minutes before the earliest lock of this sport's
 slates locking within the window, re-reads the same news sources and, if
@@ -66,7 +67,7 @@ def changes(sport: str, old: dict, new: dict) -> list[str]:
     return moved
 
 
-def next_lock(sport: str, window: float, now: datetime) -> datetime | None:
+def next_lock(sport: str, window: float, now: datetime, dg: str = "") -> datetime | None:
     try:
         man = json.load(open("docs/data/manifest.json"))
     except Exception:                               # noqa: BLE001
@@ -74,6 +75,8 @@ def next_lock(sport: str, window: float, now: datetime) -> datetime | None:
     locks = []
     for s in man.get("slates") or []:
         if s.get("sport") != sport or not s.get("locks"):
+            continue
+        if dg and not str(s.get("file", "")).endswith(f"_{dg}.json"):
             continue
         t = datetime.fromisoformat(s["locks"].replace("Z", "+00:00"))
         m = (t - now).total_seconds() / 60
@@ -97,8 +100,9 @@ def main(argv):
         json.dump(snapshot(sport), open(path, "w"))
         return 0
     window = float(argv[4]) if len(argv) > 4 else 105
+    dg = argv[5] if len(argv) > 5 else ""
     now = datetime.now(timezone.utc)
-    lock = next_lock(sport, window, now)
+    lock = next_lock(sport, window, now, dg)
     if lock is None:
         print("no slate locking in the window - no late pass")
         out(rebuild="false")

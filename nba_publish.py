@@ -85,7 +85,52 @@ def current_features(hist: pd.DataFrame, p: dict, day: str) -> pd.DataFrame:
     f = M.player_history_features(allr, p)
     cur = f[f["game_id"] == "tonight"].copy()
     cur["last_team"] = last.set_index("player_id").loc[cur["player_id"], "team"].values
-    return cur.set_index("player_id")
+    cur = cur.set_index("player_id")
+    cur["thin_cap"] = thin_role_cap(h, cur, day)
+    return cur
+
+
+THIN_TEAM_GAMES = 8     # team games this season before the cap applies
+THIN_PLAYER_GAMES = 4   # games with real minutes that establish a role
+THIN_MAX_SALARY = 5000  # DK prices a returning regular high; only cheap players are capped
+
+
+def thin_role_cap(h: pd.DataFrame, cur: pd.DataFrame, day: str) -> pd.Series:
+    """A cap on base minutes for players with no role this season (NaN = none).
+    build_slate applies it to players priced at THIN_MAX_SALARY or less.
+
+    base_min averages the games a player PLAYED, so a two-way player who
+    logged 25-38 minutes in last April's tank games and has since appeared
+    three times (0, 0, 5) still projected 23.7 minutes - Cormac Ryan, 12-14,
+    95% projected ownership at $3,000 vs 0.28% real. Once his team has played
+    THIN_TEAM_GAMES this season and he has fewer than THIN_PLAYER_GAMES with
+    real minutes, base minutes are capped at the larger of his minutes per box-
+    score appearance this season and last season's minutes per team game. A
+    regular back from injury keeps last season's load; a fringe player does
+    not inherit garbage time. Only cheap players are capped: Bradley Beal (six
+    games since Oct 2025) would trip the rule, but DraftKings prices a
+    returning regular like one."""
+    d = pd.Timestamp(day)
+    start = pd.Timestamp(year=d.year if d.month >= 8 else d.year - 1, month=8, day=1)
+    prev = start - pd.DateOffset(years=1)
+    h = h.assign(date=pd.to_datetime(h["date"]))
+    now, last = h[(h["date"] >= start) & (h["date"] < d)], h[(h["date"] >= prev) & (h["date"] < start)]
+    team_games = now.drop_duplicates(["game_id", "team"]).groupby("team").size()
+    last_team_games = last.drop_duplicates(["game_id", "team"]).groupby("team").size()
+    real = now[now["min"] >= 1].groupby("player_id").size()
+    app_mean = now.groupby("player_id")["min"].mean()
+    last_min = last.groupby("player_id")["min"].sum()
+    last_tg = (last.drop_duplicates(["player_id", "team"]).assign(n=lambda x: x["team"].map(last_team_games))
+               .groupby("player_id")["n"].max())
+    out = pd.Series(np.nan, index=cur.index)
+    for pid in cur.index:
+        if team_games.get(cur.at[pid, "last_team"], 0) < THIN_TEAM_GAMES or real.get(pid, 0) >= THIN_PLAYER_GAMES:
+            continue
+        cap = max(float(app_mean.get(pid, 0) or 0),
+                  float(last_min.get(pid, 0)) / max(float(last_tg.get(pid, 82) or 82), 1.0))
+        if pd.notna(cur.at[pid, "base_min"]) and cur.at[pid, "base_min"] > cap:
+            out[pid] = cap
+    return out
 
 
 def team_avg(hist: pd.DataFrame) -> dict:
@@ -180,7 +225,7 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
     teams = set(b["team"])
     for r in b.itertuples():
         rows.append({"player_id": r.pid_h, "team": r.team, "avail": int(r.pp > 0.3),
-                     "board": True, "name": r.name, "starts": r.starts})
+                     "board": True, "name": r.name, "starts": r.starts, "salary": r.salary})
     on_board = set(b["pid_h"].dropna())
     for info in {v["name"]: v for v in inj.values()}.values():
         if info["status"] not in ("Out", "Doubtful") or info["team"] not in teams:
@@ -192,7 +237,11 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
     df = pd.DataFrame(rows)
     df = df.join(feats[["base_min", "rate", "rate_long", "use_rate", "gp_prior",
                         "absent_prev", "start_min", "bench_min", "n_start",
-                        "n_bench"]], on="player_id")
+                        "n_bench", "thin_cap"]], on="player_id")
+    thin = df["board"].astype(bool) & df["thin_cap"].notna() & (df["salary"].fillna(0) <= THIN_MAX_SALARY) & (df["base_min"] > df["thin_cap"])
+    for r in df[thin].itertuples():
+        log.info("thin role: %s (%s) base minutes %.1f -> %.1f", r.name, r.team, r.base_min, r.thin_cap)
+    df.loc[thin, "base_min"] = df.loc[thin, "thin_cap"]
     tavg = team_avg(hist)
     df["game_id"] = "tonight"
     df["spread"] = df["team"].map(lambda t: (lines.get(t) or {}).get("spread"))

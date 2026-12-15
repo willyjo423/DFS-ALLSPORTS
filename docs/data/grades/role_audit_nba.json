@@ -2322,32 +2322,165 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-14": [
+   {
+    "name": "Cormac Ryan",
+    "team": "MIL",
+    "pos": "PG",
+    "salary": 3000,
+    "proj": 15.83,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 18.8,
+    "role_act": 0.0,
+    "lineups": 37,
+    "of": 302,
+    "top13": 3,
+    "own": 0.06606,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+2%/min with teammates out"
+   },
+   {
+    "name": "Alexandre Sarr",
+    "team": "WAS",
+    "pos": "C",
+    "salary": 4600,
+    "proj": 20.62,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 23.1,
+    "role_act": 0.0,
+    "lineups": 9,
+    "of": 302,
+    "top13": 0,
+    "own": 0.02963,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected)"
+   },
+   {
+    "name": "Kyrie Irving",
+    "team": "DAL",
+    "pos": "PG",
+    "salary": 7400,
+    "proj": 21.53,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 31.2,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 302,
+    "top13": 0,
+    "own": 0.00336,
+    "signals": [
+     "chance to play 60%",
+     "doubtful tag",
+     "news: day-to-day",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "day-to-day"
+   },
+   {
+    "name": "Alperen Sengun",
+    "team": "HOU",
+    "pos": "PF/C",
+    "salary": 9500,
+    "proj": 27.15,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 30.7,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 302,
+    "top13": 0,
+    "own": 0.00427,
+    "signals": [
+     "chance to play 60%",
+     "doubtful tag",
+     "news: day-to-day"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "starting (expected); day-to-day; props 47.1 vs model 40.6"
+   },
+   {
+    "name": "Al Horford",
+    "team": "GSW",
+    "pos": "C",
+    "salary": 3500,
+    "proj": 11.19,
+    "act": 0.0,
+    "reason": "minutes cut",
+    "role_proj": 15.9,
+    "role_act": 5.0,
+    "lineups": 1,
+    "of": 302,
+    "top13": 0,
+    "own": 0.00367,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Chaney Johnson",
+    "team": "BKN",
+    "pos": "SF/PF",
+    "salary": 3000,
+    "proj": 7.74,
+    "act": 0.0,
+    "reason": "minutes cut",
+    "role_proj": 12.5,
+    "role_act": 1.0,
+    "lineups": 1,
+    "of": 302,
+    "top13": 0,
+    "own": 0.0017,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+9%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 21,
-  "misses_in_lineups": 107,
-  "blind": 20,
-  "warned": 87,
+  "nights": 22,
+  "misses_in_lineups": 113,
+  "blind": 21,
+  "warned": 92,
   "by_reason": {
-   "did not play": 86,
-   "minutes cut": 21
+   "did not play": 90,
+   "minutes cut": 23
   },
   "warning_ignored": {
-   "no props posted": 82,
-   "chance": 64,
-   "doubtful tag": 9,
-   "news: day-to-day": 8
+   "no props posted": 86,
+   "chance": 68,
+   "doubtful tag": 11,
+   "news: day-to-day": 10
   },
   "repeat_players": [
    "Alexandre Sarr",
    "EJ Harkless",
    "Rayan Rupert",
+   "Chaney Johnson",
    "Ben Saraf",
    "DeAndre Jordan",
    "Jaylin Sellers",
    "Royce O'Neale",
-   "Chaney Johnson",
    "Nique Clifford",
    "Jay Huff"
   ],
@@ -2355,11 +2488,11 @@
    "WAS",
    "IND",
    "PHI",
-   "DET",
    "BKN",
+   "DET",
    "CHA",
    "DAL",
-   "SAS"
+   "GSW"
   ]
  }
 }

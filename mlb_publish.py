@@ -54,6 +54,7 @@ import mlb_statcast as MSC
 from engine import cache as C
 from engine import model as M
 from engine import optimise as O
+import sanity as SANITY
 from engine import ownership as OWN
 from engine import lineup_pool as LP
 import projection_calibration as PC
@@ -971,6 +972,16 @@ def write(payloads: list[dict]) -> None:
         PC.apply(payload)
         if "lineups" not in payload:
             payload["lineups"] = LP.safe_build(payload)
+        # The pre-lock warnings every other sport shows (sanity.check). Only
+        # the warnings: sanity's lineup legality rules were not written for
+        # MLB rosters, so it does not touch the lineups here.
+        try:
+            payload["checks"] = SANITY.check(payload)
+            for c in payload["checks"]:
+                pl = payload["players"][c["i"]]
+                pl["chk"] = "; ".join(filter(None, [pl.get("chk"), c["msg"]]))
+        except Exception as exc:                               # noqa: BLE001
+            log.warning("pre-lock checks failed (%s)", str(exc)[:80])
         name = (f"{payload['sport']}_{payload['site']}_{payload['kind']}_"
                 f"{payload['draft_group']}.json")
         path = DATA / name

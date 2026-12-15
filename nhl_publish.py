@@ -55,6 +55,7 @@ import nhl_sport as NS
 from engine import model as EM
 from engine import optimise as O
 from engine import ownership as OWN
+from engine import value_shrink as VS
 from engine import lineup_pool as LP
 import projection_calibration as PC
 import nhl_lines as LN
@@ -903,6 +904,7 @@ def main(argv=None) -> int:
                 continue
 
             quantiles = list(NS.SKATERS.quantiles)
+            VS.shrink_frame(pool, SPORT, [f"q{int(q * 100)}" for q in quantiles], log)
             if "dk_ppg" in pool:
                 pool["dkppg"] = pd.to_numeric(pool["dk_ppg"], errors="coerce")
             own = OWN.project(pool, ROSTER)

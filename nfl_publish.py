@@ -29,6 +29,7 @@ from availability import name_keys
 from engine import lineup_pool as LP
 from engine import nfl_sim as SIM
 from engine import ownership as OWN
+from engine import value_shrink as VS
 
 log = logging.getLogger("nfl_publish")
 SPORT = "nfl"
@@ -356,6 +357,7 @@ def assemble(b: pd.DataFrame, week: pd.DataFrame, dg: int, starts, label: str, p
             "value": round(cond * pp / (r.salary / 1000), 2) if r.salary and not out else 0.0,
         })
     n_props = _blend_props(players) if props else 0
+    VS.shrink(players, SPORT, log)
     own = ownership(players)
     for x, o in zip(players, own):
         x["own"] = round(float(o), 5)

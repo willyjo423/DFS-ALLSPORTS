@@ -44,6 +44,7 @@ PER_OBJECTIVE = 12          # lineups per objective; 2 x 5 x 12 = 120 max
 MIN_UNIQUE = 2              # players each new lineup must not share
 STACKED_PER_OBJECTIVE = 6   # hockey: 3 shapes x 3 lam x 6 = 54
 TEAM_STACKS = 10            # hockey: a 4-stack of each of the top 10 teams
+STACK_SHAPES = ((4, 3), (4, 2), (3, 3))   # hockey team-stack shapes (main, second)
 # Hockey, big slates: extra full-line stacks. On 12+ team slates the lineups
 # with all three forwards of one line reached the top 5% about twice as often
 # as the rest (2026-11-17..25, 14 slates), and they were 29% of the pool.
@@ -389,7 +390,7 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
         stacks = "G" in roster.get("slots", [])     # hockey stacks by default
     if stacks and len(teams) >= 3:
         # Generic team stacks across the ownership range: 4-3, 4-2, 3-3.
-        for shape in ((4, 3), (4, 2), (3, 3)):
+        for shape in STACK_SHAPES:
             for lam in (0.0, 1.0, 2.0):
                 families.append((f"stack {shape[0]}-{shape[1]} lam={lam}",
                                  ceil, lam, shape, STACKED_PER_OBJECTIVE))

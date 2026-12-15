@@ -489,6 +489,16 @@ def _linepool():
     LP.LINE_STACK_MULT = 2
 
 
+@variant("stackpool")
+def _stackpool():
+    """NHL: twice the team-stacked lineups per objective, and 3-2 stacks too.
+    In the 2026 backtest pool, lineups with a 3+ main and 2+ second stack were
+    the ones that reached the top 1%; the 150-max picks ran out of them."""
+    from engine import lineup_pool as LP
+    LP.STACKED_PER_OBJECTIVE = 12
+    LP.STACK_SHAPES = ((4, 3), (4, 2), (3, 3), (3, 2))
+
+
 @variant("valuetilt")
 def _valuetilt():
     """NBA: ownership tilted toward points-per-dollar (engine/ownership.value_tilt, b=0.2)."""

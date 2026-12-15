@@ -112,6 +112,9 @@ details summary{cursor:pointer;font-weight:650}
     <div class="row" style="margin-left:auto">
       <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
       <button class="btn ghost" id="copy" disabled>Copy</button>
+      <button class="btn ghost" id="lsbtn" title="After lock: upload the DKEntries.csv you downloaded from DraftKings (My Contests → Edit Entries → Download). Players whose games have started stay; every open slot is re-optimized.">Late swap…</button>
+      <input type="file" id="lsfile" accept=".csv,text/csv" class="hide">
+      <button class="btn ghost hide" id="lsout">Download late-swap CSV</button>
     </div>
     <div class="note" id="buildinfo" style="flex-basis:100%">Lock (✓) or remove (✕) players below, then build. Stacking and ownership are handled for you.</div>
   </div>
@@ -303,6 +306,7 @@ async function loadSlate(file) {
   P.forEach(p => { if (!order.includes(p.pos) && !p.pos.includes("/") && !order.some(s => fits(p, s))) order.push(p.pos); });
   $("posf").innerHTML = ["All", ...order].map(p => `<button data-p="${p}" class="${p === "All" ? "on" : ""}">${p}</button>`).join("");
   $("csv").disabled = $("copy").disabled = true;
+  LS = null; $("lsout").classList.add("hide");
   $("nlu").textContent = "";
   $("buildinfo").textContent = "Lock (✓) or remove (✕) players below, then build. Stacking and ownership are handled for you.";
   $("go").disabled = !SLATE.lineups.length;
@@ -520,6 +524,7 @@ function build() {
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;
   $("buildinfo").innerHTML = info;
+  LS = null; $("lsout").classList.add("hide");
   $("csv").disabled = $("copy").disabled = !PICKED.length;
   $("nlu").textContent = PICKED.length ? `(${PICKED.length})` : "";
   drawLineups(); tab("lineups");
@@ -593,6 +598,165 @@ function drawLineups() {
       <td class="l"><div class="bar"><i style="width:${Math.min(100, mine)}%"></i></div></td>
       <td><button class="tog ${EXCL.has(i) ? "ex" : ""}" data-ex="${i}" title="${EXCL.has(i) ? "Put " + esc(p.name) + " back in the pool" : "Remove " + esc(p.name) + " from the pool (takes effect on the next build)"}">✕</button></td></tr>`; }).join("");
 }
+
+// ------------------------------------------------------------ late swap
+// Upload DraftKings' DKEntries.csv after the first games lock. Every player
+// whose game has started stays in his slot; every other slot is
+// re-optimized (branch and bound over the open slots, salary cap and the
+// site's team/game rules) from players whose games have not started, on
+// tonight's latest projections. Players marked out or removed (✕) are always
+// swapped out. A player already in the entry is kept unless a swap is
+// clearly better, so the set's stacks and spread survive. The result downloads in
+// the same DKEntries format for DraftKings' Edit Entries upload.
+let LS = null;
+function lsStarted(p, now) { const t = p && p.start ? Date.parse(p.start) : NaN; return !isNaN(t) && t <= now; }
+function lsValid(ids) {
+  const P = SLATE.players, R = SLATE.roster;
+  if (ids.reduce((t, i) => t + (P[i].salary || 0), 0) > (R.salary_cap || 50000)) return false;
+  const teams = new Map();
+  ids.forEach(i => { if (!DEFENDERS.has(P[i].pos)) teams.set(P[i].team, (teams.get(P[i].team) || 0) + 1); });
+  if (R.max_per_team && [...teams.values()].some(n => n > R.max_per_team)) return false;
+  if (R.min_skater_teams && teams.size < R.min_skater_teams) return false;
+  if (new Set(ids.map(i => P[i].game)).size < (R.min_games || 2)) return false;
+  return true;
+}
+function lsSolve(fixed, slots, val, now, start) {
+  const P = SLATE.players, cap = SLATE.roster.salary_cap || 50000;
+  const open = slots.map((s, k) => k).filter(k => fixed[k] == null);
+  if (!open.length) return fixed.slice();
+  const taken = new Set(fixed.filter(x => x != null));
+  const cands = {};
+  open.forEach(k => { cands[k] = P.filter(p => !p.out && !EXCL.has(p.i) && !taken.has(p.i) && !lsStarted(p, now)
+      && fits(p, slots[k]) && val[p.i] > 0).sort((a, b) => val[b.i] - val[a.i]).slice(0, 32).map(p => p.i); });
+  open.sort((a, b) => cands[a].length - cands[b].length);
+  const n = open.length, sufV = Array(n + 1).fill(0), sufS = Array(n + 1).fill(0);
+  for (let j = n - 1; j >= 0; j--) {
+    const c = cands[open[j]];
+    sufV[j] = sufV[j + 1] + (c.length ? val[c[0]] : -1e9);
+    sufS[j] = sufS[j + 1] + (c.length ? Math.min(...c.map(i => P[i].salary || 0)) : 0);
+  }
+  // Start from the entry as it stands (when it is legal), so the search can
+  // only ever improve on it, even if it stops at its node limit.
+  let best = null, bestV = -Infinity, nodes = 0;
+  if (start) {
+    // A player ruled out (or removed) is replaced by the best affordable fit
+    // first, so the search always has a legal lineup to beat.
+    const seed = start.slice(), inS = new Set(seed);
+    for (const k of open) {
+      const i = seed[k];
+      if (i != null && !P[i].out && !EXCL.has(i)) continue;
+      const room = cap - seed.reduce((t, x, kk) => t + (kk === k || x == null ? 0 : P[x].salary || 0), 0);
+      const r = cands[k].find(z => !inS.has(z) && (P[z].salary || 0) <= room);
+      if (r == null) break;
+      inS.delete(i); seed[k] = r; inS.add(r);
+    }
+    if (seed.every(i => i != null && !P[i].out && !EXCL.has(i)) && lsValid(seed)) {
+      best = seed; bestV = open.reduce((t, k) => t + val[seed[k]], 0);
+    }
+  }
+  const cur = fixed.slice(), used = new Set(taken);
+  const salFixed = fixed.reduce((t, i) => t + (i == null ? 0 : P[i].salary || 0), 0);
+  const rec = (j, sal, v) => {
+    if (++nodes > 400000) return;
+    if (j === n) { if (v > bestV && lsValid(cur)) { bestV = v; best = cur.slice(); } return; }
+    if (v + sufV[j] <= bestV) return;
+    const k = open[j];
+    for (const i of cands[k]) {
+      if (used.has(i)) continue;
+      if (v + val[i] + sufV[j + 1] <= bestV) break;          // candidates are sorted best-first
+      const s2 = sal + (P[i].salary || 0);
+      if (s2 + sufS[j + 1] > cap) continue;
+      used.add(i); cur[k] = i; rec(j + 1, s2, v + val[i]); used.delete(i); cur[k] = null;
+    }
+  };
+  rec(0, salFixed, 0);
+  return best;
+}
+function csvSplit(line) {
+  const out = []; let cur = "", q = false;
+  for (let k = 0; k < line.length; k++) {
+    const c = line[k];
+    if (q) { if (c === '"' && line[k + 1] === '"') { cur += '"'; k++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true; else if (c === ",") { out.push(cur); cur = ""; } else cur += c;
+  }
+  out.push(cur); return out;
+}
+function lateSwap(text) {
+  const P = SLATE.players, now = Date.now();
+  const lines = text.replace(/^﻿/, "").split(/\r?\n/).filter(l => l.trim());
+  const head = csvSplit(lines[0]);
+  const s0 = head.findIndex(h => SLATE.roster.slots.includes(h.trim()));
+  if (s0 < 0) { alert("That file has no " + SLATE.sport.toUpperCase() + " roster columns. Download it from DraftKings: My Contests → Upcoming/Live → Edit Entries → Download (DKEntries.csv), for this slate."); return; }
+  const slots = SLATE.roster.slots, nS = slots.length;
+  const byId = new Map(P.filter(p => p.did).map(p => [String(p.did), p.i]));
+  const gpp = MODE === "m20" || MODE === "m150" || MODE === "m3";
+  const base = P.map(p => p.out ? 0 : (gpp ? 0.65 * (p.proj || 0) + 0.35 * (p.ceil || p.proj || 0) : (p.proj || 0)));
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const out = [], res = [];
+  let entries = 0, changed = 0, swaps = 0, unknown = 0, failed = 0;
+  for (const line of lines.slice(1)) {
+    const c = csvSplit(line);
+    if (!/^\d+$/.test((c[0] || "").trim())) continue;        // the player list to the right is not an entry
+    entries++;
+    const cells = c.slice(s0, s0 + nS);
+    const ids = cells.map(x => { const m = /\((\d+)\)/.exec(x || ""); return m && byId.has(m[1]) ? byId.get(m[1]) : null; });
+    const fixed = ids.map((i, k) => {
+      if (i == null) { if ((cells[k] || "").trim()) unknown++; return (cells[k] || "").trim() ? -1 : null; }
+      return lsStarted(P[i], now) ? i : null;
+    });
+    // A player we cannot read stays where he is; the slot is not re-optimized.
+    if (fixed.some(x => x === -1)) { out.push({c, cells}); continue; }
+    // Your entries are already a spread set (stacks, exposures): a player
+    // already in the entry keeps his slot unless a swap is clearly better
+    // (+6%), so late swap fixes what changed instead of re-shuffling stacks.
+    // Tournament sets get a little noise so identical entries can split.
+    const val = (gpp && entries > 1 ? base.map(v => v * (1 + 0.03 * gauss())) : base.slice());
+    // Stacks are worth more than their projections (they win together), so a
+    // player stacked with 2+ teammates in the entry - or the QB's bring-back -
+    // needs a +20% swap to leave.
+    const tn = new Map(); ids.forEach(i => { if (i != null && !DEFENDERS.has(P[i].pos)) tn.set(P[i].team, (tn.get(P[i].team) || 0) + 1); });
+    const qb = ids.find(i => i != null && P[i].pos === "QB");
+    ids.forEach(i => {
+      if (i == null || P[i].out || EXCL.has(i)) return;
+      const stacked = !DEFENDERS.has(P[i].pos) && ((tn.get(P[i].team) || 0) >= 3 || (qb != null && P[i].team === P[qb].opp));
+      val[i] *= stacked ? 1.20 : 1.06;
+    });
+    const best = lsSolve(fixed, slots, val, now, ids);
+    if (!best) { failed++; out.push({c, cells}); continue; }
+    const diff = best.filter((i, k) => i !== ids[k]).length;
+    if (diff) changed++;
+    swaps += diff;
+    const newCells = best.map(i => `${P[i].name} (${P[i].did})`);
+    out.push({c, cells: newCells});
+    const sum = f => best.reduce((t, i) => t + (P[i][f] || 0), 0);
+    res.push({p: best, s: slots.slice(), proj: sum("proj"), ceil: sum("ceil"), sal: sum("salary"), own: 100 * sum("own"), edited: diff > 0});
+  }
+  if (!entries) { alert("No entries found in that file."); return; }
+  LS = {head, s0, nS, rows: out};
+  PICKED = res;
+  $("lsout").classList.remove("hide");
+  $("csv").disabled = true; $("copy").disabled = !PICKED.length;
+  $("nlu").textContent = PICKED.length ? `(${PICKED.length})` : "";
+  const started = P.filter(p => lsStarted(p, now)).length;
+  $("buildinfo").innerHTML = `Late swap: ${entries} entr${entries === 1 ? "y" : "ies"}, ${changed} changed (${swaps} player swaps). ` +
+    `${started} players' games have started and stay put.` +
+    (unknown ? ` <span class="warn">${unknown} player(s) in the file are not on this board, so their entries were left as they are - check you uploaded this slate's file.</span>` : "") +
+    (failed ? ` <span class="warn">${failed} entr${failed === 1 ? "y" : "ies"} had no legal swap and were left as they are.</span>` : "") +
+    ` Press <b>Download late-swap CSV</b>, then on DraftKings: My Contests → Edit Entries → Upload.`;
+  drawLineups(); tab("lineups");
+}
+$("lsbtn").onclick = () => { if (SLATE) $("lsfile").click(); };
+$("lsfile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (f) lateSwap(await f.text()); };
+$("lsout").onclick = () => {
+  if (!LS) return;
+  const q = v => /[",]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v;
+  const hdr = LS.head.slice(0, LS.s0 + LS.nS);
+  const rows = LS.rows.map(r => r.c.slice(0, LS.s0).concat(r.cells));
+  const csv = [hdr, ...rows].map(r => r.map(q).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+  a.download = `DKEntries-lateswap-${SLATE.sport}-${SLATE.draft_group}.csv`; a.click();
+};
 
 // ------------------------------------------------------------ export
 // DraftKings upload: the slot header, then each slot's draftable id (the

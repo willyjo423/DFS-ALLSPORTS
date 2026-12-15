@@ -4,46 +4,53 @@
  "slate": "6 teams \u00b7 7:00pm",
  "draft_group": 157718,
  "players": 146,
- "graded": 77,
- "mae_final": 4.853,
+ "graded": 116,
+ "mae_final": 4.761,
+ "mae_ours": 4.761,
+ "mae_season_avg": 5.087,
+ "n_card": 116,
+ "chalk": {
+  "n": 7,
+  "bias": 0.98
+ },
  "props": {
-  "n": 44,
-  "mae_model": 4.637,
-  "mae_props": 4.745,
-  "mae_final": 4.807,
-  "sxy": 10.565799999999982,
-  "sxx": 81.32020000000001,
-  "weight": 0.13
+  "n": 68,
+  "mae_model": 4.797,
+  "mae_props": 4.732,
+  "mae_final": 4.771,
+  "sxy": 40.46350000000001,
+  "sxx": 111.40760000000002,
+  "weight": 0.363
  },
  "pool": {
   "n": 643,
-  "avg": 51.8,
-  "best": 154.5,
+  "avg": 97.6,
+  "best": 203.6,
   "top5_cash": [
-   9.5,
-   5.8,
-   6.2,
-   11.0,
-   3.6
+   93.5,
+   98.3,
+   96.0,
+   89.4,
+   88.1
   ],
   "top5_top1": [
-   1.6,
-   -5.7,
-   -5.7,
-   -2.5,
-   9.6
+   100.2,
+   112.4,
+   96.3,
+   99.5,
+   86.1
   ],
-  "hindsight": 196.4
+  "hindsight": 229.4
  },
  "hindsight_lineup": [
-  "Jack Hughes",
   "Jake Oettinger",
-  "Timo Meier",
+  "Artemi Panarin",
   "Nico Hischier",
+  "Alex Laferriere",
   "Luke Hughes",
+  "Ivar Stenberg",
+  "Quinton Byfield",
   "Arseny Gritsyuk",
-  "Tyler Seguin",
-  "Jonas Siegenthaler",
   "Ben Chiarot"
  ],
  "ceil_rows": [
@@ -51,6 +58,11 @@
    37.69,
    49.88,
    11.5
+  ],
+  [
+   29.95,
+   42.41,
+   8.0
   ],
   [
    35.98,
@@ -68,6 +80,11 @@
    9.3
   ],
   [
+   34.84,
+   45.13,
+   18.0
+  ],
+  [
    33.65,
    43.33,
    9.3
@@ -80,12 +97,22 @@
   [
    32.21,
    39.33,
-   6.0
+   4.5
   ],
   [
    30.16,
    39.33,
    36.0
+  ],
+  [
+   35.21,
+   43.62,
+   11.0
+  ],
+  [
+   35.82,
+   42.27,
+   29.3
   ],
   [
    27.46,
@@ -113,6 +140,11 @@
    27.5
   ],
   [
+   25.07,
+   31.51,
+   8.0
+  ],
+  [
    30.59,
    37.05,
    7.8
@@ -121,6 +153,11 @@
    26.6,
    33.29,
    0.0
+  ],
+  [
+   24.38,
+   36.18,
+   8.4
   ],
   [
    22.34,
@@ -138,6 +175,11 @@
    4.3
   ],
   [
+   28.39,
+   34.14,
+   15.6
+  ],
+  [
    27.38,
    31.96,
    3.0
@@ -146,6 +188,11 @@
    19.14,
    29.53,
    4.1
+  ],
+  [
+   30.54,
+   38.75,
+   30.8
   ],
   [
    21.56,
@@ -163,9 +210,19 @@
    8.0
   ],
   [
+   28.65,
+   34.08,
+   4.5
+  ],
+  [
    25.16,
    28.84,
    0.0
+  ],
+  [
+   12.05,
+   20.21,
+   2.8
   ],
   [
    14.42,
@@ -183,14 +240,34 @@
    1.5
   ],
   [
+   26.11,
+   31.06,
+   5.0
+  ],
+  [
+   28.09,
+   27.82,
+   8.0
+  ],
+  [
    15.05,
    2.14,
    7.1
   ],
   [
+   21.76,
+   25.76,
+   3.0
+  ],
+  [
    22.15,
    22.87,
    9.3
+  ],
+  [
+   24.27,
+   29.4,
+   7.3
   ],
   [
    25.36,
@@ -203,6 +280,11 @@
    7.1
   ],
   [
+   19.64,
+   25.31,
+   2.8
+  ],
+  [
    22.88,
    24.56,
    8.0
@@ -213,14 +295,49 @@
    2.6
   ],
   [
+   19.64,
+   22.71,
+   9.5
+  ],
+  [
+   24.85,
+   26.93,
+   5.8
+  ],
+  [
+   18.19,
+   24.06,
+   0.0
+  ],
+  [
+   19.7,
+   20.52,
+   11.5
+  ],
+  [
    20.19,
    21.43,
    3.0
   ],
   [
+   13.54,
+   18.31,
+   2.8
+  ],
+  [
+   16.53,
+   20.9,
+   6.5
+  ],
+  [
    17.5,
    19.33,
    8.0
+  ],
+  [
+   18.07,
+   20.37,
+   0.0
   ],
   [
    20.76,
@@ -241,6 +358,11 @@
    15.78,
    19.9,
    5.6
+  ],
+  [
+   15.93,
+   19.18,
+   11.3
   ],
   [
    14.23,
@@ -266,6 +388,11 @@
    18.19,
    18.58,
    2.6
+  ],
+  [
+   21.47,
+   22.79,
+   1.5
   ]
  ],
  "role_misses": [
@@ -287,6 +414,85 @@
    "kind": "blind",
    "line": "L3",
    "news": null
+  },
+  {
+   "name": "Corey Perry",
+   "team": "LAK",
+   "pos": "W",
+   "salary": 2500,
+   "proj": 5.22,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 11.75,
+   "role_act": 0.0,
+   "lineups": 9,
+   "of": 643,
+   "top13": 0,
+   "own": 0.02157,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": null
+  },
+  {
+   "name": "Ty Dellandrea",
+   "team": "SJS",
+   "pos": "C",
+   "salary": 2500,
+   "proj": 3.99,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 13.3,
+   "role_act": 0.0,
+   "lineups": 8,
+   "of": 643,
+   "top13": 0,
+   "own": 0.0084,
+   "signals": [],
+   "kind": "blind",
+   "line": "L4",
+   "news": null
+  },
+  {
+   "name": "Adam Gaudette",
+   "team": "SJS",
+   "pos": "W",
+   "salary": 2700,
+   "proj": 3.94,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 12.12,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 643,
+   "top13": 0,
+   "own": 0.00994,
+   "signals": [],
+   "kind": "blind",
+   "line": "L4",
+   "news": null
+  },
+  {
+   "name": "Eric Pohlkamp",
+   "team": "SJS",
+   "pos": "D",
+   "salary": 2500,
+   "proj": 1.51,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 17.69,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 643,
+   "top13": 0,
+   "own": 0.0091,
+   "signals": [
+    "chance to play 25%",
+    "news: not in"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
   },
   {
    "name": "Colin Blackwell",
@@ -351,6 +557,30 @@
    "kind": "blind",
    "line": "L4",
    "news": null
+  },
+  {
+   "name": "Filip Bystedt",
+   "team": "SJS",
+   "pos": "C",
+   "salary": 2500,
+   "proj": 0.44,
+   "act": 0.0,
+   "reason": "scratched",
+   "role_proj": 12.03,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 643,
+   "top13": 0,
+   "own": 0.00125,
+   "signals": [
+    "chance to play 10%",
+    "doubtful tag",
+    "news: not in",
+    "0 games in 30 days"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "not in tonight's lines"
   }
  ],
  "biggest_unders": [
@@ -358,6 +588,11 @@
    "Daniil Tarasov",
    11.6,
    -9.8
+  ],
+  [
+   "Yaroslav Askarov",
+   6.2,
+   -4.900000000000002
   ],
   [
    "Viktor Arvidsson",
@@ -373,11 +608,6 @@
    "Auston Matthews",
    12.4,
    4.3
-  ],
-  [
-   "Emmitt Finnie",
-   7.4,
-   0.0
   ]
  ],
  "biggest_overs": [
@@ -392,19 +622,19 @@
    31.0
   ],
   [
+   "Quinton Byfield",
+   10.4,
+   30.8
+  ],
+  [
    "Luke Hughes",
    10.5,
    27.5
   ],
   [
-   "Ben Chiarot",
-   5.0,
-   19.9
-  ],
-  [
-   "Jonas Siegenthaler",
-   6.2,
-   19.9
+   "Alex Laferriere",
+   13.2,
+   29.3
   ]
  ]
 }

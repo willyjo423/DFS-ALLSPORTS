@@ -5,35 +5,42 @@
  "draft_group": 158131,
  "players": 156,
  "graded": 117,
- "mae_final": 4.424,
+ "mae_final": 4.436,
+ "mae_ours": 4.436,
+ "mae_season_avg": 4.626,
+ "n_card": 117,
+ "chalk": {
+  "n": 6,
+  "bias": -2.02
+ },
  "props": {
   "n": 72,
-  "mae_model": 4.718,
-  "mae_props": 4.758,
-  "mae_final": 4.743,
-  "sxy": 133.4943,
+  "mae_model": 4.714,
+  "mae_props": 4.762,
+  "mae_final": 4.753,
+  "sxy": 128.5873,
   "sxx": 118.4854,
-  "weight": 1.127
+  "weight": 1.085
  },
  "pool": {
   "n": 619,
-  "avg": 90.9,
+  "avg": 91.5,
   "best": 161.5,
   "top5_cash": [
-   105.7,
-   76.6,
-   86.6,
-   79.1,
+   107.2,
+   78.1,
+   88.1,
+   80.6,
    95.1
   ],
   "top5_top1": [
    130.1,
    125.7,
-   59.4,
-   70.3,
+   60.9,
+   71.8,
    130.9
   ],
-  "hindsight": 205.6
+  "hindsight": 206.3
  },
  "hindsight_lineup": [
   "Dylan Garand",
@@ -145,7 +152,7 @@
   [
    29.83,
    36.55,
-   1.5
+   3.0
   ],
   [
    27.24,
@@ -255,7 +262,7 @@
   [
    12.21,
    18.68,
-   6.9
+   8.4
   ],
   [
    18.15,
@@ -335,7 +342,7 @@
   [
    17.09,
    22.01,
-   4.1
+   5.6
   ],
   [
    22.87,
@@ -552,14 +559,14 @@
    -7.0
   ],
   [
-   "Kirill Marchenko",
-   10.7,
-   1.5
-  ],
-  [
    "Mikael Granlund",
    9.8,
    1.5
+  ],
+  [
+   "Kirill Marchenko",
+   10.7,
+   3.0
   ],
   [
    "Pavel Buchnevich",
@@ -591,7 +598,7 @@
   [
    "Dylan Garand",
    2.4,
-   17.2
+   17.9
   ],
   [
    "John Carlson",

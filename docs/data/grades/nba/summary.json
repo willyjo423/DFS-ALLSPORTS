@@ -1,19 +1,48 @@
 {
  "sport": "nba",
- "nights": 22,
- "props_nights": 22,
- "props_players": 1517,
- "props_weight": 0.744,
- "mae_model": 8.439,
- "mae_props": 8.02,
- "mae_final": 7.992,
- "pool_avg": 248.391,
- "updated": "2026-12-15T11:34+00:00",
+ "nights": 24,
+ "props_nights": 24,
+ "props_players": 1657,
+ "props_weight": 0.721,
+ "mae_model": 8.416,
+ "mae_props": 7.984,
+ "mae_final": 7.953,
+ "pool_avg": 247.471,
+ "card": {
+  "nights": 5,
+  "from": "2026-12-08",
+  "to": "2026-12-14",
+  "players": 588,
+  "mae_ours": 7.34,
+  "mae_season_avg": 7.54,
+  "better_pct": 2.7,
+  "chalk_n": 29,
+  "chalk_bias": -1.15,
+  "late_scratches": 8,
+  "worst": [
+   [
+    "Baylor Scheierman",
+    19.6,
+    57.0
+   ],
+   [
+    "Jalen Suggs",
+    28.8,
+    58.0
+   ],
+   [
+    "Cedric Coward",
+    37.5,
+    66.0
+   ]
+  ]
+ },
+ "updated": "2026-12-15T17:20+00:00",
  "ceiling": {
-  "n": 885,
+  "n": 994,
   "target": 0.09999999999999998,
-  "model_rate": 0.0983,
-  "props_rate": 0.0994,
+  "model_rate": 0.0986,
+  "props_rate": 0.1016,
   "best_w": 0.2,
   "applied": true
  }

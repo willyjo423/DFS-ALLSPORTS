@@ -214,7 +214,7 @@ jobs:
             exit 0
           fi
           git commit -m "MLB slate: $(date -u +%Y-%m-%d\ %H:%M)"
-          git push || (git fetch origin main && git rebase origin/main && git push)
+          git push || (git fetch origin main && git rebase origin/main && python manifest.py --commit && git push)
 
       - name: Keep the log
         if: always()

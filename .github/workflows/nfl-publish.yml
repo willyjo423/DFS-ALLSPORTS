@@ -74,7 +74,7 @@ jobs:
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -m "NFL slate: $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3 4 5; do
-            git pull --rebase -X ours origin main && git push && exit 0
+            git pull --rebase -X ours origin main && python manifest.py --commit && git push && exit 0
             sleep $((i * 8))
           done
           exit 1

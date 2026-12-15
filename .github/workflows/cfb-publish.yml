@@ -217,7 +217,7 @@ jobs:
           # commit to this branch on their own schedules and a plain push
           # loses the race sooner or later.
           for i in 1 2 3 4 5; do
-            git pull --rebase --autostash -X ours origin "${GITHUB_REF_NAME}" && git push && exit 0
+            git pull --rebase --autostash -X ours origin "${GITHUB_REF_NAME}" && python manifest.py --commit && git push && exit 0
             sleep $((i * 8))
           done
           exit 1

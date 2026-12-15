@@ -208,7 +208,7 @@ jobs:
           # Several publishers push to main; a lost race used to fail this
           # step ("cannot rebase: unstaged changes"). Autostash and retry.
           for i in 1 2 3 4 5; do
-            git pull --rebase --autostash -X ours origin main && git push && exit 0
+            git pull --rebase --autostash -X ours origin main && python manifest.py --commit && git push && exit 0
             sleep $((i * 8))
           done
           exit 1

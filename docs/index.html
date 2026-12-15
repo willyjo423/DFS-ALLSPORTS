@@ -191,7 +191,12 @@ const CONTESTS = {
   // One lineup: rank by Top 1%. Replayed on 18 NBA / 17 NHL nights it beat
   // ROI and the sim score (NBA 67.8 vs 64.6 / 51.0 pool percentile; 7 real
   // NBA contests: 78th vs 57th) and kept more of the chalk that booms.
-  se:   {n: 1, expo: 100, tier: "mid", sort: "top1"},
+  // NHL: the blend (2x cash rank + Top 1% rank) for every tournament size.
+  // On the 2026 NHL backtest (60 slates, real DK points, data/backtest_dumps/
+  // nhl.json, pick_rules.py) it was best overall at 1/3/20/150 entries
+  // (payout index 8.40 / 3.66 / 3.15 / 2.47) and best or tied in both halves
+  // of the season; Top 1% (SE) scored 0.93 and port (20/150) 2.08 / 1.82.
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nhl: "blend", _: "top1"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -200,8 +205,8 @@ const CONTESTS = {
   // the blend. 150-max stays on port: its 150 held a lineup beating the winner
   // on 56% of slates (Top 1%: 50%) and a top-1% lineup on 88% (81%).
   m3:   {n: 3, expo: 67, tier: "small", sort: {nfl: "top1", _: "blend"}},
-  m20:  {n: 20, expo: 40, tier: "mid", sort: "port"},
-  m150: {n: 150, expo: 30, tier: "large", sort: "port"},
+  m20:  {n: 20, expo: 40, tier: "mid", sort: {nhl: "blend", _: "port"}},
+  m150: {n: 150, expo: 30, tier: "large", sort: {nhl: "blend", _: "port"}},
 };
 const contestSort = () => { const s = CONTESTS[MODE].sort;
   return typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port"); };
@@ -496,6 +501,17 @@ function build() {
     : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));
+  // NHL tournaments: lineups without a real stack structure (a 3+ main stack
+  // AND a 2+ second stack: 3-2, 4-2, 3-3, 4-3...) go after those with one.
+  // 2026 NHL backtest (60 slates): payout index 11.45 / 5.04 / 3.23 / 2.53 at
+  // 1/3/20/150 entries vs 8.40 / 3.66 / 3.15 / 2.47 without it; a top-1%
+  // lineup in the 150 on 85% of slates vs 77%. 2-stacks reached the top 1%
+  // 1.1% of the time, 4-stacks 3.5%.
+  if (SLATE.sport === "nhl" && MODE !== "cash") {
+    const weak = L => { const c = {}; L.p.forEach(i => { const p = SLATE.players[i]; if (p.pos !== "G") c[p.team] = (c[p.team] || 0) + 1; });
+      const v = Object.values(c).sort((x, y) => y - x); return (v[0] || 0) < 3 || (v[1] || 0) < 2 ? 1 : 0; };
+    pool.sort((a, b) => weak(a) - weak(b));
+  }
   pool.sort((a, b) => (a.unl ? 1 : 0) - (b.unl ? 1 : 0));
   pool.forEach((L, k) => L.rank = k);
   const clean = [], fixed = [], seen = new Set();

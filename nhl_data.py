@@ -45,6 +45,8 @@ model is fitted on the game-by-game files, which carry dates.
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 import io
 import logging
 import re
@@ -475,7 +477,11 @@ def slates(refresh: bool = False) -> pd.DataFrame:
     if _SLATES is not None and not refresh:
         return _SLATES
 
-    payload = _get(DK_CONTESTS, as_json=True)
+    try:
+        payload = _get(DK_CONTESTS, as_json=True)
+    except DataUnavailable:
+        _SLATES = published_slates("nhl", None)
+        return _SLATES
     from engine import contest_roi as CR
     CR.remember(payload.get("Contests"))
     rows = [{
@@ -591,9 +597,69 @@ def _attach_salary_csv_ids(out: pd.DataFrame, draft_group: int) -> pd.DataFrame:
     return out
 
 
+# --------------------------------------------- when DraftKings refuses us
+# DraftKings sometimes refuses GitHub's runners for hours (HTTP 403 on the
+# lobby, 2026-12-15 from ~19:20 UTC: every NBA, NHL and NFL build failed and
+# the boards sat at midday news through every lock). Salaries, player ids and
+# the slate list do not change once a slate is on sale, and the published
+# board carries all of them. So a build that is refused rebuilds from its
+# own published board: fresh injuries, lineups, odds and projections, the
+# same players and prices. It only covers slates already published once.
+PUBLISHED = Path(__file__).resolve().parent / "docs" / "data"
+
+
+def published_slates(sport: str, game_type) -> pd.DataFrame:
+    rows = []
+    for f in PUBLISHED.glob(f"{sport}_dk_classic_*.json"):
+        try:
+            d = json.loads(f.read_text())
+        except Exception:                                      # noqa: BLE001
+            continue
+        if not d.get("locks") or not d.get("draft_group"):
+            continue
+        rows.append({"draft_group": int(d["draft_group"]), "game_type": game_type,
+                     "starts": pd.Timestamp(d["locks"]).tz_convert("UTC"),
+                     "suffix": "", "example": "",
+                     "contests": len(d.get("players") or [])})
+    df = pd.DataFrame(rows, columns=["draft_group", "game_type", "starts", "suffix", "example", "contests"])
+    if df.empty:
+        raise DataUnavailable(f"DraftKings refused and no published {sport} board to rebuild from")
+    log.warning("DraftKings refused the slate list - rebuilding the %d %s board(s) already "
+                "published (same players and salaries, fresh news and projections)", len(df), sport)
+    return df.sort_values("contests", ascending=False).reset_index(drop=True)
+
+
+def published_board(draft_group: int) -> pd.DataFrame | None:
+    for f in PUBLISHED.glob(f"*_dk_classic_{int(draft_group)}.json"):
+        try:
+            d = json.loads(f.read_text())
+        except Exception:                                      # noqa: BLE001
+            return None
+        out = pd.DataFrame([{
+            "dk_player_id": str(p.get("pid") or ""), "dk_draftable_id": str(p.get("did") or ""),
+            "name": p["name"], "salary": float(p["salary"]), "position": str(p.get("pos") or ""),
+            "team": p.get("team", ""), "opponent": p.get("opp", ""),
+            "dk_ppg": p.get("dkppg"), "disabled": False, "dk_status": ""}
+            for p in d.get("players") or []])
+        if out.empty:
+            return None
+        out["dk_ppg"] = pd.to_numeric(out["dk_ppg"], errors="coerce")
+        out["norm"] = out["name"].map(normalise)
+        log.warning("draft group %s: DraftKings refused - using the %d players and salaries "
+                    "of the published board", draft_group, len(out))
+        return out.reset_index(drop=True)
+    return None
+
+
 def board(draft_group: int) -> pd.DataFrame:
     """Who is on the slate and what they cost, one row per player."""
-    rows, dialect = _draft_rows(draft_group)
+    try:
+        rows, dialect = _draft_rows(draft_group)
+    except DataUnavailable:
+        b = published_board(draft_group)
+        if b is None:
+            raise
+        return b
     df = pd.json_normalize(rows)
 
     if dialect == "lobby":

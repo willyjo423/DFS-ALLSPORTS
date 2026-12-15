@@ -192,7 +192,10 @@ def implied_totals(games: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- the board
 def slates() -> pd.DataFrame:
-    payload = ND._get(DK_CONTESTS, as_json=True)
+    try:
+        payload = ND._get(DK_CONTESTS, as_json=True)
+    except ND.DataUnavailable:
+        return ND.published_slates("nfl", CLASSIC_GAME_TYPE)
     from engine import contest_roi as CR
     CR.remember(payload.get("Contests"))
     rows = [{"draft_group": g.get("DraftGroupId"),

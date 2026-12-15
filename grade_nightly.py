@@ -201,6 +201,19 @@ def grade(sport: str, day: str) -> dict | None:
     out = {"sport": sport, "date": day, "slate": board.get("label"),
            "draft_group": board.get("draft_group"), "players": len(P),
            "graded": len(played), "mae_final": mae(played, "proj")}
+    # REPORT CARD (shown on the page). The bar a projection has to clear is
+    # each player's season DK average: if we cannot beat that, the model adds
+    # nothing. Graded on the same players; NBA players with 0 minutes count
+    # as late scratches below, not here.
+    base = [p for p in played if p.get("dkppg") is not None and p.get("proj") is not None]
+    if base:
+        out["mae_ours"] = mae(base, "proj")
+        out["mae_season_avg"] = mae(base, "dkppg")
+        out["n_card"] = len(base)
+    chalk = [p for p in P if p["_found"] and p.get("status") != "out" and float(p.get("own") or 0) >= 0.30]
+    if chalk:
+        out["chalk"] = {"n": len(chalk),
+                        "bias": round(float(np.mean([p["_act"] - float(p["proj"]) for p in chalk])), 2)}
     pr = [p for p in played if p.get("props") is not None and p.get("model")]
     if pr:
         m = np.array([float(p["model"]) for p in pr])
@@ -280,6 +293,7 @@ def summarise(sport: str) -> dict:
          "mae_model": _avg(pr, "mae_model"), "mae_props": _avg(pr, "mae_props"),
          "mae_final": _avg(pr, "mae_final"),
          "pool_avg": _avg([n["pool"] for n in nights if n.get("pool")], "avg"),
+         "card": card(nights),
          "updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
     s["ceiling"] = tune_ceiling(sport, [r for n in nights for r in n.get("ceil_rows", [])])
     (OUT / sport / "summary.json").write_text(json.dumps(s, indent=1))
@@ -314,6 +328,26 @@ def tune_ceiling(sport: str, rows: list) -> dict | None:
         LC.PATH.write_text(json.dumps(cfg, indent=1))
         out["applied"] = True
     return out
+
+
+def card(nights: list, last: int = 7) -> dict | None:
+    """The page's report card: the last `last` graded nights, weighted by
+    players. Ours vs season averages, how the chalk did, late scratches."""
+    ns = [n for n in sorted(nights, key=lambda n: n["date"]) if n.get("mae_ours") is not None][-last:]
+    if not ns:
+        return None
+    w = np.array([n["n_card"] for n in ns], float)
+    ours = float(np.average([n["mae_ours"] for n in ns], weights=w))
+    base = float(np.average([n["mae_season_avg"] for n in ns], weights=w))
+    ch = [n["chalk"] for n in ns if n.get("chalk")]
+    return {"nights": len(ns), "from": ns[0]["date"], "to": ns[-1]["date"],
+            "players": int(w.sum()), "mae_ours": round(ours, 2), "mae_season_avg": round(base, 2),
+            "better_pct": round(100 * (base - ours) / base, 1) if base else None,
+            "chalk_n": sum(c["n"] for c in ch),
+            "chalk_bias": (round(float(np.average([c["bias"] for c in ch], weights=[c["n"] for c in ch])), 2)
+                           if ch else None),
+            "late_scratches": sum(len(n.get("late_scratches") or []) for n in ns),
+            "worst": [x for n in ns[-1:] for x in (n.get("biggest_overs") or [])[:3]]}
 
 
 def _avg(rows, k):

@@ -47,7 +47,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 130: a lock run holds the runner for the last look (late_pass.py).
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,6 +58,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+      - name: News snapshot for the last look
+        if: inputs.soon != ''
+        continue-on-error: true
+        run: python late_pass.py snap nba /tmp/news0.json
       - name: Build
         id: build
         run: |
@@ -82,6 +87,35 @@ jobs:
           git add -A docs
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -m "NBA slate: $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X ours origin main && python manifest.py --commit && git push && exit 0
+            sleep $((i * 8))
+          done
+          exit 1
+      # LAST LOOK. A lock run builds 45-105 minutes out; most scratches and
+      # lineups land in the last half hour. Wait until 18 minutes before the
+      # lock, re-read the injury report and the NBA's lineups, and rebuild
+      # that slate if anything moved (late_pass.py).
+      - name: Last look before lock
+        id: late
+        if: inputs.soon != '' && steps.build.outcome == 'success'
+        continue-on-error: true
+        run: python late_pass.py wait nba /tmp/news0.json ${{ inputs.soon }}
+      - name: Rebuild on late news
+        id: build2
+        if: steps.late.outputs.rebuild == 'true'
+        run: |
+          set -o pipefail
+          git pull -q --rebase origin main || true
+          python nba_publish.py --soon ${{ steps.late.outputs.soon }} 2>&1 | tee publish2.txt
+          { echo "### NBA last-look rebuild"; echo '```'; tail -n 40 publish2.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the last-look rebuild
+        if: steps.build2.outcome == 'success'
+        run: |
+          find . -path ./.git -prune -o -name '__pycache__' -print0 | xargs -0 rm -rf || true
+          git add -A docs
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -m "NBA slate (last look): $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3 4 5; do
             git pull --rebase -X ours origin main && python manifest.py --commit && git push && exit 0
             sleep $((i * 8))

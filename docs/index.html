@@ -77,6 +77,8 @@ tr.gone td:not(.x):not(:last-child){opacity:.45;text-decoration:line-through}
 .note{font-size:12px;color:var(--mute)}
 .warn{color:var(--bad);font-weight:600}
 .checks{margin-top:10px;border:2px solid var(--bad);border-radius:9px;padding:9px 12px;font-size:13px;background:rgba(200,40,40,.06)}
+.rcard{margin-top:10px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px}
+.rcard .good{color:#1a7f37;font-weight:600}.rcard .bad{color:var(--bad);font-weight:600}
 .checks b.h{color:var(--bad)}.checks ul{margin:6px 0 0 18px;padding:0}.checks li{margin:2px 0}
 .chk{display:inline-block;margin-left:5px;padding:0 5px;border-radius:4px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;vertical-align:1px;cursor:help}
 a{color:var(--acc)}
@@ -98,6 +100,7 @@ details summary{cursor:pointer;font-weight:650}
     </div>
     <div id="status" class="note"></div>
     <div id="checks" class="checks hide"></div>
+    <div id="card" class="rcard hide"></div>
   </div>
 
   <div class="card pad build">
@@ -234,6 +237,24 @@ function pickSport(s) {
   if (list.length) loadSlate(list[0].file);
 }
 
+// Model report card (grade_nightly.py): how far off our projections were on
+// the last graded nights, next to the bar they have to clear - each player's
+// season average - plus how the chalk scored and how many late scratches.
+async function drawCard(sport) {
+  const el = $("card");
+  el.classList.add("hide");
+  let c = null;
+  try { c = (await (await fetch(`data/grades/${sport}/summary.json?` + Date.now())).json()).card; } catch (e) { return; }
+  if (!c || SLATE.sport !== sport) return;
+  const good = c.better_pct > 0;
+  const chalk = c.chalk_bias == null ? "" : ` · Chalk (30%+ owned) scored <b class="${Math.abs(c.chalk_bias) <= 1.5 ? "good" : "bad"}">${c.chalk_bias > 0 ? "+" : ""}${c.chalk_bias}</b> vs projection`;
+  const late = sport === "nba" ? ` · Late scratches: <b>${c.late_scratches}</b>` : "";
+  el.innerHTML = `<b>Model report card</b> <span class="muted">(last ${c.nights} graded nights, ${c.players} players)</span><br>` +
+    `Our projections missed by <b>${c.mae_ours}</b> pts a player vs <b>${c.mae_season_avg}</b> for season averages - ` +
+    `<span class="${good ? "good" : "bad"}">${good ? c.better_pct + "% better" : Math.abs(c.better_pct) + "% WORSE"}</span>${chalk}${late}`;
+  el.classList.remove("hide");
+}
+
 async function loadSlate(file) {
   $("status").textContent = "Loading…";
   try {
@@ -274,6 +295,7 @@ async function loadSlate(file) {
   $("checks").classList.toggle("hide", !C.length);
   $("checks").innerHTML = C.length ? `<b class="h">Check before lock (${C.length})</b><ul>` +
     C.map(c => `<li><b>${esc(c.name)}</b>: ${esc(c.msg)}${c.top ? ` <span class="muted">(in ${c.top} of the top lineups)</span>` : ""}</li>`).join("") + "</ul>" : "";
+  drawCard(SLATE.sport);
   // Position filters: the roster's named slots (NBA "G"/"F" included),
   // never the flex slots or combined labels like "SF/PF".
   const order = [...new Set(R.slots)].filter(s => !["UTIL", "FLEX", "SFLEX"].includes(s)

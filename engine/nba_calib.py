@@ -14,6 +14,12 @@ cut error 8.00 -> 7.88 (better on 9 of 12 nights), took the chalk miss from
 -2.8 to 0.0, and the 12 best-value plays it picked each night scored
 5.31 pts per $1K against 5.23 (7 of 12 nights).
 
+Refit 2026-12-15 on the corrected minutes model (coach's DNPs counted as
+0-minute games), 24 lock nights 2026-11-18..12-13, 3,940 player-nights,
+each night held out: players 30%+ projected owned had been scoring 2.56
+under projection on the live boards; the new model + this fit is +0.35,
+and the top value fifth +0.17. Old: -2.438 + 0.698p + 1.687s - 0.167bp.
+
 Applied after ownership is set (ownership models the field, which reads
 uncalibrated projections like ours), and before the lineup pool and sims.
 """
@@ -21,7 +27,7 @@ from __future__ import annotations
 
 import re
 
-A, B, C, D = -2.438, 0.698, 1.687, -0.167
+A, B, C, D = -2.403, 0.738, 1.615, -0.069
 MIN_MED = 8.0              # fit on players projected 8+
 LO, HI = 0.60, 1.15        # never move a projection more than this
 

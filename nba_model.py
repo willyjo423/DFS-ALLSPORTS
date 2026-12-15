@@ -95,11 +95,22 @@ def player_history_features(h: pd.DataFrame, p: dict) -> pd.DataFrame:
     out = []
     for pid, g in h.groupby("player_id", sort=False):
         played = g["played"]
+        # Minutes come from every game he DRESSED for: a coach's-decision
+        # DNP is a 0-minute game, not a gap. Averaging only games played made
+        # fringe players look like rotation players (Cormac Ryan, 2026-12-14:
+        # 24.8 base minutes off three appearances; graded on 2026-02-23 on,
+        # bench players ran +2.1 minutes high and 20-34 minute players -2.0
+        # low; counting the DNPs took points MAE 7.38 -> 6.97, minutes MAE
+        # 5.58 -> 4.97). Rates still use games played only.
+        dressed = played
+        if "reason" in g:
+            cd = (played == 0) & g["reason"].astype(str).str.upper().str.contains("COACH")
+            dressed = ((played == 1) | cd).astype(int)
         mins = g["min"].where(played == 1)
         fpm = (g["fp"] / g["min"]).where((played == 1) & (g["min"] > 0))
         usem = (g["use"] / g["min"]).where((played == 1) & (g["min"] > 0))
         w = mins.fillna(0)
-        base_min = _ewm_prior(g["min"], played, p["min_halflife"])
+        base_min = _ewm_prior(g["min"], dressed, p["min_halflife"])
         # minutes-weighted rates: weight each game by its minutes
         num = (fpm * w).ewm(halflife=p["rate_halflife"], ignore_na=True).mean()
         den = w.where(played == 1).ewm(halflife=p["rate_halflife"], ignore_na=True).mean()
@@ -112,10 +123,10 @@ def player_history_features(h: pd.DataFrame, p: dict) -> pd.DataFrame:
         st = g["starter"].fillna(0) if "starter" in g else pd.Series(0, index=g.index)
         start_min = g["min"].where((played == 1) & (st == 1)).ewm(
             halflife=p["min_halflife"], ignore_na=True).mean().shift(1).ffill()
-        bench_min = g["min"].where((played == 1) & (st == 0)).ewm(
+        bench_min = g["min"].where((dressed == 1) & (st == 0)).ewm(
             halflife=p["min_halflife"], ignore_na=True).mean().shift(1).ffill()
         n_start = ((played == 1) & (st == 1)).cumsum().shift(1).fillna(0)
-        n_bench = ((played == 1) & (st == 0)).cumsum().shift(1).fillna(0)
+        n_bench = ((dressed == 1) & (st == 0)).cumsum().shift(1).fillna(0)
         gp = played.cumsum().shift(1).fillna(0)
         # How much of his team's recent stretch he had ALREADY missed. An
         # absence that is weeks old is in every teammate's recent numbers
@@ -212,7 +223,11 @@ def build_frame(hist: pd.DataFrame, p: dict) -> pd.DataFrame:
     h = prepare(hist)
     h = player_history_features(h, p)
     h = h.merge(team_scoring_prior(h), on=["game_id", "team"], how="left")
-    h["avail"] = h["played"]
+    # A coach's-decision DNP is not known before the game - live, he is on
+    # the board - so the backtest treats him as available (he scores 0).
+    # Only injury / inactive absences are known in advance.
+    cd = (h["played"] == 0) & h["reason"].astype(str).str.upper().str.contains("COACH") if "reason" in h else False
+    h["avail"] = ((h["played"] == 1) | cd).astype(int)
     # Who started is announced before tip, so the backtest may use it; the
     # live board uses the NBA's official expected/confirmed lineups.
     h["starts"] = h["starter"]

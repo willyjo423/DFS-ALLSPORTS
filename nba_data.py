@@ -52,6 +52,11 @@ def classic_slates(now=None, top: int = 3) -> pd.DataFrame:
     s = slates()
     s = s[(s["game_type"] == CLASSIC) & s["starts"].notna() & (s["starts"] > now)]
     s = s[~s["suffix"].str.contains("Tiers|Points|Pick|Snake", case=False, na=False)]
+    # Tonight's boards before tomorrow's: on 12-14 tomorrow's 8pm main (464
+    # contests) outranked tonight's 8pm Turbo (159) and took its place.
+    if not s.empty:
+        day = s["starts"].dt.tz_convert("America/New_York").dt.date
+        s = s.assign(_later=(day != day.min())).sort_values("_later", kind="stable").drop(columns="_later")
     return s.head(top)
 
 

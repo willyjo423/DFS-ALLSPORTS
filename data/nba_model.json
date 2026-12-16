@@ -1,31 +1,31 @@
 {
- "fitted_from": "2026-02-23",
- "through": "2026-12-14",
+ "fitted_from": "2026-02-24",
+ "through": "2026-12-15",
  "metrics": {
-  "n": 18146,
-  "mae": 7.335109773458427,
-  "bias": 0.13948392077436453,
-  "rmse": 9.447187942439852,
-  "rho": 0.775922134376557,
-  "naive_mae": 7.641002401295829,
-  "min_mae": 4.623966653216063
+  "n": 21169,
+  "mae": 6.954635550117753,
+  "bias": 0.06082261012501456,
+  "rmse": 9.213905434757576,
+  "rho": 0.8270501902656991,
+  "naive_mae": 7.15876979228734,
+  "min_mae": 4.928980763081521
  },
  "params": {
   "min_halflife": 3.0,
-  "rate_halflife": 12.0,
-  "rate_prior_games": 16.0,
+  "rate_halflife": 8.0,
+  "rate_prior_games": 25.0,
   "team_minutes": 240.0,
-  "fill_gamma": 1.0,
+  "fill_gamma": 0.85,
   "usage_k": 1.2,
   "usage_floor": 0.2,
   "vegas_a": 0.8,
-  "blowout_b": 0.0,
+  "blowout_b": 0.005,
   "max_minutes": 42.0,
-  "role_w": 0.8,
+  "role_w": 1.0,
   "pair_on": 0,
   "pair_kmin": 4.0,
   "pair_krate": 8.0,
-  "sd_a": 6.105681302452416,
-  "sd_b": 0.14225874259763374
+  "sd_a": 5.504310332082679,
+  "sd_b": 0.17365684510943166
  }
 }

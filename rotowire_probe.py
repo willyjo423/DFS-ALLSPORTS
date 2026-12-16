@@ -28,6 +28,22 @@ def main(argv: list[str]) -> int:
         print(f"\n{pat}\n  " + "\n  ".join(hits))
     for m in re.finditer(r"<option[^>]*value=\"(\d+)\"[^>]*>([^<]{3,80})</option>", html):
         print("option", m.group(1), m.group(2).strip())
+    # Second pass: the page's script files, inline data blobs and any URL
+    # that looks like a data feed, so the player source can be found.
+    print("\nscript srcs:")
+    for src in sorted(set(re.findall(r"<script[^>]+src=[\"']([^\"']+)", html)))[:40]:
+        print(" ", src)
+    print("\nurls mentioning json/api/ajax/tables/optimizer/slate:")
+    for u in sorted(set(re.findall(r"[\"'`]((?:https?:)?/[^\"'`\s<>]*(?:json|api|ajax|tables|optimizer|slate)[^\"'`\s<>]*)", html)))[:60]:
+        print(" ", u)
+    print("\ninline scripts with data (first 400 chars each):")
+    for blob in re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", html, re.S):
+        b = blob.strip()
+        if len(b) > 200 and re.search(r"salary|slate|draftkings|playerID|player_id", b, re.I):
+            print("  ---", len(b), "chars:", re.sub(r"\s+", " ", b)[:400])
+    for k in ("salary", "slateID", "slate_id", "dkID", "dk_id", "draftableId", "siteID", "rwID"):
+        i = html.find(k)
+        print(f"\nfirst '{k}':", re.sub(r"\s+", " ", html[max(0, i - 150):i + 250]) if i >= 0 else "none")
     eps = sorted(set(re.findall(r"[\"']([^\"']*?/daily/tables/[^\"']+)[\"']", html)))
     for ep in eps[:3]:
         u = ep if ep.startswith("http") else "https://www.rotowire.com" + ("" if ep.startswith("/") else "/") + ep

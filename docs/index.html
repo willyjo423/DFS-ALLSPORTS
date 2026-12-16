@@ -626,7 +626,7 @@ function drawLineups() {
         <td class="r">$${((p.salary || 0) / 1000).toFixed(1)}k</td><td class="r">${p.proj.toFixed(1)}</td>
         <td class="x"><button class="tog ${EXCL.has(i) ? "ex" : ""}" data-ex="${i}" title="${EXCL.has(i) ? "Put " + esc(p.name) + " back in the pool" : "Remove " + esc(p.name) + " from the pool (takes effect on the next build)"}">✕</button></td></tr>`; }).join("");
     return `<div class="lu"><div class="hd"><span><b>#${n + 1}</b></span><span><b>${L.proj.toFixed(1)}</b> proj</span>
-      <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(0)}% own</span>
+      <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(1)}% own</span>
       ${L.top1 != null ? `<span title="Share of simulated slates where this lineup beats 99% of the field">${L.top1.toFixed(1)}% top-1%</span>` : ""}
       ${roiTag(L)}
       <span title="Players in this lineup below the field (your exposure under their projected ownership), and the total gap in points">${U.get(L)[0]}/${L.p.length} under field · ${U.get(L)[1].toFixed(0)} pts</span>

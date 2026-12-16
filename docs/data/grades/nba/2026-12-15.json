@@ -1,0 +1,413 @@
+{
+ "sport": "nba",
+ "date": "2026-12-15",
+ "slate": "8:00pm \u00b7 68 contests",
+ "draft_group": 158260,
+ "players": 68,
+ "graded": 42,
+ "mae_final": 6.863,
+ "mae_ours": 6.863,
+ "mae_season_avg": 6.38,
+ "n_card": 42,
+ "chalk": {
+  "n": 10,
+  "bias": -6.66
+ },
+ "props": {
+  "n": 28,
+  "mae_model": 6.113,
+  "mae_props": 7.658,
+  "mae_final": 6.812,
+  "sxy": -188.14859999999976,
+  "sxx": 445.31479999999993,
+  "weight": -0.423
+ },
+ "minutes": {
+  "n": 42,
+  "mae": 4.17,
+  "bias": 0.99
+ },
+ "pool": {
+  "n": 421,
+  "avg": 227.3,
+  "best": 277.0,
+  "top5_cash": [
+   247.5,
+   227.5,
+   236.0,
+   230.5,
+   227.2
+  ],
+  "top5_top1": [
+   227.2,
+   247.5,
+   224.2,
+   247.5,
+   239.2
+  ],
+  "hindsight": 297.0
+ },
+ "hindsight_lineup": [
+  "James Harden",
+  "Donovan Mitchell",
+  "DeMar DeRozan",
+  "Tobias Harris",
+  "Jarrett Allen",
+  "Ja Morant",
+  "Aaron Gordon",
+  "Stephon Castle"
+ ],
+ "ceil_rows": [
+  [
+   96.28,
+   92.24,
+   61.5
+  ],
+  [
+   78.72,
+   77.67,
+   46.75
+  ],
+  [
+   67.13,
+   64.48,
+   41.75
+  ],
+  [
+   62.5,
+   59.44,
+   56.0
+  ],
+  [
+   56.87,
+   55.38,
+   48.0
+  ],
+  [
+   59.59,
+   59.86,
+   27.5
+  ],
+  [
+   49.74,
+   48.6,
+   44.25
+  ],
+  [
+   55.7,
+   54.45,
+   27.5
+  ],
+  [
+   47.1,
+   46.63,
+   29.5
+  ],
+  [
+   51.15,
+   48.9,
+   38.25
+  ],
+  [
+   39.8,
+   38.12,
+   35.5
+  ],
+  [
+   44.77,
+   41.88,
+   21.5
+  ],
+  [
+   40.64,
+   38.37,
+   21.5
+  ],
+  [
+   37.73,
+   37.69,
+   22.25
+  ],
+  [
+   38.71,
+   40.79,
+   22.5
+  ],
+  [
+   33.07,
+   32.63,
+   13.0
+  ],
+  [
+   39.02,
+   36.88,
+   14.5
+  ],
+  [
+   32.87,
+   31.2,
+   25.0
+  ],
+  [
+   26.49,
+   27.54,
+   0.0
+  ],
+  [
+   33.76,
+   33.26,
+   25.5
+  ],
+  [
+   28.29,
+   26.81,
+   19.5
+  ],
+  [
+   30.05,
+   28.65,
+   19.25
+  ],
+  [
+   27.71,
+   26.04,
+   24.5
+  ],
+  [
+   24.15,
+   25.41,
+   19.75
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Tyrese Proctor",
+   "team": "CLE",
+   "pos": "PG",
+   "salary": 3700,
+   "proj": 12.79,
+   "act": 2.75,
+   "reason": "minutes cut",
+   "role_proj": 16.4,
+   "role_act": 5.0,
+   "lineups": 24,
+   "of": 421,
+   "top13": 0,
+   "own": 0.01731,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": null
+  },
+  {
+   "name": "Mario Hezonja",
+   "team": "CLE",
+   "pos": "SF/PF",
+   "salary": 3100,
+   "proj": 7.04,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 8.6,
+   "role_act": 0.0,
+   "lineups": 19,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00404,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Thomas Bryant",
+   "team": "CLE",
+   "pos": "C",
+   "salary": 3000,
+   "proj": 6.84,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 8.2,
+   "role_act": 0.0,
+   "lineups": 5,
+   "of": 421,
+   "top13": 0,
+   "own": 0.0038,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Cam Whitmore",
+   "team": "DEN",
+   "pos": "SF",
+   "salary": 3000,
+   "proj": 4.49,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 5.8,
+   "role_act": 0.0,
+   "lineups": 5,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00159,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Craig Porter Jr.",
+   "team": "CLE",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 1.97,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 3.0,
+   "role_act": 0.0,
+   "lineups": 3,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00073,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Tyus Jones",
+   "team": "DEN",
+   "pos": "PG",
+   "salary": 3000,
+   "proj": 2.05,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 4.0,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00071,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Bryce Hopkins",
+   "team": "DEN",
+   "pos": "SF",
+   "salary": 3000,
+   "proj": 2.76,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 6.0,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00093,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "David Jones-Garcia",
+   "team": "SAS",
+   "pos": "PG/SG",
+   "salary": 3000,
+   "proj": 0.94,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 1.0,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 421,
+   "top13": 0,
+   "own": 0.00043,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+10%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Jamal Murray",
+   44.4,
+   27.5
+  ],
+  [
+   "Jaylon Tyson",
+   16.5,
+   0.0
+  ],
+  [
+   "Nikola Jokic",
+   61.1,
+   46.75
+  ],
+  [
+   "Donovan Clingan",
+   40.6,
+   27.5
+  ],
+  [
+   "Victor Wembanyama",
+   73.4,
+   61.5
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Jayson Kent",
+   4.1,
+   20.25
+  ],
+  [
+   "Tarris Reed Jr.",
+   4.3,
+   17.0
+  ],
+  [
+   "Stephon Castle",
+   45.5,
+   56.0
+  ],
+  [
+   "Jordan McLaughlin",
+   7.8,
+   18.25
+  ],
+  [
+   "Marvin Bagley III",
+   9.9,
+   19.25
+  ]
+ ]
+}

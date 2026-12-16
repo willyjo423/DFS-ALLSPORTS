@@ -1,49 +1,49 @@
 {
  "sport": "nba",
- "nights": 24,
- "props_nights": 24,
- "props_players": 1657,
- "props_weight": 0.721,
- "mae_model": 8.416,
- "mae_props": 7.984,
- "mae_final": 7.953,
- "pool_avg": 247.471,
+ "nights": 25,
+ "props_nights": 25,
+ "props_players": 1685,
+ "props_weight": 0.713,
+ "mae_model": 8.324,
+ "mae_props": 7.971,
+ "mae_final": 7.908,
+ "pool_avg": 246.664,
  "card": {
-  "nights": 5,
+  "nights": 6,
   "from": "2026-12-08",
-  "to": "2026-12-14",
-  "players": 588,
-  "mae_ours": 7.34,
-  "mae_season_avg": 7.54,
-  "better_pct": 2.7,
-  "chalk_n": 29,
-  "chalk_bias": -1.15,
+  "to": "2026-12-15",
+  "players": 630,
+  "mae_ours": 7.31,
+  "mae_season_avg": 7.46,
+  "better_pct": 2.1,
+  "chalk_n": 39,
+  "chalk_bias": -2.56,
   "late_scratches": 8,
   "worst": [
    [
-    "Baylor Scheierman",
-    19.6,
-    57.0
+    "Jayson Kent",
+    4.1,
+    20.25
    ],
    [
-    "Jalen Suggs",
-    28.8,
-    58.0
+    "Tarris Reed Jr.",
+    4.3,
+    17.0
    ],
    [
-    "Cedric Coward",
-    37.5,
-    66.0
+    "Stephon Castle",
+    45.5,
+    56.0
    ]
   ]
  },
- "updated": "2026-12-15T17:20+00:00",
+ "updated": "2026-12-16T07:04+00:00",
  "ceiling": {
-  "n": 994,
+  "n": 1018,
   "target": 0.09999999999999998,
-  "model_rate": 0.0986,
-  "props_rate": 0.1016,
-  "best_w": 0.2,
+  "model_rate": 0.0963,
+  "props_rate": 0.0992,
+  "best_w": 0.9,
   "applied": true
  }
 }

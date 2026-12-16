@@ -474,52 +474,52 @@
   },
   "sort_by_entries": {
    "1": "cash",
-   "5": "port",
-   "13": "port"
+   "5": "cash",
+   "13": "cash"
   },
-  "backtest_nights": 60,
+  "backtest_nights": 53,
   "rules": {
    "1": {
     "sort": "cash",
     "own": "none",
     "expo": 1.0,
-    "stack": 4,
-    "evidence": "60 nights, ROI +0.35"
+    "stack": 0,
+    "evidence": "53 nights, ROI +0.32"
    },
    "3": {
     "sort": "port",
     "own": "none",
     "expo": 1.0,
     "stack": 0,
-    "evidence": "60 nights, ROI +7.28"
+    "evidence": "53 nights, ROI +1.78"
    },
    "5": {
-    "sort": "port",
-    "own": "none",
+    "sort": "proj",
+    "own": "mid",
     "expo": 0.6,
-    "stack": 0,
-    "evidence": "60 nights, ROI +4.20"
+    "stack": 4,
+    "evidence": "53 nights, ROI +22.71"
    },
    "10": {
     "sort": "port",
     "own": "none",
     "expo": 0.6,
     "stack": 0,
-    "evidence": "60 nights, ROI +2.88"
+    "evidence": "53 nights, ROI +5.94"
    },
    "20": {
-    "sort": "port",
-    "own": "none",
-    "expo": 0.5,
-    "stack": 0,
-    "evidence": "60 nights, ROI +1.99"
+    "sort": "proj",
+    "own": "mid",
+    "expo": 0.6,
+    "stack": 4,
+    "evidence": "53 nights, ROI +14.96"
    },
    "40": {
-    "sort": "proj",
+    "sort": "port",
     "own": "none",
-    "expo": 1.0,
-    "stack": 4,
-    "evidence": "60 nights, ROI +8.41"
+    "expo": 0.4,
+    "stack": 0,
+    "evidence": "53 nights, ROI +1.87"
    }
   },
   "tier_rules": {
@@ -528,87 +528,87 @@
      "sort": "cash",
      "own": "none",
      "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +0.35"
+     "stack": 0,
+     "evidence": "53 nights, ROI +0.32"
     },
     "3": {
      "sort": "cash",
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +0.30"
+     "evidence": "53 nights, ROI +0.35"
     },
     "5": {
      "sort": "cash",
-     "own": "high",
+     "own": "none",
      "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +0.33"
+     "stack": 0,
+     "evidence": "53 nights, ROI +0.32"
     },
     "10": {
      "sort": "cash",
      "own": "none",
-     "expo": 0.6,
+     "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +0.18"
+     "evidence": "53 nights, ROI +0.31"
     },
     "20": {
      "sort": "cash",
      "own": "none",
      "expo": 1.0,
      "stack": 3,
-     "evidence": "60 nights, ROI +0.29"
+     "evidence": "53 nights, ROI +0.31"
     },
     "40": {
      "sort": "cash",
      "own": "none",
      "expo": 1.0,
      "stack": 3,
-     "evidence": "60 nights, ROI +0.28"
+     "evidence": "53 nights, ROI +0.31"
     }
    },
    "small": {
     "1": {
-     "sort": "ceil",
-     "own": "mid",
+     "sort": "cash",
+     "own": "none",
      "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +3.04"
+     "stack": 0,
+     "evidence": "53 nights, ROI +3.03"
     },
     "3": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +2.45"
-    },
-    "5": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 0.5,
-     "stack": 4,
-     "evidence": "60 nights, ROI +2.25"
-    },
-    "10": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 0.6,
-     "stack": 4,
-     "evidence": "60 nights, ROI +2.13"
-    },
-    "20": {
      "sort": "cash",
-     "own": "low",
+     "own": "mid",
      "expo": 1.0,
      "stack": 3,
-     "evidence": "60 nights, ROI +1.93"
+     "evidence": "53 nights, ROI +2.41"
     },
-    "40": {
+    "5": {
+     "sort": "cash",
+     "own": "none",
+     "expo": 1.0,
+     "stack": 4,
+     "evidence": "53 nights, ROI +2.32"
+    },
+    "10": {
+     "sort": "cash",
+     "own": "none",
+     "expo": 1.0,
+     "stack": 4,
+     "evidence": "53 nights, ROI +2.16"
+    },
+    "20": {
      "sort": "roi",
      "own": "mid",
      "expo": 1.0,
      "stack": 4,
-     "evidence": "60 nights, ROI +2.00"
+     "evidence": "53 nights, ROI +2.26"
+    },
+    "40": {
+     "sort": "cash",
+     "own": "high",
+     "expo": 1.0,
+     "stack": 4,
+     "evidence": "53 nights, ROI +2.11"
     }
    },
    "mid": {
@@ -617,86 +617,86 @@
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +3.20"
+     "evidence": "53 nights, ROI +6.87"
     },
     "3": {
      "sort": "port",
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +4.13"
+     "evidence": "53 nights, ROI +2.41"
     },
     "5": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +9.00"
-    },
-    "10": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +7.72"
-    },
-    "20": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +5.02"
-    },
-    "40": {
-     "sort": "proj",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +4.11"
-    }
-   },
-   "large": {
-    "1": {
      "sort": "roilow",
-     "own": "high",
+     "own": "mid",
      "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +50.23"
-    },
-    "3": {
-     "sort": "port",
-     "own": "none",
-     "expo": 1.0,
-     "stack": 0,
-     "evidence": "60 nights, ROI +7.28"
-    },
-    "5": {
-     "sort": "port",
-     "own": "none",
-     "expo": 0.6,
-     "stack": 0,
-     "evidence": "60 nights, ROI +4.20"
+     "stack": 3,
+     "evidence": "53 nights, ROI +7.47"
     },
     "10": {
      "sort": "port",
      "own": "none",
      "expo": 0.6,
      "stack": 0,
-     "evidence": "60 nights, ROI +2.88"
+     "evidence": "53 nights, ROI +1.56"
     },
     "20": {
      "sort": "port",
      "own": "none",
      "expo": 0.5,
      "stack": 0,
-     "evidence": "60 nights, ROI +1.99"
+     "evidence": "53 nights, ROI +1.55"
     },
     "40": {
-     "sort": "proj",
+     "sort": "port",
+     "own": "none",
+     "expo": 0.4,
+     "stack": 0,
+     "evidence": "53 nights, ROI +1.22"
+    }
+   },
+   "large": {
+    "1": {
+     "sort": "cash",
      "own": "none",
      "expo": 1.0,
+     "stack": 0,
+     "evidence": "53 nights, ROI +4.10"
+    },
+    "3": {
+     "sort": "port",
+     "own": "none",
+     "expo": 1.0,
+     "stack": 0,
+     "evidence": "53 nights, ROI +1.78"
+    },
+    "5": {
+     "sort": "proj",
+     "own": "mid",
+     "expo": 0.6,
      "stack": 4,
-     "evidence": "60 nights, ROI +8.41"
+     "evidence": "53 nights, ROI +22.71"
+    },
+    "10": {
+     "sort": "port",
+     "own": "none",
+     "expo": 0.6,
+     "stack": 0,
+     "evidence": "53 nights, ROI +5.94"
+    },
+    "20": {
+     "sort": "proj",
+     "own": "mid",
+     "expo": 0.6,
+     "stack": 4,
+     "evidence": "53 nights, ROI +14.96"
+    },
+    "40": {
+     "sort": "port",
+     "own": "none",
+     "expo": 0.4,
+     "stack": 0,
+     "evidence": "53 nights, ROI +1.87"
     }
    },
    "small-mid": {
@@ -705,42 +705,42 @@
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +2.04 (avg of small and mid)"
+     "evidence": "53 nights, ROI +4.95 (avg of small and mid)"
     },
     "3": {
-     "sort": "roi",
-     "own": "low",
+     "sort": "port",
+     "own": "none",
      "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +5.71 (avg of small and mid)"
+     "stack": 0,
+     "evidence": "53 nights, ROI +1.63 (avg of small and mid)"
     },
     "5": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +5.25 (avg of small and mid)"
+     "sort": "port",
+     "own": "none",
+     "expo": 0.6,
+     "stack": 0,
+     "evidence": "53 nights, ROI +0.89 (avg of small and mid)"
     },
     "10": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +4.74 (avg of small and mid)"
+     "sort": "cash",
+     "own": "high",
+     "expo": 0.6,
+     "stack": 4,
+     "evidence": "53 nights, ROI +4.06 (avg of small and mid)"
     },
     "20": {
-     "sort": "roi",
-     "own": "low",
-     "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +3.37 (avg of small and mid)"
-    },
-    "40": {
-     "sort": "cash",
+     "sort": "proj",
      "own": "mid",
      "expo": 1.0,
-     "stack": 3,
-     "evidence": "60 nights, ROI +2.93 (avg of small and mid)"
+     "stack": 4,
+     "evidence": "53 nights, ROI +4.18 (avg of small and mid)"
+    },
+    "40": {
+     "sort": "port",
+     "own": "none",
+     "expo": 0.4,
+     "stack": 0,
+     "evidence": "53 nights, ROI +0.80 (avg of small and mid)"
     }
    },
    "mid-large": {
@@ -749,42 +749,42 @@
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +2.57 (avg of mid and large)"
+     "evidence": "53 nights, ROI +5.49 (avg of mid and large)"
     },
     "3": {
      "sort": "port",
      "own": "none",
      "expo": 1.0,
      "stack": 0,
-     "evidence": "60 nights, ROI +5.70 (avg of mid and large)"
+     "evidence": "53 nights, ROI +2.09 (avg of mid and large)"
     },
     "5": {
-     "sort": "port",
-     "own": "none",
+     "sort": "proj",
+     "own": "mid",
      "expo": 0.6,
-     "stack": 0,
-     "evidence": "60 nights, ROI +3.28 (avg of mid and large)"
+     "stack": 4,
+     "evidence": "53 nights, ROI +13.45 (avg of mid and large)"
     },
     "10": {
      "sort": "port",
      "own": "none",
      "expo": 0.6,
      "stack": 0,
-     "evidence": "60 nights, ROI +2.49 (avg of mid and large)"
+     "evidence": "53 nights, ROI +3.75 (avg of mid and large)"
     },
     "20": {
-     "sort": "roi",
-     "own": "low",
+     "sort": "proj",
+     "own": "mid",
      "expo": 0.6,
-     "stack": 3,
-     "evidence": "60 nights, ROI +7.23 (avg of mid and large)"
+     "stack": 4,
+     "evidence": "53 nights, ROI +9.44 (avg of mid and large)"
     },
     "40": {
-     "sort": "proj",
+     "sort": "port",
      "own": "none",
-     "expo": 1.0,
-     "stack": 4,
-     "evidence": "60 nights, ROI +5.94 (avg of mid and large)"
+     "expo": 0.4,
+     "stack": 0,
+     "evidence": "53 nights, ROI +1.54 (avg of mid and large)"
     }
    }
   },
@@ -3804,7 +3804,7 @@
    }
   },
   "nhl": {
-   "nights": 60,
+   "nights": 53,
    "cash-1": {
     "current": {
      "rule": [
@@ -3813,25 +3813,25 @@
       1.0,
       0
      ],
-     "roi": 0.2,
-     "top1_rate": 0.033
+     "roi": 0.325,
+     "top1_rate": 0.094
     },
     "best": {
      "rule": [
       "cash",
-      "none",
+      "low",
       1.0,
-      4
+      3
      ],
-     "roi": 0.35,
-     "p_better": 0.994,
+     "roi": 0.392,
+     "p_better": 0.675,
      "p_halves": [
-      0.954,
-      0.869
+      0.575,
+      0.587
      ],
-     "top1_rate": 0.05
+     "top1_rate": 0.038
     },
-    "adopted": true
+    "adopted": false
    },
    "cash-3": {
     "current": {
@@ -3841,8 +3841,8 @@
       1.0,
       0
      ],
-     "roi": 0.3,
-     "top1_rate": 0.083
+     "roi": 0.347,
+     "top1_rate": 0.132
     },
     "best": {
      "rule": [
@@ -3851,13 +3851,13 @@
       1.0,
       3
      ],
-     "roi": 0.35,
-     "p_better": 0.983,
+     "roi": 0.347,
+     "p_better": 0.387,
      "p_halves": [
-      0.984,
+      0.382,
       0.0
      ],
-     "top1_rate": 0.083
+     "top1_rate": 0.132
     },
     "adopted": false
    },
@@ -3869,23 +3869,23 @@
       0.6,
       0
      ],
-     "roi": 0.2,
-     "top1_rate": 0.15
+     "roi": 0.175,
+     "top1_rate": 0.189
     },
     "best": {
      "rule": [
       "cash",
-      "high",
+      "none",
       1.0,
-      3
+      0
      ],
-     "roi": 0.332,
-     "p_better": 0.999,
+     "roi": 0.325,
+     "p_better": 0.993,
      "p_halves": [
-      1.0,
-      0.836
+      0.981,
+      0.934
      ],
-     "top1_rate": 0.133
+     "top1_rate": 0.17
     },
     "adopted": true
    },
@@ -3897,25 +3897,25 @@
       0.6,
       0
      ],
-     "roi": 0.179,
-     "top1_rate": 0.217
+     "roi": 0.172,
+     "top1_rate": 0.264
     },
     "best": {
      "rule": [
       "cash",
       "none",
       1.0,
-      3
+      0
      ],
-     "roi": 0.305,
+     "roi": 0.311,
      "p_better": 0.998,
      "p_halves": [
-      1.0,
-      0.726
+      0.992,
+      0.963
      ],
-     "top1_rate": 0.2
+     "top1_rate": 0.189
     },
-    "adopted": false
+    "adopted": true
    },
    "cash-20": {
     "current": {
@@ -3925,8 +3925,8 @@
       0.5,
       0
      ],
-     "roi": 0.142,
-     "top1_rate": 0.317
+     "roi": 0.139,
+     "top1_rate": 0.415
     },
     "best": {
      "rule": [
@@ -3935,13 +3935,13 @@
       1.0,
       3
      ],
-     "roi": 0.29,
+     "roi": 0.311,
      "p_better": 1.0,
      "p_halves": [
       1.0,
-      0.927
+      0.963
      ],
-     "top1_rate": 0.233
+     "top1_rate": 0.396
     },
     "adopted": true
    },
@@ -3953,8 +3953,8 @@
       0.4,
       0
      ],
-     "roi": 0.119,
-     "top1_rate": 0.5
+     "roi": 0.077,
+     "top1_rate": 0.566
     },
     "best": {
      "rule": [
@@ -3963,13 +3963,13 @@
       1.0,
       3
      ],
-     "roi": 0.281,
+     "roi": 0.305,
      "p_better": 1.0,
      "p_halves": [
       1.0,
-      0.849
+      0.985
      ],
-     "top1_rate": 0.433
+     "top1_rate": 0.491
     },
     "adopted": true
    },
@@ -3981,8 +3981,8 @@
       1.0,
       0
      ],
-     "roi": 0.877,
-     "top1_rate": 0.033
+     "roi": 3.025,
+     "top1_rate": 0.094
     },
     "best": {
      "rule": [
@@ -3991,15 +3991,15 @@
       1.0,
       4
      ],
-     "roi": 3.041,
-     "p_better": 0.973,
+     "roi": 3.406,
+     "p_better": 0.624,
      "p_halves": [
-      0.898,
-      0.928
+      0.748,
+      0.467
      ],
-     "top1_rate": 0.083
+     "top1_rate": 0.094
     },
-    "adopted": true
+    "adopted": false
    },
    "small-3": {
     "current": {
@@ -4009,23 +4009,23 @@
       1.0,
       0
      ],
-     "roi": 1.023,
-     "top1_rate": 0.1
+     "roi": 0.855,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
+      "cash",
+      "mid",
       1.0,
-      4
+      3
      ],
-     "roi": 2.452,
-     "p_better": 0.992,
+     "roi": 2.415,
+     "p_better": 0.998,
      "p_halves": [
       1.0,
-      0.754
+      0.937
      ],
-     "top1_rate": 0.167
+     "top1_rate": 0.151
     },
     "adopted": true
    },
@@ -4037,23 +4037,23 @@
       0.6,
       0
      ],
-     "roi": 0.521,
-     "top1_rate": 0.1
+     "roi": 0.505,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
-      0.5,
+      "cash",
+      "none",
+      1.0,
       4
      ],
-     "roi": 2.245,
-     "p_better": 1.0,
+     "roi": 2.324,
+     "p_better": 0.998,
      "p_halves": [
       1.0,
-      1.0
+      0.965
      ],
-     "top1_rate": 0.233
+     "top1_rate": 0.17
     },
     "adopted": true
    },
@@ -4065,23 +4065,23 @@
       0.6,
       0
      ],
-     "roi": 0.759,
-     "top1_rate": 0.217
+     "roi": 0.523,
+     "top1_rate": 0.151
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
-      0.6,
+      "cash",
+      "none",
+      1.0,
       4
      ],
-     "roi": 2.134,
+     "roi": 2.156,
      "p_better": 1.0,
      "p_halves": [
       1.0,
-      0.995
+      0.991
      ],
-     "top1_rate": 0.317
+     "top1_rate": 0.208
     },
     "adopted": true
    },
@@ -4093,23 +4093,23 @@
       0.5,
       0
      ],
-     "roi": 0.76,
-     "top1_rate": 0.333
+     "roi": 0.456,
+     "top1_rate": 0.283
     },
     "best": {
      "rule": [
-      "cash",
-      "low",
+      "roi",
+      "mid",
       1.0,
-      3
+      4
      ],
-     "roi": 1.928,
-     "p_better": 0.999,
+     "roi": 2.256,
+     "p_better": 1.0,
      "p_halves": [
       1.0,
-      0.863
+      1.0
      ],
-     "top1_rate": 0.367
+     "top1_rate": 0.434
     },
     "adopted": true
    },
@@ -4121,23 +4121,23 @@
       0.4,
       0
      ],
-     "roi": 0.552,
-     "top1_rate": 0.467
+     "roi": 0.388,
+     "top1_rate": 0.453
     },
     "best": {
      "rule": [
-      "roi",
-      "mid",
+      "cash",
+      "high",
       1.0,
       4
      ],
-     "roi": 2.003,
+     "roi": 2.112,
      "p_better": 1.0,
      "p_halves": [
       1.0,
-      0.998
+      1.0
      ],
-     "top1_rate": 0.483
+     "top1_rate": 0.585
     },
     "adopted": true
    },
@@ -4149,23 +4149,23 @@
       1.0,
       0
      ],
-     "roi": 3.203,
-     "top1_rate": 0.033
+     "roi": 6.875,
+     "top1_rate": 0.094
     },
     "best": {
      "rule": [
-      "port",
-      "low",
+      "roilow",
+      "mid",
       1.0,
-      4
+      3
      ],
-     "roi": 17.597,
-     "p_better": 0.889,
+     "roi": 13.648,
+     "p_better": 0.73,
      "p_halves": [
-      0.19,
-      0.999
+      0.879,
+      0.352
      ],
-     "top1_rate": 0.083
+     "top1_rate": 0.057
     },
     "adopted": false
    },
@@ -4177,23 +4177,23 @@
       1.0,
       0
      ],
-     "roi": 4.134,
-     "top1_rate": 0.1
+     "roi": 2.409,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
       "roi",
       "low",
-      0.6,
-      4
-     ],
-     "roi": 9.119,
-     "p_better": 0.901,
-     "p_halves": [
       1.0,
-      0.884
+      3
      ],
-     "top1_rate": 0.15
+     "roi": 9.451,
+     "p_better": 0.907,
+     "p_halves": [
+      0.996,
+      0.666
+     ],
+     "top1_rate": 0.132
     },
     "adopted": false
    },
@@ -4205,23 +4205,23 @@
       0.6,
       0
      ],
-     "roi": 2.37,
-     "top1_rate": 0.1
+     "roi": 1.278,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
+      "roilow",
+      "mid",
       1.0,
       3
      ],
-     "roi": 9.004,
-     "p_better": 0.973,
+     "roi": 7.466,
+     "p_better": 0.959,
      "p_halves": [
-      0.999,
-      0.957
+      0.997,
+      0.871
      ],
-     "top1_rate": 0.183
+     "top1_rate": 0.151
     },
     "adopted": true
    },
@@ -4233,25 +4233,25 @@
       0.6,
       0
      ],
-     "roi": 2.088,
-     "top1_rate": 0.217
+     "roi": 1.557,
+     "top1_rate": 0.151
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
-      1.0,
-      3
+      "cash",
+      "high",
+      0.6,
+      4
      ],
-     "roi": 7.724,
-     "p_better": 0.984,
+     "roi": 6.256,
+     "p_better": 0.98,
      "p_halves": [
-      0.994,
-      0.947
+      0.644,
+      1.0
      ],
-     "top1_rate": 0.233
+     "top1_rate": 0.321
     },
-    "adopted": true
+    "adopted": false
    },
    "mid-20": {
     "current": {
@@ -4261,25 +4261,25 @@
       0.5,
       0
      ],
-     "roi": 1.551,
-     "top1_rate": 0.333
+     "roi": 1.549,
+     "top1_rate": 0.283
     },
     "best": {
      "rule": [
-      "roi",
-      "low",
+      "proj",
+      "mid",
       1.0,
-      3
+      4
      ],
-     "roi": 5.018,
-     "p_better": 0.996,
+     "roi": 6.469,
+     "p_better": 0.976,
      "p_halves": [
-      0.999,
-      0.957
+      0.707,
+      0.966
      ],
-     "top1_rate": 0.383
+     "top1_rate": 0.34
     },
-    "adopted": true
+    "adopted": false
    },
    "mid-40": {
     "current": {
@@ -4289,25 +4289,25 @@
       0.4,
       0
      ],
-     "roi": 0.944,
-     "top1_rate": 0.467
+     "roi": 1.221,
+     "top1_rate": 0.453
     },
     "best": {
      "rule": [
-      "proj",
-      "low",
+      "ceil",
+      "mid",
       1.0,
-      3
+      4
      ],
-     "roi": 4.106,
-     "p_better": 1.0,
+     "roi": 6.219,
+     "p_better": 0.993,
      "p_halves": [
-      1.0,
-      0.935
+      0.397,
+      0.999
      ],
-     "top1_rate": 0.5
+     "top1_rate": 0.604
     },
-    "adopted": true
+    "adopted": false
    },
    "large-1": {
     "current": {
@@ -4317,25 +4317,25 @@
       1.0,
       0
      ],
-     "roi": 1.937,
-     "top1_rate": 0.033
+     "roi": 4.101,
+     "top1_rate": 0.094
     },
     "best": {
      "rule": [
-      "roilow",
-      "high",
+      "ceil",
+      "mid",
       1.0,
       4
      ],
-     "roi": 50.226,
-     "p_better": 0.957,
+     "roi": 57.137,
+     "p_better": 0.653,
      "p_halves": [
-      0.915,
-      0.804
+      0.289,
+      0.669
      ],
-     "top1_rate": 0.067
+     "top1_rate": 0.094
     },
-    "adopted": true
+    "adopted": false
    },
    "large-3": {
     "current": {
@@ -4345,23 +4345,23 @@
       1.0,
       0
      ],
-     "roi": 7.276,
-     "top1_rate": 0.1
+     "roi": 1.78,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
-      "roilow",
-      "high",
+      "proj",
+      "mid",
       0.6,
-      4
+      3
      ],
-     "roi": 33.451,
-     "p_better": 0.878,
+     "roi": 22.781,
+     "p_better": 0.898,
      "p_halves": [
-      1.0,
-      0.643
+      0.998,
+      0.727
      ],
-     "top1_rate": 0.117
+     "top1_rate": 0.151
     },
     "adopted": false
    },
@@ -4373,25 +4373,25 @@
       0.6,
       0
      ],
-     "roi": 4.2,
-     "top1_rate": 0.1
+     "roi": 0.858,
+     "top1_rate": 0.075
     },
     "best": {
      "rule": [
-      "top1",
+      "proj",
       "mid",
-      1.0,
+      0.6,
       4
      ],
-     "roi": 14.905,
-     "p_better": 0.852,
+     "roi": 22.707,
+     "p_better": 1.0,
      "p_halves": [
-      0.88,
-      0.814
+      1.0,
+      0.966
      ],
-     "top1_rate": 0.083
+     "top1_rate": 0.132
     },
-    "adopted": false
+    "adopted": true
    },
    "large-10": {
     "current": {
@@ -4401,23 +4401,23 @@
       0.6,
       0
      ],
-     "roi": 2.882,
-     "top1_rate": 0.217
+     "roi": 5.945,
+     "top1_rate": 0.151
     },
     "best": {
      "rule": [
-      "ceil",
+      "proj",
       "mid",
-      1.0,
-      4
+      0.5,
+      0
      ],
-     "roi": 10.746,
-     "p_better": 0.85,
+     "roi": 17.74,
+     "p_better": 0.863,
      "p_halves": [
-      1.0,
-      0.783
+      0.664,
+      0.973
      ],
-     "top1_rate": 0.317
+     "top1_rate": 0.264
     },
     "adopted": false
    },
@@ -4429,25 +4429,25 @@
       0.5,
       0
      ],
-     "roi": 1.988,
-     "top1_rate": 0.333
+     "roi": 3.333,
+     "top1_rate": 0.283
     },
     "best": {
      "rule": [
       "proj",
       "mid",
-      1.0,
+      0.6,
       4
      ],
-     "roi": 9.964,
-     "p_better": 0.853,
+     "roi": 14.958,
+     "p_better": 0.962,
      "p_halves": [
-      1.0,
-      0.678
+      0.861,
+      0.896
      ],
-     "top1_rate": 0.333
+     "top1_rate": 0.34
     },
-    "adopted": false
+    "adopted": true
    },
    "large-40": {
     "current": {
@@ -4457,257 +4457,275 @@
       0.4,
       0
      ],
-     "roi": 0.997,
-     "top1_rate": 0.467
+     "roi": 1.867,
+     "top1_rate": 0.453
     },
     "best": {
      "rule": [
-      "proj",
-      "none",
+      "ceil",
+      "mid",
       1.0,
       4
      ],
-     "roi": 8.411,
-     "p_better": 0.987,
+     "roi": 14.763,
+     "p_better": 0.998,
      "p_halves": [
-      0.995,
-      0.814
+      0.523,
+      1.0
      ],
-     "top1_rate": 0.483
+     "top1_rate": 0.604
     },
-    "adopted": true
+    "adopted": false
    },
    "variants": {
     "bigpool": {
      "nights": 38,
      "1": {
-      "roi": 0.421,
-      "vs_base": 0.0,
-      "p_better": 0.351
+      "roi": 0.374,
+      "vs_base": 0.047,
+      "p_better": 0.575
      },
      "5": {
-      "roi": 1.514,
-      "vs_base": 1.99,
-      "p_better": 1.0
+      "roi": 1.004,
+      "vs_base": -0.104,
+      "p_better": 0.45
      },
      "20": {
-      "roi": 1.301,
-      "vs_base": 1.423,
-      "p_better": 1.0
+      "roi": 1.0,
+      "vs_base": 0.186,
+      "p_better": 0.75
      }
     },
     "cheapup": {
      "nights": 41,
      "1": {
-      "roi": 0.361,
-      "vs_base": -0.088,
-      "p_better": 0.148
+      "roi": 0.273,
+      "vs_base": 0.0,
+      "p_better": 0.404
      },
      "5": {
-      "roi": 0.15,
-      "vs_base": 0.615,
-      "p_better": 0.998
+      "roi": 0.72,
+      "vs_base": -0.303,
+      "p_better": 0.316
      },
      "20": {
-      "roi": 0.316,
-      "vs_base": 0.376,
-      "p_better": 0.993
+      "roi": 0.904,
+      "vs_base": 0.182,
+      "p_better": 0.72
      }
     },
     "diverse": {
      "nights": 38,
      "1": {
-      "roi": 0.279,
-      "vs_base": -0.142,
-      "p_better": 0.051
+      "roi": 0.232,
+      "vs_base": -0.095,
+      "p_better": 0.102
      },
      "5": {
-      "roi": 2.099,
-      "vs_base": 2.575,
-      "p_better": 1.0
+      "roi": 0.528,
+      "vs_base": -0.58,
+      "p_better": 0.135
      },
      "20": {
-      "roi": 0.928,
-      "vs_base": 1.05,
-      "p_better": 1.0
+      "roi": 1.373,
+      "vs_base": 0.558,
+      "p_better": 0.972
      }
     },
     "floor90": {
      "nights": 41,
      "1": {
-      "roi": 0.361,
-      "vs_base": -0.088,
-      "p_better": 0.148
+      "roi": 0.273,
+      "vs_base": 0.0,
+      "p_better": 0.404
      },
      "5": {
-      "roi": -0.009,
-      "vs_base": 0.457,
-      "p_better": 0.999
+      "roi": 0.745,
+      "vs_base": -0.278,
+      "p_better": 0.334
      },
      "20": {
-      "roi": 0.374,
-      "vs_base": 0.434,
-      "p_better": 0.982
+      "roi": 1.165,
+      "vs_base": 0.443,
+      "p_better": 0.858
      }
     },
     "floor93": {
      "nights": 41,
      "1": {
-      "roi": 0.317,
-      "vs_base": -0.132,
-      "p_better": 0.088
+      "roi": 0.273,
+      "vs_base": 0.0,
+      "p_better": 0.404
      },
      "5": {
-      "roi": 0.339,
-      "vs_base": 0.804,
-      "p_better": 1.0
+      "roi": 0.286,
+      "vs_base": -0.738,
+      "p_better": 0.035
      },
      "20": {
-      "roi": 0.466,
-      "vs_base": 0.526,
-      "p_better": 0.976
+      "roi": 0.873,
+      "vs_base": 0.151,
+      "p_better": 0.662
      }
     },
     "floor93cheap": {
      "nights": 41,
      "1": {
-      "roi": 0.361,
-      "vs_base": -0.088,
-      "p_better": 0.148
+      "roi": 0.273,
+      "vs_base": 0.0,
+      "p_better": 0.404
      },
      "5": {
-      "roi": 0.315,
-      "vs_base": 0.781,
-      "p_better": 1.0
+      "roi": 0.317,
+      "vs_base": -0.706,
+      "p_better": 0.043
      },
      "20": {
-      "roi": 0.458,
-      "vs_base": 0.518,
-      "p_better": 0.976
+      "roi": 0.821,
+      "vs_base": 0.098,
+      "p_better": 0.62
      }
     },
     "floor93scen": {
      "nights": 41,
      "1": {
-      "roi": 0.361,
-      "vs_base": -0.088,
-      "p_better": 0.148
+      "roi": 0.273,
+      "vs_base": 0.0,
+      "p_better": 0.404
      },
      "5": {
-      "roi": 0.333,
-      "vs_base": 0.799,
-      "p_better": 1.0
+      "roi": 0.502,
+      "vs_base": -0.521,
+      "p_better": 0.162
      },
      "20": {
-      "roi": 0.291,
-      "vs_base": 0.35,
-      "p_better": 0.946
+      "roi": 0.869,
+      "vs_base": 0.147,
+      "p_better": 0.673
      }
     },
     "linepool": {
      "nights": 43,
      "1": {
-      "roi": 0.34,
-      "vs_base": -0.126,
-      "p_better": 0.096
+      "roi": 0.256,
+      "vs_base": -0.042,
+      "p_better": 0.252
      },
      "5": {
-      "roi": 0.382,
-      "vs_base": 0.632,
-      "p_better": 0.997
+      "roi": 1.005,
+      "vs_base": -0.125,
+      "p_better": 0.445
      },
      "20": {
-      "roi": 0.503,
-      "vs_base": 0.41,
-      "p_better": 0.998
+      "roi": 1.243,
+      "vs_base": 0.379,
+      "p_better": 0.881
      }
     },
     "notail": {
      "nights": 40,
      "1": {
       "roi": 0.17,
-      "vs_base": -0.27,
-      "p_better": 0.013
+      "vs_base": -0.09,
+      "p_better": 0.216
      },
      "5": {
-      "roi": -0.151,
-      "vs_base": 0.339,
-      "p_better": 0.996
+      "roi": 0.906,
+      "vs_base": -0.119,
+      "p_better": 0.432
      },
      "20": {
-      "roi": 0.195,
-      "vs_base": 0.261,
-      "p_better": 0.978
+      "roi": 0.845,
+      "vs_base": 0.119,
+      "p_better": 0.658
      }
     },
     "portfloor": {
      "nights": 40,
      "1": {
-      "roi": 0.26,
-      "vs_base": -0.18,
-      "p_better": 0.019
+      "roi": 0.17,
+      "vs_base": -0.09,
+      "p_better": 0.227
      },
      "5": {
-      "roi": -0.048,
-      "vs_base": 0.443,
-      "p_better": 0.996
+      "roi": 0.412,
+      "vs_base": -0.612,
+      "p_better": 0.091
      },
      "20": {
-      "roi": 0.073,
-      "vs_base": 0.14,
-      "p_better": 0.801
+      "roi": 0.869,
+      "vs_base": 0.143,
+      "p_better": 0.651
      }
     },
     "scenario": {
      "nights": 40,
      "1": {
-      "roi": 0.215,
-      "vs_base": -0.225,
-      "p_better": 0.026
+      "roi": 0.17,
+      "vs_base": -0.09,
+      "p_better": 0.216
      },
      "5": {
-      "roi": -0.215,
-      "vs_base": 0.276,
-      "p_better": 0.989
+      "roi": 0.383,
+      "vs_base": -0.641,
+      "p_better": 0.084
      },
      "20": {
-      "roi": 0.411,
-      "vs_base": 0.477,
-      "p_better": 1.0
+      "roi": 0.874,
+      "vs_base": 0.148,
+      "p_better": 0.697
      }
     },
-    "v2": {
-     "nights": 41,
-     "1": {
-      "roi": 0.317,
-      "vs_base": -0.132,
-      "p_better": 0.088
-     },
-     "5": {
-      "roi": -0.241,
-      "vs_base": 0.225,
-      "p_better": 0.98
-     },
-     "20": {
-      "roi": 0.183,
-      "vs_base": 0.243,
-      "p_better": 0.992
-     }
-    },
-    "base": {
-     "nights": 60,
+    "stackpool": {
+     "nights": 52,
      "1": {
       "roi": 0.35,
       "vs_base": 0.0,
       "p_better": 0.0
      },
      "5": {
-      "roi": 0.548,
+      "roi": 1.366,
+      "vs_base": -0.253,
+      "p_better": 0.306
+     },
+     "20": {
+      "roi": 1.552,
+      "vs_base": 0.041,
+      "p_better": 0.611
+     }
+    },
+    "v2": {
+     "nights": 41,
+     "1": {
+      "roi": 0.229,
+      "vs_base": -0.044,
+      "p_better": 0.254
+     },
+     "5": {
+      "roi": 0.617,
+      "vs_base": -0.406,
+      "p_better": 0.237
+     },
+     "20": {
+      "roi": 1.017,
+      "vs_base": 0.294,
+      "p_better": 0.798
+     }
+    },
+    "base": {
+     "nights": 53,
+     "1": {
+      "roi": 0.325,
+      "vs_base": 0.0,
+      "p_better": 0.0
+     },
+     "5": {
+      "roi": 1.57,
       "vs_base": 0.0,
       "p_better": 0.0
      },
      "20": {
-      "roi": 0.618,
+      "roi": 1.473,
       "vs_base": 0.0,
       "p_better": 0.0
      }

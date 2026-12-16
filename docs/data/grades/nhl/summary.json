@@ -1,48 +1,48 @@
 {
  "sport": "nhl",
- "nights": 25,
- "props_nights": 24,
- "props_players": 3795,
- "props_weight": 0.517,
- "mae_model": 5.242,
- "mae_props": 5.359,
- "mae_final": 5.33,
- "pool_avg": 90.972,
+ "nights": 26,
+ "props_nights": 25,
+ "props_players": 4084,
+ "props_weight": 0.541,
+ "mae_model": 5.235,
+ "mae_props": 5.346,
+ "mae_final": 5.319,
+ "pool_avg": 90.3,
  "card": {
   "nights": 7,
-  "from": "2026-12-08",
-  "to": "2026-12-14",
-  "players": 1679,
-  "mae_ours": 4.84,
-  "mae_season_avg": 5.04,
-  "better_pct": 4.0,
-  "chalk_n": 25,
-  "chalk_bias": -2.53,
+  "from": "2026-12-09",
+  "to": "2026-12-15",
+  "players": 1704,
+  "mae_ours": 4.65,
+  "mae_season_avg": 4.81,
+  "better_pct": 3.3,
+  "chalk_n": 24,
+  "chalk_bias": -3.05,
   "late_scratches": 0,
   "worst": [
    [
-    "Dylan Larkin",
-    10.6,
-    27.5
+    "Jordan Eberle",
+    7.2,
+    34.3
    ],
    [
-    "Dmitri Simashev",
-    6.6,
-    21.3
+    "Matty Beniers",
+    8.3,
+    33.0
    ],
    [
-    "Uvis Balinskis",
-    3.7,
-    15.6
+    "Ryan Hartman",
+    7.5,
+    30.5
    ]
   ]
  },
- "updated": "2026-12-15T17:20+00:00",
+ "updated": "2026-12-16T07:04+00:00",
  "ceiling": {
-  "n": 2880,
+  "n": 3147,
   "target": 0.030000000000000027,
-  "model_rate": 0.0281,
-  "props_rate": 0.0128,
+  "model_rate": 0.0283,
+  "props_rate": 0.0127,
   "best_w": 0.0,
   "applied": true
  }

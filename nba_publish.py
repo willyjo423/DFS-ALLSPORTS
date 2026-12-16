@@ -505,7 +505,10 @@ def main(argv=None) -> int:
     payloads = []
     for r in sl.itertuples():
         when = pd.Timestamp(r.starts).tz_convert(EASTERN).strftime("%-I:%M%p").lower()
-        label = f"{when}{' ' + r.suffix if r.suffix else ''} · {r.contests} contests"
+        # Fallback slates (RotoWire / your export: contests >= 10000) carry
+        # no contest count, only a ranking number.
+        count = f" · {r.contests} contests" if r.contests < 10_000 else ""
+        label = f"{when}{' ' + r.suffix if r.suffix else ''}{count}"
         try:
             pay = build_slate(int(r.draft_group), r.starts, label, hist, p, inj,
                               lines, day, feats, lineups, props, rates)

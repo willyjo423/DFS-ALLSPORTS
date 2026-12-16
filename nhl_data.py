@@ -663,7 +663,17 @@ def uploaded_boards(sport: str) -> list[dict]:
 
 def published_slates(sport: str, game_type) -> pd.DataFrame:
     rows = []
+    try:
+        import rotowire
+        for r in rotowire.slates(sport):
+            rows.append({"draft_group": r["draft_group"], "game_type": game_type, "starts": r["starts"],
+                         "suffix": "" if r["name"] in ("All", "Main") else r["name"], "example": "",
+                         "contests": 20_000 + 100 * r["games"] + (50 if r["default"] else 0)})
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("RotoWire slate list unavailable too (%s)", str(exc)[:80])
     for u in uploaded_boards(sport):
+        if any(r["draft_group"] == u["draft_group"] for r in rows):
+            continue
         rows.append({"draft_group": u["draft_group"], "game_type": game_type, "starts": u["locks"],
                      "suffix": "", "example": "", "contests": 10_000 + len(u["board"])})
         log.warning("DraftKings refused - %s: draft group %s from your salary export (%d players, "
@@ -696,6 +706,13 @@ def published_board(draft_group: int) -> pd.DataFrame | None:
                 log.warning("draft group %s: DraftKings refused - using your salary export %s "
                             "(%d players)", draft_group, u["file"], len(u["board"]))
                 return u["board"]
+    try:
+        import rotowire
+        b = rotowire.board(draft_group)
+        if b is not None and not b.empty:
+            return b
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("draft group %s: RotoWire unavailable too (%s)", draft_group, str(exc)[:80])
     for f in PUBLISHED.glob(f"*_dk_classic_{int(draft_group)}.json"):
         try:
             d = json.loads(f.read_text())

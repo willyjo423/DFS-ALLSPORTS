@@ -8,6 +8,11 @@ name: Publish NHL page
 # the cache has gone missing and it is re-downloading a thousand careers.
 
 on:
+  # A DraftKings salary export committed to data/salaries/nhl/ builds at once
+  # (DraftKings refuses GitHub's runners at times; nhl_data.UPLOADS).
+  push:
+    branches: [main]
+    paths: ["data/salaries/nhl/**"]
   schedule:
     # Hockey is an evening sport and lines go up at the morning skate. 22:00
     # UTC is 6pm Eastern - about an hour before a 7pm puck drop, which is when

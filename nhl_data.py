@@ -608,14 +608,74 @@ def _attach_salary_csv_ids(out: pd.DataFrame, draft_group: int) -> pd.DataFrame:
 PUBLISHED = Path(__file__).resolve().parent / "docs" / "data"
 
 
+# DraftKings salary files exported by hand (a contest's "Export to CSV" ->
+# DKSalaries.csv), committed to data/salaries/<sport>/. Used only when
+# DraftKings refuses the runner: the export carries every player, salary,
+# position, game and upload ID the board needs. Name it DKSalaries_<draft
+# group>.csv to keep DraftKings' own draft group; otherwise one is made up
+# from the file (9xxxxxxxx, never a real one).
+UPLOADS = Path(__file__).resolve().parent / "data" / "salaries"
+_GAME = re.compile(r"^(\w+)@(\w+)\s+(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2}\s*[AP]M)")
+
+
+def uploaded_boards(sport: str) -> list[dict]:
+    """[{draft_group, locks, board}] for every classic DKSalaries file of this
+    sport. Showdown files (CPT rows) are left to showdown_publish."""
+    import zlib
+    out = []
+    for f in sorted((UPLOADS / sport).glob("*.csv")):
+        try:
+            raw = f.read_bytes()
+            df = pd.read_csv(io.BytesIO(raw), dtype=str)
+        except Exception as exc:                               # noqa: BLE001
+            log.warning("%s: unreadable (%s)", f.name, exc)
+            continue
+        need = {"Name", "ID", "Position", "Salary", "TeamAbbrev", "Game Info"}
+        if not need <= set(df.columns):
+            log.warning("%s: not a DKSalaries export (columns %s)", f.name, sorted(df.columns)[:8])
+            continue
+        if df.get("Roster Position", pd.Series(dtype=str)).astype(str).str.upper().str.strip().eq("CPT").any():
+            continue
+        g = df["Game Info"].astype(str).str.extract(_GAME)
+        when = pd.to_datetime(g[2] + " " + g[3].str.replace(" ", ""), format="%m/%d/%Y %I:%M%p", errors="coerce")
+        when = when.dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+        team = df["TeamAbbrev"].astype(str).str.upper().str.strip()
+        away, home = g[0].str.upper(), g[1].str.upper()
+        opp = away.where(team == home, home)
+        m = re.search(r"(\d{6,9})", f.stem)
+        dg = int(m.group(1)) if m else 900_000_000 + zlib.crc32(raw) % 99_999_999
+        board = pd.DataFrame({
+            "dk_player_id": df["ID"].astype(str).str.strip(), "dk_draftable_id": df["ID"].astype(str).str.strip(),
+            "name": df["Name"].astype(str).str.strip(),
+            "salary": pd.to_numeric(df["Salary"], errors="coerce"),
+            "position": df["Position"].astype(str).str.upper().str.strip().replace({"D/ST": "DST", "DEF": "DST"}),
+            "team": team, "opponent": opp.fillna(""),
+            "dk_ppg": pd.to_numeric(df.get("AvgPointsPerGame"), errors="coerce"),
+            "disabled": False, "dk_status": ""}).dropna(subset=["salary"])
+        board["norm"] = board["name"].map(normalise)
+        if board.empty or when.isna().all():
+            log.warning("%s: no players or no game times", f.name)
+            continue
+        out.append({"draft_group": dg, "locks": when.min(), "board": board.reset_index(drop=True),
+                    "games": int(g[0].nunique()), "file": f.name})
+    return out
+
+
 def published_slates(sport: str, game_type) -> pd.DataFrame:
     rows = []
+    for u in uploaded_boards(sport):
+        rows.append({"draft_group": u["draft_group"], "game_type": game_type, "starts": u["locks"],
+                     "suffix": "", "example": "", "contests": 10_000 + len(u["board"])})
+        log.warning("DraftKings refused - %s: draft group %s from your salary export (%d players, "
+                    "%d games)", u["file"], u["draft_group"], len(u["board"]), u["games"])
     for f in PUBLISHED.glob(f"{sport}_dk_classic_*.json"):
         try:
             d = json.loads(f.read_text())
         except Exception:                                      # noqa: BLE001
             continue
         if not d.get("locks") or not d.get("draft_group"):
+            continue
+        if any(r["draft_group"] == int(d["draft_group"]) for r in rows):
             continue
         rows.append({"draft_group": int(d["draft_group"]), "game_type": game_type,
                      "starts": pd.Timestamp(d["locks"]).tz_convert("UTC"),
@@ -630,6 +690,12 @@ def published_slates(sport: str, game_type) -> pd.DataFrame:
 
 
 def published_board(draft_group: int) -> pd.DataFrame | None:
+    for sport in ("nba", "nhl", "nfl", "cfb", "mlb"):
+        for u in uploaded_boards(sport) if (UPLOADS / sport).exists() else ():
+            if u["draft_group"] == int(draft_group):
+                log.warning("draft group %s: DraftKings refused - using your salary export %s "
+                            "(%d players)", draft_group, u["file"], len(u["board"]))
+                return u["board"]
     for f in PUBLISHED.glob(f"*_dk_classic_{int(draft_group)}.json"):
         try:
             d = json.loads(f.read_text())

@@ -10,9 +10,12 @@ archives showdown boards that have locked; a --soon run only rewrites.
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import logging
+import re
 import time
+import zlib
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -63,21 +66,62 @@ def main(argv=None) -> int:
     ap.add_argument("--sport", choices=("nba", "nfl"), required=True)
     ap.add_argument("--soon", type=int)
     a = ap.parse_args(argv)
-    try:
-        sl = _slates(a.sport)
-    except Exception as exc:                                   # noqa: BLE001
-        log.warning("no DraftKings slate list (%s)", str(exc)[:80])
-        return 0
-    if a.soon:
-        sl = sl[sl["starts"] <= pd.Timestamp.now(tz="UTC") + pd.Timedelta(minutes=a.soon)]
     classic, qs = _classic_players(a.sport)
     if not classic:
         log.warning("no %s classic board to project from; no showdowns", a.sport)
         return 0
+    keep, games = set(), set()
+    horizon = pd.Timestamp.now(tz="UTC") + pd.Timedelta(minutes=a.soon or 10 ** 6)
+
+    def build(dg, sd, starts, suffix=""):
+        game = sd["game"].iloc[0]
+        if game in games:
+            return                         # one board per game: the busiest, listed first
+        players, hit = SD.attach_projections(sd, classic)
+        if hit < MIN_MATCH * len(players):
+            log.warning("showdown %s %s: only %d of %d players on a classic board - skipped",
+                        dg, game, hit, len(players))
+            return
+        t = pd.Timestamp(starts).tz_convert(ET)
+        label = f"Showdown · {game} · {t.strftime('%a %-I:%M%p').lower()}" + (f" · {suffix}" if suffix else "")
+        pay = SD.payload(a.sport, dg, starts, label, players, qs)
+        if not pay:
+            return
+        name = f"{a.sport}_dk_showdown_{dg}.json"
+        (DATA / name).write_text(json.dumps(pay, indent=1, allow_nan=False))
+        keep.add(name)
+        games.add(game)
+        log.info("showdown %s %s: %d players, %d lineups, best proj %.1f", dg, game,
+                 len(players), len(pay["lineups"]), pay["lineups"][0]["proj"])
+
+    # Showdown salary exports committed to data/salaries/<sport>/ (see
+    # nhl_data.UPLOADS) come first: they need nothing from DraftKings.
+    for f in sorted((ND.UPLOADS / a.sport).glob("*.csv")):
+        raw = f.read_bytes()
+        try:
+            sd = SD.parse_salaries(raw)
+        except Exception:                                      # noqa: BLE001
+            continue                                           # a classic export
+        info = pd.read_csv(io.BytesIO(raw), dtype=str)["Game Info"].astype(str).str.extract(ND._GAME)
+        starts = pd.to_datetime(info[2] + " " + info[3].str.replace(" ", ""), format="%m/%d/%Y %I:%M%p",
+                                errors="coerce").min()
+        if pd.isna(starts):
+            continue
+        starts = starts.tz_localize("America/New_York").tz_convert("UTC")
+        if not (pd.Timestamp.now(tz="UTC") < starts <= horizon):
+            continue
+        m = re.search(r"(\d{6,9})", f.stem)
+        build(int(m.group(1)) if m else 900_000_000 + zlib.crc32(raw) % 99_999_999, sd, starts)
+    try:
+        sl = _slates(a.sport)
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("no DraftKings slate list (%s)", str(exc)[:80])
+        sl = pd.DataFrame(columns=["draft_group", "starts", "suffix", "contests"])
+    sl = sl[sl["starts"] <= horizon]
     # DraftKings rate-limits by IP (403s), so this run asks for few files:
     # the busiest candidate per start time, at most MAX_FETCH, spaced out.
     sl = sl[sl["contests"] >= MIN_CONTESTS].drop_duplicates(["starts", "suffix"])
-    keep, games, fetched = set(), set(), 0
+    fetched = 0
     for r in sl.itertuples():
         if len(keep) >= MAX_BOARDS or fetched >= MAX_FETCH:
             break
@@ -94,25 +138,7 @@ def main(argv=None) -> int:
                 break
             log.info("draft group %s: not a showdown board (%s)", dg, str(exc)[:70])
             continue
-        game = sd["game"].iloc[0]
-        if game in games:
-            continue                       # one board per game: the busiest, listed first
-        players, hit = SD.attach_projections(sd, classic)
-        if hit < MIN_MATCH * len(players):
-            log.warning("showdown %s %s: only %d of %d players on a classic board - skipped",
-                        dg, game, hit, len(players))
-            continue
-        t = pd.Timestamp(r.starts).tz_convert(ET)
-        label = f"Showdown · {game} · {t.strftime('%a %-I:%M%p').lower()}" + (f" · {r.suffix}" if r.suffix else "")
-        pay = SD.payload(a.sport, dg, r.starts, label, players, qs)
-        if not pay:
-            continue
-        name = f"{a.sport}_dk_showdown_{dg}.json"
-        (DATA / name).write_text(json.dumps(pay, indent=1, allow_nan=False))
-        keep.add(name)
-        games.add(game)
-        log.info("showdown %s %s: %d players, %d lineups, best proj %.1f", dg, game,
-                 len(players), len(pay["lineups"]), pay["lineups"][0]["proj"])
+        build(dg, sd, r.starts, r.suffix)
     if not a.soon:
         now = datetime.now().astimezone()
         for old in DATA.glob(f"{a.sport}_dk_showdown_*.json"):

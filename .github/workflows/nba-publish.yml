@@ -5,6 +5,11 @@ name: NBA publish
 # 4:30pm to the 7pm lock, plus late-slate runs. Times are UTC (EST = UTC-5).
 
 on:
+  # A DraftKings salary export committed to data/salaries/nba/ builds at once
+  # (DraftKings refuses GitHub's runners at times; nhl_data.UPLOADS).
+  push:
+    branches: [main]
+    paths: ["data/salaries/nba/**"]
   workflow_dispatch:
     inputs:
       draft_group:

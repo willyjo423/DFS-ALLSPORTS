@@ -8,6 +8,11 @@ name: NFL publish
 # the Actions tab for Saturday or holiday slates.
 
 on:
+  # A DraftKings salary export committed to data/salaries/nfl/ builds at once
+  # (DraftKings refuses GitHub's runners at times; nhl_data.UPLOADS).
+  push:
+    branches: [main]
+    paths: ["data/salaries/nfl/**"]
   workflow_dispatch:
     inputs:
       draft_group:

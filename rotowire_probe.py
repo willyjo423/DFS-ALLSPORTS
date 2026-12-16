@@ -44,6 +44,17 @@ def main(argv: list[str]) -> int:
     for k in ("salary", "slateID", "slate_id", "dkID", "dk_id", "draftableId", "siteID", "rwID"):
         i = html.find(k)
         print(f"\nfirst '{k}':", re.sub(r"\s+", " ", html[max(0, i - 150):i + 250]) if i >= 0 else "none")
+    # Third pass: the optimizer's own script, where its data URLs live.
+    core = re.search(r"src=[\"'](/daily/[^\"']*optimizer-core\.js[^\"']*)", html)
+    if core:
+        time.sleep(2)
+        js = requests.get("https://www.rotowire.com" + core.group(1), headers=UA, timeout=30).text
+        print("\noptimizer-core.js", len(js), "chars; urls in it:")
+        for u in sorted(set(re.findall(r"[\"'`]([^\"'`\s]*(?:\.php|/api/|json)[^\"'`\s]*)[\"'`]", js)))[:40]:
+            print(" ", u)
+        for k in ("slateID", "siteID", "salary", "fetch(", "ajax(", "playerID", "dk", "Draftable", "export"):
+            for m in list(re.finditer(re.escape(k), js))[:2]:
+                print(f"  [{k}]", re.sub(r"\s+", " ", js[max(0, m.start() - 120):m.start() + 200]))
     eps = sorted(set(re.findall(r"[\"']([^\"']*?/daily/tables/[^\"']+)[\"']", html)))
     for ep in eps[:3]:
         u = ep if ep.startswith("http") else "https://www.rotowire.com" + ("" if ep.startswith("/") else "/") + ep

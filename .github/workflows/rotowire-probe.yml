@@ -1,0 +1,22 @@
+name: RotoWire probe
+
+# What RotoWire's free optimizer page carries for DraftKings slates
+# (rotowire_probe.py). A few requests; builds nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sport:
+        default: "nba"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python rotowire_probe.py "${{ inputs.sport }}"

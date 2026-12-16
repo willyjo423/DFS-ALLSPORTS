@@ -82,12 +82,14 @@ def night(sport: str, dg: str, day: str, sims: int) -> dict:
     r = B.score_night(sport, p, inner, act)
     if r is None:
         raise SystemExit(f"{sport} {dg}: too few players matched")
-    lines = {k: round(v, 1) for k, v in r["lines"].items()}
-    pts = np.array([x["actual"] for x in r["dump"]])
-    L = b["lineups"]
+    lines = r["lines"]
+    pp = np.array([(B.G.match(sport, pl, act) or {"dk": 0.0})["dk"] for pl in b["players"]])
+    L = b["lineups"]                          # the published pool, as the page showed it
+    pts = np.array([pp[x["p"]].sum() for x in L])
     names = lambda j: [b["players"][i]["name"] for i in L[j]["p"]]
     best = int(pts.argmax())
-    res = {"sport": sport, "draft_group": dg, "slate": b.get("label"), "lines": lines,
+    res = {"sport": sport, "draft_group": dg, "slate": b.get("label"),
+           "lines": {k: round(v, 1) for k, v in lines.items()},
            "pool": len(L), "pool_best": round(float(pts[best]), 1), "pool_best_lineup": names(best),
            "pool_beat_win": int((pts >= lines["win"]).sum()), "pool_top1": int((pts >= lines["top1"]).sum()),
            "picks": {}}

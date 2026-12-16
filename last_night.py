@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "docs" / "data"
 OUT = DATA / "lastnight"
 # (entries, exposure cap, sort) - keep in step with CONTESTS in docs/index.html
-PICKS = {"nhl": ((1, 1.0, "lev"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
-         "nba": ((1, 1.0, "lev"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
+PICKS = {"nhl": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
+         "nba": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
 OLD = {"nhl": ((1, 1.0, "blend"), (3, 0.67, "blend"), (20, 0.40, "blend"), (150, 0.30, "blend")),
        "nba": ((1, 1.0, "top1"), (3, 0.67, "blend"), (20, 0.40, "port"), (150, 0.30, "port"))}
 
@@ -104,7 +104,7 @@ def night(sport: str, dg: str, day: str, sims: int) -> dict:
     for key, rules in (("picks", PICKS[sport]), ("old_picks", OLD[sport])):
         for n, expo, how in rules:
             o = _order(sport, L, how)
-            if sport == "nhl":
+            if sport == "nhl" and how != "cash":
                 o = [j for j in o if _stacked(b, L[j])] + [j for j in o if not _stacked(b, L[j])]
             J = _pick(L, o, n, expo)
             a = pts[J]

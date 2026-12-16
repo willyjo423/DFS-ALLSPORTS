@@ -204,7 +204,14 @@ const CONTESTS = {
   //   3-max    NHL 3.77 vs 1.89 | NBA 9.72 vs 6.94 | NFL 3.21 vs 2.56
   //   SE       NHL 5.66 vs 3.77 | NBA 16.7 vs 12.5; NFL stays on Top 1% (5.77 vs 3.85)
   // MLB has no graded nights and keeps its old orders.
-  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "lev"}},
+  // SE (12-16, corrected): ONE lineup is best taken from the cash order (most
+  // often top-half in the sim). Replayed one lineup per slate: avg finish
+  // percentile / cash rate / top-1% rate, cash order vs lev:
+  //   NHL 71.0 / 74% / 9.4% vs 70.1 / 70% / 5.7%   (53 slates)
+  //   NBA 78.3 / 83% / 12.5% vs 63.5 / 67% / 16.7% (24); 2017-21: 63.2 / 66% / 4.1% vs 63.2 / 63% / 3.6% (580)
+  //   CFB 57.2 / 50% / 5.3% vs 46.4 / 40% / 2.6%   (38)
+  // NFL keeps Top 1% (5.8% top-1% vs 1.9% for the cash order, 52 slates).
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "cash"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -524,7 +531,7 @@ function build() {
   // 1/3/20/150 entries vs 8.40 / 3.66 / 3.15 / 2.47 without it; a top-1%
   // lineup in the 150 on 85% of slates vs 77%. 2-stacks reached the top 1%
   // 1.1% of the time, 4-stacks 3.5%.
-  if (SLATE.sport === "nhl" && MODE !== "cash") {
+  if (SLATE.sport === "nhl" && MODE !== "cash" && how !== "cash") {
     const weak = L => { const c = {}; L.p.forEach(i => { const p = SLATE.players[i]; if (p.pos !== "G") c[p.team] = (c[p.team] || 0) + 1; });
       const v = Object.values(c).sort((x, y) => y - x); return (v[0] || 0) < 3 || (v[1] || 0) < 2 ? 1 : 0; };
     pool.sort((a, b) => weak(a) - weak(b));

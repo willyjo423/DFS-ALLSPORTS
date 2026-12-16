@@ -196,7 +196,15 @@ const CONTESTS = {
   // nhl.json, pick_rules.py) it was best overall at 1/3/20/150 entries
   // (payout index 8.40 / 3.66 / 3.15 / 2.47) and best or tied in both halves
   // of the season; Top 1% (SE) scored 0.93 and port (20/150) 2.08 / 1.82.
-  se:   {n: 1, expo: 100, tier: "mid", sort: {nhl: "blend", _: "top1"}},
+  // 12-16: "lev" = ceiling rank + Top 10% rank + half the Top 1% rank, minus
+  // ownership rank (pick_rules-style replay of every backtest dump, top-1%
+  // finishes per entry, held in both halves of each season):
+  //   150-max  NHL 3.56% vs 3.19 live | NBA 6.59 vs 4.71 | NFL 2.85 vs 2.82 | CFB 2.02 vs 1.82
+  //   20-max   NHL 4.36 vs 3.60 | NFL 3.75 vs 3.85 (payout 2.92 vs 2.77); NBA/CFB stay on port
+  //   3-max    NHL 3.77 vs 1.89 | NBA 9.72 vs 6.94 | NFL 3.21 vs 2.56
+  //   SE       NHL 5.66 vs 3.77 | NBA 16.7 vs 12.5; NFL stays on Top 1% (5.77 vs 3.85)
+  // MLB has no graded nights and keeps its old orders.
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "lev"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -204,12 +212,15 @@ const CONTESTS = {
   // real DK salaries/scores, nfl_hist_backtest.py) scored it 4.06 vs 1.46 for
   // the blend. 150-max stays on port: its 150 held a lineup beating the winner
   // on 56% of slates (Top 1%: 50%) and a top-1% lineup on 88% (81%).
-  m3:   {n: 3, expo: 67, tier: "small", sort: {nfl: "top1", _: "blend"}},
-  m20:  {n: 20, expo: 40, tier: "mid", sort: {nhl: "blend", _: "port"}},
-  m150: {n: 150, expo: 30, tier: "large", sort: {nhl: "blend", _: "port"}},
+  m3:   {n: 3, expo: 67, tier: "small", sort: {mlb: "blend", _: "lev"}},
+  m20:  {n: 20, expo: 40, tier: "mid", sort: {nhl: "lev", nfl: "lev", _: "port"}},
+  m150: {n: 150, expo: 30, tier: "large", sort: {mlb: "port", _: "lev"}},
 };
+// Showdown boards have no graded nights (and no Top 10%): they keep the old orders.
+const SD_SORT = {se: "top1", m3: "blend", m20: "port", m150: "port"};
 const contestSort = () => { const s = CONTESTS[MODE].sort;
-  return typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port"); };
+  const how = typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port");
+  return how === "lev" && SLATE && SLATE.kind === "showdown" ? SD_SORT[MODE] : how; };
 
 // ------------------------------------------------------------ loading
 async function boot() {
@@ -491,6 +502,11 @@ function build() {
   const rank = f => { const m = new Map(), s = pool.slice().sort((a, b) => (f(b) ?? 0) - (f(a) ?? 0));
     s.forEach((L, k) => m.set(L, k / Math.max(1, s.length - 1))); return m; };
   const rkC = how === "blend" ? rank(L => L.cash) : null, rkT = how === "blend" ? rank(L => L.top1) : null;
+  let lev = null;
+  if (how === "lev") {
+    const rC = rank(L => L.ceil), r10 = rank(L => L.top10), r1 = rank(L => L.top1), rO = rank(L => L.own);
+    lev = new Map(pool.map(L => [L, rC.get(L) + r10.get(L) + 0.5 * r1.get(L) - rO.get(L)]));
+  }
   const roi = L => ((L.roit || {})[tier] ?? L.roi ?? -1e9);
   const scen = L => String(L.src || "").startsWith("scenario") ? 1 : 0;
   pool.sort(how === "cash" ? (a, b) => (b.cash ?? 0) - (a.cash ?? 0) || b.proj - a.proj
@@ -498,6 +514,7 @@ function build() {
     // Top 1%, among lineups projecting 90%+ of the slate's best: NBA/NHL picks
     // are always there already (45 nights, no change); the NFL sim once picked
     // a 5-man stack at 85% (12-13 afternoon: 111.5 vs 131.6).
+    : how === "lev" ? (a, b) => lev.get(a) - lev.get(b) || b.proj - a.proj
     : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));

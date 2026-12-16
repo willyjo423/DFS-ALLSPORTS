@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "docs" / "data"
 OUT = DATA / "lastnight"
 # (entries, exposure cap, sort) - keep in step with CONTESTS in docs/index.html
-PICKS = {"nhl": ((1, 1.0, "blend"), (3, 0.67, "blend"), (20, 0.40, "blend"), (150, 0.30, "blend")),
-         "nba": ((1, 1.0, "top1"), (3, 0.67, "blend"), (20, 0.40, "port"), (150, 0.30, "port"))}
+PICKS = {"nhl": ((1, 1.0, "lev"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
+         "nba": ((1, 1.0, "lev"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
+OLD = {"nhl": ((1, 1.0, "blend"), (3, 0.67, "blend"), (20, 0.40, "blend"), (150, 0.30, "blend")),
+       "nba": ((1, 1.0, "top1"), (3, 0.67, "blend"), (20, 0.40, "port"), (150, 0.30, "port"))}
 
 
 def _board(sport: str, dg: str) -> dict:
@@ -38,7 +40,13 @@ def _board(sport: str, dg: str) -> dict:
 def _order(sport: str, L: list[dict], how: str) -> list[int]:
     n = len(L)
     rank = lambda k: {j: r for r, j in enumerate(sorted(range(n), key=lambda j: -L[j].get(k, 0)))}
-    if how == "blend":
+    if how == "lev":
+        def r(k):
+            m = rank(k)
+            return np.array([m[j] for j in range(n)]) / max(n - 1, 1)
+        sc = r("ceil") + r("top10") + 0.5 * r("top1") - r("own")             # 0 = best rank
+        o = sorted(range(n), key=lambda j: (sc[j], -L[j]["proj"]))
+    elif how == "blend":
         c, t = rank("cash"), rank("top1")
         o = sorted(range(n), key=lambda j: (2 * c[j] + t[j], -L[j]["proj"]))
     elif how == "port":
@@ -92,14 +100,15 @@ def night(sport: str, dg: str, day: str, sims: int) -> dict:
            "lines": {k: round(v, 1) for k, v in lines.items()},
            "pool": len(L), "pool_best": round(float(pts[best]), 1), "pool_best_lineup": names(best),
            "pool_beat_win": int((pts >= lines["win"]).sum()), "pool_top1": int((pts >= lines["top1"]).sum()),
-           "picks": {}}
-    for n, expo, how in PICKS[sport]:
-        o = _order(sport, L, how)
-        if sport == "nhl":
-            o = [j for j in o if _stacked(b, L[j])] + [j for j in o if not _stacked(b, L[j])]
-        J = _pick(L, o, n, expo)
-        a = pts[J]
-        res["picks"][n] = {"best": round(float(a.max()), 1), "cash": int((a >= lines["cash"]).sum()),
+           "picks": {}, "old_picks": {}}
+    for key, rules in (("picks", PICKS[sport]), ("old_picks", OLD[sport])):
+        for n, expo, how in rules:
+            o = _order(sport, L, how)
+            if sport == "nhl":
+                o = [j for j in o if _stacked(b, L[j])] + [j for j in o if not _stacked(b, L[j])]
+            J = _pick(L, o, n, expo)
+            a = pts[J]
+            res[key][n] = {"best": round(float(a.max()), 1), "cash": int((a >= lines["cash"]).sum()),
                            "top10": int((a >= lines["top10"]).sum()), "top1": int((a >= lines["top1"]).sum()),
                            "win": int((a >= lines["win"]).sum()), "best_lineup": names(J[int(a.argmax())])}
     return res
@@ -122,6 +131,8 @@ def main(argv=None) -> int:
         print(f"pool of {r['pool']}: best {r['pool_best']} | {r['pool_beat_win']} at/above the win line, "
               f"{r['pool_top1']} in the top 1%")
         print("  best: " + ", ".join(r["pool_best_lineup"]))
+        for n, v in r["old_picks"].items():
+            print(f"{n:>3} entries, old order: best {v['best']} | cash {v['cash']} top10 {v['top10']} top1 {v['top1']} win {v['win']}")
         for n, v in r["picks"].items():
             print(f"{n:>3} entries: best {v['best']} | cash {v['cash']} top10 {v['top10']} top1 {v['top1']} win {v['win']}")
     OUT.mkdir(parents=True, exist_ok=True)

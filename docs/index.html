@@ -112,7 +112,7 @@ details summary{cursor:pointer;font-weight:650}
     <div class="row" style="margin-left:auto">
       <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
       <button class="btn ghost" id="copy" disabled>Copy</button>
-      <button class="btn ghost" id="lsbtn" title="After lock: upload the DKEntries.csv you downloaded from DraftKings (My Contests → Edit Entries → Download). Players whose games have started stay; every open slot is re-optimized.">Late swap…</button>
+      <button class="btn ghost" id="lsbtn" title="Before lock (after Build): fills the entries in your DKEntries.csv with the built lineups. After lock: upload the DKEntries.csv you downloaded from DraftKings (My Contests → Edit Entries → Download). Players whose games have started stay; every open slot is re-optimized.">Late swap…</button>
       <input type="file" id="lsfile" accept=".csv,text/csv" class="hide">
       <button class="btn ghost hide" id="lsout">Download late-swap CSV</button>
     </div>
@@ -738,12 +738,27 @@ function lateSwap(text) {
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
   const out = [], res = [];
   let entries = 0, changed = 0, swaps = 0, unknown = 0, failed = 0;
+  // Before lock (no game on the slate has started) with a fresh build on the
+  // page: entries are placeholders, so each one is replaced outright by the
+  // next built lineup, in pick order. This is the "reserve 150, fill at the
+  // last minute" flow. After lock it is a normal late swap.
+  const pool = !P.some(p => lsStarted(p, now)) && PICKED.length && PICKED.every(L => !("edited" in L)) ? PICKED.slice() : [];
+  let filled = 0;
   for (const line of lines.slice(1)) {
     const c = csvSplit(line);
     if (!/^\d+$/.test((c[0] || "").trim())) continue;        // the player list to the right is not an entry
     entries++;
     const cells = c.slice(s0, s0 + nS);
     const ids = cells.map(x => { const m = /\((\d+)\)/.exec(x || ""); return m && byId.has(m[1]) ? byId.get(m[1]) : null; });
+    if (filled < pool.length) {
+      const L = pool[filled++], best = slotOrder(L).map(([, i]) => i);
+      const diff = best.filter((i, k) => i !== ids[k]).length;
+      if (diff) changed++;
+      swaps += diff;
+      out.push({c, cells: best.map(i => `${P[i].name} (${P[i].did})`)});
+      res.push(Object.assign({}, L, {edited: diff > 0}));
+      continue;
+    }
     const fixed = ids.map((i, k) => {
       if (i == null) { if ((cells[k] || "").trim()) unknown++; return (cells[k] || "").trim() ? -1 : null; }
       return lsStarted(P[i], now) ? i : null;
@@ -782,7 +797,9 @@ function lateSwap(text) {
   $("csv").disabled = true; $("copy").disabled = !PICKED.length;
   $("nlu").textContent = PICKED.length ? `(${PICKED.length})` : "";
   const started = P.filter(p => lsStarted(p, now)).length;
-  $("buildinfo").innerHTML = `Late swap: ${entries} entr${entries === 1 ? "y" : "ies"}, ${changed} changed (${swaps} player swaps). ` +
+  const fillNote = pool.length ? `Before lock: ${Math.min(filled, entries)} entr${filled === 1 ? "y" : "ies"} filled with the built lineups in pick order` +
+    (entries > pool.length ? ` - <span class="warn">only ${pool.length} built for ${entries} entries; the other ${entries - pool.length} were re-optimized from what they hold. Build ${entries} and upload again.</span>` : ".") + " " : "";
+  $("buildinfo").innerHTML = fillNote + `Late swap: ${entries} entr${entries === 1 ? "y" : "ies"}, ${changed} changed (${swaps} player swaps). ` +
     `${started} players' games have started and stay put.` +
     (unknown ? ` <span class="warn">${unknown} player(s) in the file are not on this board, so their entries were left as they are - check you uploaded this slate's file.</span>` : "") +
     (failed ? ` <span class="warn">${failed} entr${failed === 1 ? "y" : "ies"} had no legal swap and were left as they are.</span>` : "") +

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T16:20:01+00:00",
+ "updated_at": "2026-12-18T20:20:14+00:00",
  "slates": [
   {
    "sport": "cfb",
@@ -45,25 +45,57 @@
    "sport": "nfl",
    "site": "dk",
    "kind": "classic",
-   "label": "Sun-Mon \u00b7 sun 1pm \u00b7 13 games",
-   "file": "data/nfl_dk_classic_158281.json",
+   "label": "Main \u00b7 sun 1pm \u00b7 11 games",
+   "file": "data/nfl_dk_classic_157983.json",
    "locks": "2026-12-20T18:00:00+00:00"
   },
   {
    "sport": "nfl",
    "site": "dk",
    "kind": "classic",
-   "label": "Sat-Sun \u00b7 sat 5pm \u00b7 14 games",
-   "file": "data/nfl_dk_classic_158323.json",
-   "locks": "2026-12-19T22:00:00+00:00"
+   "label": "Early Only \u00b7 sun 1pm \u00b7 8 games",
+   "file": "data/nfl_dk_classic_158280.json",
+   "locks": "2026-12-20T18:00:00+00:00"
   },
   {
    "sport": "nfl",
    "site": "dk",
    "kind": "classic",
-   "label": "Sat-Sun \u00b7 sat 8:20pm \u00b7 13 games",
-   "file": "data/nfl_dk_classic_158357.json",
+   "label": "Sat \u00b7 sat 5pm \u00b7 2 games",
+   "file": "data/nfl_dk_classic_158320.json",
+   "locks": "2026-12-19T22:00:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "showdown",
+   "label": "Showdown \u00b7 BAL@DAL \u00b7 fri 4:00pm \u00b7 (Madden Stream BAL @ DAL)",
+   "file": "data/nfl_dk_showdown_158205.json",
+   "locks": "2026-12-18T21:00:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "showdown",
+   "label": "Showdown \u00b7 SEA@PHI \u00b7 sat 5:00pm \u00b7 (SEA @ PHI)",
+   "file": "data/nfl_dk_showdown_158287.json",
+   "locks": "2026-12-19T22:00:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "showdown",
+   "label": "Showdown \u00b7 CHI@BUF \u00b7 sat 8:20pm \u00b7 (CHI @ BUF)",
+   "file": "data/nfl_dk_showdown_158288.json",
    "locks": "2026-12-20T01:20:00+00:00"
+  },
+  {
+   "sport": "nfl",
+   "site": "dk",
+   "kind": "showdown",
+   "label": "Showdown \u00b7 CIN@CAR \u00b7 sun 1:00pm \u00b7 (CIN @ CAR)",
+   "file": "data/nfl_dk_showdown_158293.json",
+   "locks": "2026-12-20T18:00:00+00:00"
   },
   {
    "sport": "nhl",

@@ -85,7 +85,19 @@ def night(sport: str, dg: str, day: str, sims: int) -> dict:
     act = B.actuals(sport, day)
     if not act:
         raise SystemExit(f"no box scores for {sport} {day}")
-    p = B.rebuild(sport, copy.deepcopy(b), sims)       # keeps the published pool; sims the field
+    bb = copy.deepcopy(b)
+    if sport == "nhl" and max(x.get("own") or 0 for x in bb["players"]) < 0.08:
+        # Flat ownership (the 12-17 RotoWire boards had no season averages):
+        # re-estimate it so the simulated field looks like a real one.
+        import nhl_news
+        from engine import ownership as OWN
+        OWN.use_fit("nhl")
+        nhl_news.reown(bb)
+        if len({x.get("team") for x in bb["players"]}) >= 8:
+            OWN.salary_tilt(bb)
+    p = B.rebuild(sport, bb, sims)       # keeps the published pool; sims the field
+    if p is None:
+        raise SystemExit(f"{sport} {dg}: field could not be simulated")
     inner = p.pop("_inner")
     r = B.score_night(sport, p, inner, act)
     if r is None:

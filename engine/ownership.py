@@ -412,10 +412,15 @@ def appeal(pool: pd.DataFrame, classic: bool = False) -> pd.Series:
         # contests, so an unfitted sport behaves exactly as before.
         if CLASSIC_DKPPG_WEIGHT and "dkppg" in pool.columns:
             dkv = (column("dkppg") / (salary / 1000.0)).replace([np.inf, -np.inf], np.nan)
-            score = score + CLASSIC_DKPPG_WEIGHT * z(dkv.fillna(dkv.median()))
+            # A board with no season averages (RotoWire's NHL feed carries
+            # none) would turn every score into NaN and every player into the
+            # same ownership. Skip the term unless most of the board has it.
+            if dkv.notna().mean() >= 0.5:
+                score = score + CLASSIC_DKPPG_WEIGHT * z(dkv.fillna(dkv.median()))
         if CLASSIC_IMPLIED_WEIGHT and "implied" in pool.columns:
             imp = column("implied")
-            score = score + CLASSIC_IMPLIED_WEIGHT * z(imp.fillna(imp.median()))
+            if imp.notna().mean() >= 0.5:
+                score = score + CLASSIC_IMPLIED_WEIGHT * z(imp.fillna(imp.median()))
         if "playing" in pool.columns:
             score = score.mask(pool["playing"].isin(("out", "doubtful")), -1e9)
         return score

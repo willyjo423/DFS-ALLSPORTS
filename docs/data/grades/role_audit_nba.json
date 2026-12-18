@@ -3230,20 +3230,125 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-17": [
+   {
+    "name": "Morez Johnson",
+    "team": "DAL",
+    "pos": "PF/C",
+    "salary": 3700,
+    "proj": 21.37,
+    "act": 7.0,
+    "reason": "minutes cut",
+    "role_proj": 24.6,
+    "role_act": 8.0,
+    "lineups": 114,
+    "of": 403,
+    "top13": 12,
+    "own": 0.38676,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (confirmed); +11%/min with teammates out"
+   },
+   {
+    "name": "Aaron Wiggins",
+    "team": "ATL",
+    "pos": "PG/SF",
+    "salary": 5800,
+    "proj": 29.68,
+    "act": 4.5,
+    "reason": "minutes cut",
+    "role_proj": 28.8,
+    "role_act": 11.0,
+    "lineups": 145,
+    "of": 403,
+    "top13": 2,
+    "own": 0.10412,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "+8%/min with teammates out"
+   },
+   {
+    "name": "Braden Smith",
+    "team": "IND",
+    "pos": "PG/SG",
+    "salary": 3700,
+    "proj": 15.62,
+    "act": 1.75,
+    "reason": "minutes cut",
+    "role_proj": 18.7,
+    "role_act": 6.0,
+    "lineups": 15,
+    "of": 403,
+    "top13": 0,
+    "own": 0.03391,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "starting (confirmed)"
+   },
+   {
+    "name": "Micah Potter",
+    "team": "POR",
+    "pos": "PF",
+    "salary": 3100,
+    "proj": 6.37,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 7.9,
+    "role_act": 0.0,
+    "lineups": 4,
+    "of": 403,
+    "top13": 0,
+    "own": 0.00164,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Labaron Philon",
+    "team": "PHI",
+    "pos": "PG/SG",
+    "salary": 3100,
+    "proj": 5.32,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 7.5,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 403,
+    "top13": 0,
+    "own": 0.0012,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 26,
-  "misses_in_lineups": 149,
-  "blind": 29,
-  "warned": 120,
+  "nights": 27,
+  "misses_in_lineups": 154,
+  "blind": 31,
+  "warned": 123,
   "by_reason": {
-   "did not play": 117,
-   "minutes cut": 32
+   "did not play": 119,
+   "minutes cut": 35
   },
   "warning_ignored": {
-   "no props posted": 111,
-   "chance": 94,
+   "no props posted": 114,
+   "chance": 96,
    "news: day-to-day": 13,
    "doubtful tag": 12
   },
@@ -3263,11 +3368,11 @@
    "WAS",
    "IND",
    "CLE",
+   "DAL",
+   "PHI",
    "BOS",
    "DET",
-   "DAL",
-   "SAS",
-   "PHI"
+   "SAS"
   ]
  }
 }

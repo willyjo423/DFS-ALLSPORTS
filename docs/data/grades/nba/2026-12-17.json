@@ -1,0 +1,386 @@
+{
+ "sport": "nba",
+ "date": "2026-12-17",
+ "slate": "7:00pm",
+ "draft_group": 158388,
+ "players": 105,
+ "graded": 57,
+ "mae_final": 7.445,
+ "mae_ours": 7.445,
+ "mae_season_avg": 8.439,
+ "n_card": 57,
+ "chalk": {
+  "n": 8,
+  "bias": -0.82
+ },
+ "props": {
+  "n": 43,
+  "mae_model": 8.11,
+  "mae_props": 7.677,
+  "mae_final": 7.57,
+  "sxy": 381.57679999999993,
+  "sxx": 761.758,
+  "weight": 0.501
+ },
+ "minutes": {
+  "n": 57,
+  "mae": 5.46,
+  "bias": 1.29
+ },
+ "pool": {
+  "n": 403,
+  "avg": 244.9,
+  "best": 328.5,
+  "top5_cash": [
+   264.8,
+   281.2,
+   262.5,
+   259.5,
+   262.2
+  ],
+  "top5_top1": [
+   247.2,
+   231.8,
+   283.8,
+   264.8,
+   273.2
+  ],
+  "hindsight": 361.0
+ },
+ "hindsight_lineup": [
+  "Ja Morant",
+  "Nickeil Alexander-Walker",
+  "Jalen Slawson",
+  "Trevon Brazile",
+  "Onyeka Okongwu",
+  "Jamal Murray",
+  "Santi Aldama",
+  "Cooper Flagg"
+ ],
+ "ceil_rows": [
+  [
+   81.51,
+   78.52,
+   59.75
+  ],
+  [
+   80.12,
+   76.72,
+   60.75
+  ],
+  [
+   67.63,
+   65.98,
+   45.5
+  ],
+  [
+   60.67,
+   59.06,
+   62.25
+  ],
+  [
+   52.78,
+   50.96,
+   35.75
+  ],
+  [
+   55.35,
+   54.73,
+   42.0
+  ],
+  [
+   59.36,
+   59.78,
+   40.25
+  ],
+  [
+   51.8,
+   51.68,
+   46.0
+  ],
+  [
+   53.52,
+   53.6,
+   43.25
+  ],
+  [
+   57.4,
+   55.72,
+   49.25
+  ],
+  [
+   52.08,
+   49.3,
+   50.25
+  ],
+  [
+   50.09,
+   49.06,
+   41.0
+  ],
+  [
+   52.21,
+   51.81,
+   25.25
+  ],
+  [
+   46.96,
+   46.19,
+   34.5
+  ],
+  [
+   40.88,
+   39.75,
+   33.0
+  ],
+  [
+   44.32,
+   43.3,
+   37.75
+  ],
+  [
+   43.02,
+   43.37,
+   4.5
+  ],
+  [
+   48.2,
+   46.2,
+   27.5
+  ],
+  [
+   44.65,
+   44.33,
+   31.75
+  ],
+  [
+   39.82,
+   39.21,
+   15.25
+  ],
+  [
+   40.34,
+   38.15,
+   27.5
+  ],
+  [
+   47.54,
+   46.34,
+   12.25
+  ],
+  [
+   38.47,
+   38.14,
+   16.25
+  ],
+  [
+   36.99,
+   35.11,
+   29.0
+  ],
+  [
+   35.09,
+   37.14,
+   23.0
+  ],
+  [
+   33.53,
+   33.01,
+   7.0
+  ],
+  [
+   37.27,
+   36.1,
+   17.25
+  ],
+  [
+   32.78,
+   33.13,
+   26.25
+  ],
+  [
+   34.13,
+   32.5,
+   20.25
+  ],
+  [
+   34.18,
+   33.8,
+   11.75
+  ],
+  [
+   30.84,
+   29.63,
+   15.25
+  ],
+  [
+   30.22,
+   28.94,
+   13.75
+  ],
+  [
+   27.48,
+   26.45,
+   14.0
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Morez Johnson",
+   "team": "DAL",
+   "pos": "PF/C",
+   "salary": 3700,
+   "proj": 21.37,
+   "act": 7.0,
+   "reason": "minutes cut",
+   "role_proj": 24.6,
+   "role_act": 8.0,
+   "lineups": 114,
+   "of": 403,
+   "top13": 12,
+   "own": 0.38676,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (confirmed); +11%/min with teammates out"
+  },
+  {
+   "name": "Aaron Wiggins",
+   "team": "ATL",
+   "pos": "PG/SF",
+   "salary": 5800,
+   "proj": 29.68,
+   "act": 4.5,
+   "reason": "minutes cut",
+   "role_proj": 28.8,
+   "role_act": 11.0,
+   "lineups": 145,
+   "of": 403,
+   "top13": 2,
+   "own": 0.10412,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "+8%/min with teammates out"
+  },
+  {
+   "name": "Braden Smith",
+   "team": "IND",
+   "pos": "PG/SG",
+   "salary": 3700,
+   "proj": 15.62,
+   "act": 1.75,
+   "reason": "minutes cut",
+   "role_proj": 18.7,
+   "role_act": 6.0,
+   "lineups": 15,
+   "of": 403,
+   "top13": 0,
+   "own": 0.03391,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "starting (confirmed)"
+  },
+  {
+   "name": "Micah Potter",
+   "team": "POR",
+   "pos": "PF",
+   "salary": 3100,
+   "proj": 6.37,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 7.9,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 403,
+   "top13": 0,
+   "own": 0.00164,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  },
+  {
+   "name": "Labaron Philon",
+   "team": "PHI",
+   "pos": "PG/SG",
+   "salary": 3100,
+   "proj": 5.32,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 7.5,
+   "role_act": 0.0,
+   "lineups": 1,
+   "of": 403,
+   "top13": 0,
+   "own": 0.0012,
+   "signals": [
+    "chance to play 80%",
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "no props and a bench role - sits ~1 in 5 of these nights"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Aaron Wiggins",
+   29.7,
+   4.5
+  ],
+  [
+   "Jaylen Brown",
+   33.2,
+   12.25
+  ],
+  [
+   "Morez Johnson",
+   21.4,
+   7.0
+  ],
+  [
+   "Braden Smith",
+   15.6,
+   1.75
+  ],
+  [
+   "Pascal Siakam",
+   37.7,
+   25.25
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Santi Aldama",
+   16.7,
+   42.25
+  ],
+  [
+   "Jalen Slawson",
+   10.3,
+   31.75
+  ],
+  [
+   "Jamal Murray",
+   44.2,
+   62.25
+  ],
+  [
+   "Moussa Cisse",
+   1.1,
+   17.25
+  ],
+  [
+   "Ja Morant",
+   36.7,
+   50.25
+  ]
+ ]
+}

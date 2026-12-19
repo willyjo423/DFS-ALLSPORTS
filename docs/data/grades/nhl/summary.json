@@ -1,48 +1,48 @@
 {
  "sport": "nhl",
- "nights": 28,
- "props_nights": 27,
- "props_players": 4368,
- "props_weight": 0.557,
- "mae_model": 5.211,
- "mae_props": 5.309,
- "mae_final": 5.281,
- "pool_avg": 90.489,
+ "nights": 29,
+ "props_nights": 28,
+ "props_players": 4554,
+ "props_weight": 0.571,
+ "mae_model": 5.215,
+ "mae_props": 5.31,
+ "mae_final": 5.282,
+ "pool_avg": 91.124,
  "card": {
   "nights": 7,
-  "from": "2026-12-09",
-  "to": "2026-12-15",
-  "players": 1704,
+  "from": "2026-12-10",
+  "to": "2026-12-18",
+  "players": 1853,
   "mae_ours": 4.65,
   "mae_season_avg": 4.81,
-  "better_pct": 3.3,
-  "chalk_n": 24,
-  "chalk_bias": -3.05,
+  "better_pct": 3.4,
+  "chalk_n": 21,
+  "chalk_bias": -2.34,
   "late_scratches": 0,
   "worst": [
    [
     "Jordan Eberle",
-    7.2,
-    34.3
+    7.6,
+    37.0
    ],
    [
-    "Matty Beniers",
-    8.3,
-    33.0
+    "Erik Karlsson",
+    11.5,
+    39.8
    ],
    [
-    "Ryan Hartman",
-    7.5,
-    30.5
+    "Denver Barkey",
+    6.5,
+    32.1
    ]
   ]
  },
- "updated": "2026-12-18T19:04+00:00",
+ "updated": "2026-12-19T18:38+00:00",
  "ceiling": {
-  "n": 3423,
+  "n": 3594,
   "target": 0.030000000000000027,
-  "model_rate": 0.028,
-  "props_rate": 0.0123,
+  "model_rate": 0.0284,
+  "props_rate": 0.0128,
   "best_w": 0.0,
   "applied": true
  }

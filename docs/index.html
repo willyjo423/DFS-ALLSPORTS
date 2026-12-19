@@ -105,7 +105,7 @@ details summary{cursor:pointer;font-weight:650}
 
   <div class="card pad build">
     <div class="f"><label>Contest</label>
-      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button></div></div>
+      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
     <button class="btn" id="go">Build lineups</button>
@@ -222,6 +222,8 @@ const CONTESTS = {
   m3:   {n: 3, expo: 67, tier: "small", sort: {mlb: "blend", _: "lev"}},
   m20:  {n: 20, expo: 40, tier: "mid", sort: {nhl: "lev", nfl: "lev", _: "port"}},
   m150: {n: 150, expo: 30, tier: "large", sort: {mlb: "port", _: "lev"}},
+  // Plain projection order: highest projected points first, no sim or stacking rules.
+  proj: {n: 20, expo: 100, tier: "mid", sort: "proj"},
 };
 // Showdown boards have no graded nights (and no Top 10%): they keep the old orders.
 const SD_SORT = {se: "top1", m3: "blend", m20: "port", m150: "port"};
@@ -521,6 +523,7 @@ function build() {
     // Top 1%, among lineups projecting 90%+ of the slate's best: NBA/NHL picks
     // are always there already (45 nights, no change); the NFL sim once picked
     // a 5-man stack at 85% (12-13 afternoon: 111.5 vs 131.6).
+    : how === "proj" ? (a, b) => (b.proj ?? 0) - (a.proj ?? 0)
     : how === "lev" ? (a, b) => lev.get(a) - lev.get(b) || b.proj - a.proj
     : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
@@ -531,7 +534,7 @@ function build() {
   // 1/3/20/150 entries vs 8.40 / 3.66 / 3.15 / 2.47 without it; a top-1%
   // lineup in the 150 on 85% of slates vs 77%. 2-stacks reached the top 1%
   // 1.1% of the time, 4-stacks 3.5%.
-  if (SLATE.sport === "nhl" && MODE !== "cash" && how !== "cash") {
+  if (SLATE.sport === "nhl" && MODE !== "cash" && how !== "cash" && how !== "proj") {
     const weak = L => { const c = {}; L.p.forEach(i => { const p = SLATE.players[i]; if (p.pos !== "G") c[p.team] = (c[p.team] || 0) + 1; });
       const v = Object.values(c).sort((x, y) => y - x); return (v[0] || 0) < 3 || (v[1] || 0) < 2 ? 1 : 0; };
     pool.sort((a, b) => weak(a) - weak(b));

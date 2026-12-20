@@ -1,6 +1,6 @@
 {
  "nba": {
-  "slates": 28,
+  "slates": 29,
   "buckets": [
    {
     "games": [
@@ -17,10 +17,10 @@
      4,
      6
     ],
-    "slates": 13,
-    "own_lo": 71,
-    "own_hi": 117,
-    "own_median": 98
+    "slates": 14,
+    "own_lo": 72,
+    "own_hi": 127,
+    "own_median": 99
    },
    {
     "games": [
@@ -34,10 +34,10 @@
    }
   ],
   "all": {
-   "slates": 28,
-   "own_lo": 61,
-   "own_hi": 209,
-   "own_median": 102
+   "slates": 29,
+   "own_lo": 63,
+   "own_hi": 207,
+   "own_median": 104
   },
   "sort_by_entries": {
    "1": "top1",
@@ -363,7 +363,7 @@
   }
  },
  "nhl": {
-  "slates": 78,
+  "slates": 79,
   "buckets": [
    {
     "games": [
@@ -392,21 +392,21 @@
      4,
      6
     ],
-    "slates": 23,
-    "own_lo": 70,
+    "slates": 24,
+    "own_lo": 64,
     "own_hi": 153,
-    "own_median": 103,
+    "own_median": 102,
     "stack": 3,
     "stack2": 2,
     "line": 0,
     "stack_shares": {
      "first>=2": 1.0,
-     "first>=3": 0.68,
-     "first>=4": 0.2,
+     "first>=3": 0.66,
+     "first>=4": 0.19,
      "first>=5": 0.03,
-     "second>=2": 0.88,
-     "line>=2": 0.21,
-     "line>=3": 0.02
+     "second>=2": 0.89,
+     "line>=2": 0.24,
+     "line>=3": 0.03
     }
    },
    {
@@ -455,20 +455,20 @@
    }
   ],
   "all": {
-   "slates": 78,
-   "own_lo": 40,
-   "own_hi": 178,
+   "slates": 79,
+   "own_lo": 41,
+   "own_hi": 177,
    "own_median": 85,
    "stack": 3,
    "stack2": 2,
    "line": 0,
    "stack_shares": {
-    "first>=2": 0.97,
+    "first>=2": 0.98,
     "first>=3": 0.53,
     "first>=4": 0.19,
     "first>=5": 0.03,
-    "second>=2": 0.74,
-    "line>=2": 0.26,
+    "second>=2": 0.75,
+    "line>=2": 0.27,
     "line>=3": 0.03
    }
   },

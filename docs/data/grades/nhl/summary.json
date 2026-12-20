@@ -1,48 +1,48 @@
 {
  "sport": "nhl",
- "nights": 29,
- "props_nights": 28,
- "props_players": 4554,
+ "nights": 30,
+ "props_nights": 29,
+ "props_players": 4685,
  "props_weight": 0.571,
- "mae_model": 5.215,
- "mae_props": 5.31,
- "mae_final": 5.282,
- "pool_avg": 91.124,
+ "mae_model": 5.216,
+ "mae_props": 5.308,
+ "mae_final": 5.28,
+ "pool_avg": 90.91,
  "card": {
   "nights": 7,
-  "from": "2026-12-10",
-  "to": "2026-12-18",
-  "players": 1853,
-  "mae_ours": 4.65,
-  "mae_season_avg": 4.81,
-  "better_pct": 3.4,
+  "from": "2026-12-11",
+  "to": "2026-12-19",
+  "players": 1671,
+  "mae_ours": 4.57,
+  "mae_season_avg": 4.69,
+  "better_pct": 2.5,
   "chalk_n": 21,
-  "chalk_bias": -2.34,
+  "chalk_bias": -2.93,
   "late_scratches": 0,
   "worst": [
    [
-    "Jordan Eberle",
-    7.6,
+    "Alex Laferriere",
+    10.8,
+    36.0
+   ],
+   [
+    "Valeri Nichushkin",
+    6.8,
+    30.3
+   ],
+   [
+    "Nikita Kucherov",
+    15.3,
     37.0
-   ],
-   [
-    "Erik Karlsson",
-    11.5,
-    39.8
-   ],
-   [
-    "Denver Barkey",
-    6.5,
-    32.1
    ]
   ]
  },
- "updated": "2026-12-19T18:38+00:00",
+ "updated": "2026-12-20T18:39+00:00",
  "ceiling": {
-  "n": 3594,
+  "n": 3713,
   "target": 0.030000000000000027,
-  "model_rate": 0.0284,
-  "props_rate": 0.0128,
+  "model_rate": 0.0285,
+  "props_rate": 0.0127,
   "best_w": 0.0,
   "applied": true
  }

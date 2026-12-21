@@ -3517,22 +3517,106 @@
     "news": "starting (expected); day-to-day"
    }
   ],
-  "2026-12-19": []
+  "2026-12-19": [],
+  "2026-12-20": [
+   {
+    "name": "Tyler Herro",
+    "team": "MIL",
+    "pos": "SG",
+    "salary": 7500,
+    "proj": 36.84,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 30.3,
+    "role_act": 0.0,
+    "lineups": 45,
+    "of": 315,
+    "top13": 0,
+    "own": 0.07356,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected)"
+   },
+   {
+    "name": "Herbert Jones",
+    "team": "NOP",
+    "pos": "SF",
+    "salary": 3400,
+    "proj": 13.93,
+    "act": 1.0,
+    "reason": "minutes cut",
+    "role_proj": 21.2,
+    "role_act": 9.0,
+    "lineups": 9,
+    "of": 315,
+    "top13": 0,
+    "own": 0.01138,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Tolu Smith",
+    "team": "DET",
+    "pos": "C",
+    "salary": 3500,
+    "proj": 15.55,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 16.0,
+    "role_act": 0.0,
+    "lineups": 4,
+    "of": 315,
+    "top13": 0,
+    "own": 0.01756,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+8%/min with teammates out"
+   },
+   {
+    "name": "De'Anthony Melton",
+    "team": "GSW",
+    "pos": "PG/SG",
+    "salary": 5200,
+    "proj": 14.28,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 22.2,
+    "role_act": 0.0,
+    "lineups": 2,
+    "of": 315,
+    "top13": 0,
+    "own": 0.00255,
+    "signals": [
+     "chance to play 60%",
+     "doubtful tag",
+     "news: day-to-day"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "day-to-day"
+   }
+  ]
  },
  "summary": {
-  "nights": 29,
-  "misses_in_lineups": 163,
-  "blind": 38,
-  "warned": 125,
+  "nights": 30,
+  "misses_in_lineups": 167,
+  "blind": 40,
+  "warned": 127,
   "by_reason": {
-   "did not play": 123,
-   "minutes cut": 40
+   "did not play": 126,
+   "minutes cut": 41
   },
   "warning_ignored": {
-   "no props posted": 114,
-   "chance": 98,
-   "news: day-to-day": 15,
-   "doubtful tag": 14
+   "no props posted": 115,
+   "chance": 99,
+   "news: day-to-day": 16,
+   "doubtful tag": 15
   },
   "repeat_players": [
    "Alexandre Sarr",
@@ -3549,8 +3633,8 @@
   "repeat_teams": [
    "WAS",
    "IND",
-   "CLE",
    "DET",
+   "CLE",
    "DAL",
    "PHI",
    "BOS",

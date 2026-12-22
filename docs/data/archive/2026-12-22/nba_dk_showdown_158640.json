@@ -1,0 +1,12491 @@
+{
+ "generated_at": "2026-12-22T02:18:00+00:00",
+ "sport": "nba",
+ "site": "dk",
+ "kind": "showdown",
+ "draft_group": 158640,
+ "label": "Showdown \u00b7 DEN@LAC \u00b7 mon 10:30pm \u00b7 (DEN @ LAC)",
+ "locks": "2026-12-22T03:30:00+00:00",
+ "field_size": 50000,
+ "roster": {
+  "slots": [
+   "CPT",
+   "UTIL",
+   "UTIL",
+   "UTIL",
+   "UTIL",
+   "UTIL"
+  ],
+  "flex_positions": [
+   "UTIL"
+  ],
+  "salary_cap": 50000,
+  "min_games": 1,
+  "min_teams": 2
+ },
+ "players": [
+  {
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 63.4 vs model 47.6",
+   "dkppg": 55.0,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 20400,
+   "did": "45429515",
+   "proj": 88.98,
+   "med": 88.98,
+   "mean": 88.98,
+   "ceil": 113.37,
+   "own": 0.45204,
+   "role": "C"
+  },
+  {
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 47.0 vs model 39.0",
+   "dkppg": 45.1,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 15900,
+   "did": "45429516",
+   "proj": 65.85,
+   "med": 65.85,
+   "mean": 65.85,
+   "ceil": 88.23,
+   "own": 0.18322,
+   "role": "PG"
+  },
+  {
+   "name": "Darius Garland",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 33.8,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 14400,
+   "did": "45429517",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "Brandon Ingram",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 32.2,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 13500,
+   "did": "45429518",
+   "proj": 49.17,
+   "med": 49.17,
+   "mean": 49.17,
+   "ceil": 69.21,
+   "own": 0.07628,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Rui Hachimura",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 25.5 vs model 21.1",
+   "dkppg": 26.7,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 10800,
+   "did": "45429519",
+   "proj": 35.94,
+   "med": 35.94,
+   "mean": 35.94,
+   "ceil": 51.81,
+   "own": 0.02979,
+   "role": "PF"
+  },
+  {
+   "name": "Christian Braun",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 25.4 vs model 21.1",
+   "dkppg": 26.4,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 10500,
+   "did": "45429520",
+   "proj": 35.33,
+   "med": 35.33,
+   "mean": 35.33,
+   "ceil": 50.49,
+   "own": 0.02828,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Brook Lopez",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 25.1,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 10200,
+   "did": "45429521",
+   "proj": 37.05,
+   "med": 37.05,
+   "mean": 37.05,
+   "ceil": 54.47,
+   "own": 0.03263,
+   "role": "C"
+  },
+  {
+   "name": "Aaron Gordon",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 22.4,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 9900,
+   "did": "45429547",
+   "proj": 38.84,
+   "med": 38.84,
+   "mean": 38.84,
+   "ceil": 56.3,
+   "own": 0.03758,
+   "role": "PF"
+  },
+  {
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 24.3 vs model 19.1",
+   "dkppg": 23.3,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 9600,
+   "did": "45429522",
+   "proj": 33.36,
+   "med": 33.36,
+   "mean": 33.36,
+   "ceil": 48.81,
+   "own": 0.02382,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Keaton Wagler",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); props 33.7 vs model 26.5; +6%/min with teammates out",
+   "dkppg": 20.6,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 9000,
+   "did": "45429523",
+   "proj": 42.24,
+   "med": 42.24,
+   "mean": 42.24,
+   "ceil": 64.05,
+   "own": 0.04836,
+   "role": "PG/SG"
+  },
+  {
+   "name": "Derrick Jones Jr.",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 21.9,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 8700,
+   "did": "45429524",
+   "proj": 24.57,
+   "med": 24.57,
+   "mean": 24.57,
+   "ceil": 40.3,
+   "own": 0.00952,
+   "role": "PF"
+  },
+  {
+   "name": "Max Strus",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 19.2,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 8100,
+   "did": "45429525",
+   "proj": 33.42,
+   "med": 33.42,
+   "mean": 33.42,
+   "ceil": 49.89,
+   "own": 0.02395,
+   "role": "SF"
+  },
+  {
+   "name": "Kobe Sanders",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 13.6,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 7500,
+   "did": "45429526",
+   "proj": 29.38,
+   "med": 29.38,
+   "mean": 29.38,
+   "ceil": 45.16,
+   "own": 0.01628,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Baba Miller",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 10.7,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 7200,
+   "did": "45429527",
+   "proj": 25.88,
+   "med": 25.88,
+   "mean": 25.88,
+   "ceil": 41.87,
+   "own": 0.01112,
+   "role": "PF/C"
+  },
+  {
+   "name": "Trevon Brazile",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 14.5,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 6900,
+   "did": "45429548",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PF/C"
+  },
+  {
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 17.6,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 6600,
+   "did": "45429528",
+   "proj": 23.54,
+   "med": 23.54,
+   "mean": 23.54,
+   "ceil": 39.49,
+   "own": 0.00836,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Isaiah Jackson",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 18.2,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 6000,
+   "did": "45429529",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "C"
+  },
+  {
+   "name": "Julian Strawther",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 17.7,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 5700,
+   "did": "45429530",
+   "proj": 15.15,
+   "med": 18.95,
+   "mean": 15.15,
+   "ceil": 33.6,
+   "own": 0.00223,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Gradey Dick",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 12.1,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 5400,
+   "did": "45429531",
+   "proj": 12.12,
+   "med": 15.15,
+   "mean": 12.12,
+   "ceil": 28.79,
+   "own": 0.00114,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Yanic Konan Niederhauser",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 11.0,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 5100,
+   "did": "45429532",
+   "proj": 23.48,
+   "med": 23.48,
+   "mean": 23.48,
+   "ceil": 39.66,
+   "own": 0.0083,
+   "role": "C"
+  },
+  {
+   "name": "Marvin Bagley III",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 12.6,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 4800,
+   "did": "45429533",
+   "proj": 15.35,
+   "med": 19.17,
+   "mean": 15.35,
+   "ceil": 34.05,
+   "own": 0.00232,
+   "role": "C"
+  },
+  {
+   "name": "Jalen Pickett",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 5.9,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 4500,
+   "did": "45429534",
+   "proj": 2.7,
+   "med": 3.38,
+   "mean": 2.7,
+   "ceil": 14.75,
+   "own": 1e-05,
+   "role": "PG"
+  },
+  {
+   "name": "Kris Dunn",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 19.7,
+   "pp": 1.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 4200,
+   "did": "45429535",
+   "proj": 18.55,
+   "med": 18.55,
+   "mean": 18.55,
+   "ceil": 33.59,
+   "own": 0.0041,
+   "role": "PG"
+  },
+  {
+   "name": "Bradley Beal",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 0.0,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 3900,
+   "did": "45429549",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "Zeke Nnaji",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.8,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 3600,
+   "did": "45429536",
+   "proj": 1.65,
+   "med": 2.06,
+   "mean": 1.65,
+   "ceil": 13.14,
+   "own": 0.0,
+   "role": "C"
+  },
+  {
+   "name": "Nick Martinelli",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 5.7,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 3000,
+   "did": "45429537",
+   "proj": 5.19,
+   "med": 6.5,
+   "mean": 5.19,
+   "ceil": 18.55,
+   "own": 9e-05,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Cam Christie",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.7,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 2400,
+   "did": "45429538",
+   "proj": 3.63,
+   "med": 4.53,
+   "mean": 3.63,
+   "ceil": 16.17,
+   "own": 3e-05,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Cam Whitmore",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 8.7,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429539",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SF"
+  },
+  {
+   "name": "Ryan Nembhard",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 9.8,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429540",
+   "proj": 8.79,
+   "med": 11.0,
+   "mean": 8.79,
+   "ceil": 24.03,
+   "own": 0.00044,
+   "role": "PG"
+  },
+  {
+   "name": "Bryce Hopkins",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 7.7,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429541",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SF"
+  },
+  {
+   "name": "Blake Wesley",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 6.4,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429542",
+   "proj": 5.61,
+   "med": 7.02,
+   "mean": 5.61,
+   "ceil": 19.2,
+   "own": 0.00011,
+   "role": "PG/SG"
+  },
+  {
+   "name": "Spencer Jones",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 8 - not projected",
+   "dkppg": 8.7,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429543",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SG"
+  },
+  {
+   "name": "Alpha Diallo",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.7,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429544",
+   "proj": 0.98,
+   "med": 1.22,
+   "mean": 0.98,
+   "ceil": 12.12,
+   "own": 0.0,
+   "role": "SF"
+  },
+  {
+   "name": "Tyus Jones",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 6.2,
+   "pp": 0.8,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429545",
+   "proj": 1.42,
+   "med": 1.78,
+   "mean": 1.42,
+   "ceil": 12.81,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "DaRon Holmes II",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 1.9,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429546",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "C"
+  },
+  {
+   "name": "Jordan Miller",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 0.0,
+   "pp": 0.0,
+   "pos": "CPT",
+   "elig": [
+    "CPT"
+   ],
+   "salary": 1500,
+   "did": "45429550",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "Nikola Jokic",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 63.4 vs model 47.6",
+   "dkppg": 55.0,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 13600,
+   "did": "45429479",
+   "proj": 59.32,
+   "med": 59.32,
+   "mean": 59.32,
+   "ceil": 75.58,
+   "own": 0.51796,
+   "role": "C"
+  },
+  {
+   "name": "Jamal Murray",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 47.0 vs model 39.0",
+   "dkppg": 45.1,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 10600,
+   "did": "45429480",
+   "proj": 43.9,
+   "med": 43.9,
+   "mean": 43.9,
+   "ceil": 58.82,
+   "own": 0.78678,
+   "role": "PG"
+  },
+  {
+   "name": "Darius Garland",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 33.8,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 9600,
+   "did": "45429481",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "Brandon Ingram",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 32.2,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 9000,
+   "did": "45429482",
+   "proj": 32.78,
+   "med": 32.78,
+   "mean": 32.78,
+   "ceil": 46.14,
+   "own": 0.45631,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Rui Hachimura",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 25.5 vs model 21.1",
+   "dkppg": 26.7,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 7200,
+   "did": "45429483",
+   "proj": 23.96,
+   "med": 23.96,
+   "mean": 23.96,
+   "ceil": 34.54,
+   "own": 0.25249,
+   "role": "PF"
+  },
+  {
+   "name": "Christian Braun",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 25.4 vs model 21.1",
+   "dkppg": 26.4,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 7000,
+   "did": "45429484",
+   "proj": 23.55,
+   "med": 23.55,
+   "mean": 23.55,
+   "ceil": 33.66,
+   "own": 0.24831,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Brook Lopez",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 25.1,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 6800,
+   "did": "45429485",
+   "proj": 24.7,
+   "med": 24.7,
+   "mean": 24.7,
+   "ceil": 36.31,
+   "own": 0.28935,
+   "role": "C"
+  },
+  {
+   "name": "Aaron Gordon",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 22.4,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 6600,
+   "did": "45429511",
+   "proj": 25.89,
+   "med": 25.89,
+   "mean": 25.89,
+   "ceil": 37.53,
+   "own": 0.33691,
+   "role": "PF"
+  },
+  {
+   "name": "Cameron Johnson",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (expected); props 24.3 vs model 19.1",
+   "dkppg": 23.3,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 6400,
+   "did": "45429486",
+   "proj": 22.24,
+   "med": 22.24,
+   "mean": 22.24,
+   "ceil": 32.54,
+   "own": 0.23404,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Keaton Wagler",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); props 33.7 vs model 26.5; +6%/min with teammates out",
+   "dkppg": 20.6,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 6000,
+   "did": "45429487",
+   "proj": 28.16,
+   "med": 28.16,
+   "mean": 28.16,
+   "ceil": 42.7,
+   "own": 0.46112,
+   "role": "PG/SG"
+  },
+  {
+   "name": "Derrick Jones Jr.",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 21.9,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 5800,
+   "did": "45429488",
+   "proj": 16.38,
+   "med": 16.38,
+   "mean": 16.38,
+   "ceil": 26.87,
+   "own": 0.1166,
+   "role": "PF"
+  },
+  {
+   "name": "Max Strus",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 19.2,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 5400,
+   "did": "45429489",
+   "proj": 22.28,
+   "med": 22.28,
+   "mean": 22.28,
+   "ceil": 33.26,
+   "own": 0.27868,
+   "role": "SF"
+  },
+  {
+   "name": "Kobe Sanders",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "starting (confirmed); +6%/min with teammates out",
+   "dkppg": 13.6,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 5000,
+   "did": "45429490",
+   "proj": 19.59,
+   "med": 19.59,
+   "mean": 19.59,
+   "ceil": 30.11,
+   "own": 0.2154,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Baba Miller",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 10.7,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 4800,
+   "did": "45429491",
+   "proj": 17.25,
+   "med": 17.25,
+   "mean": 17.25,
+   "ceil": 27.91,
+   "own": 0.16119,
+   "role": "PF/C"
+  },
+  {
+   "name": "Trevon Brazile",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 14.5,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 4600,
+   "did": "45429512",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PF/C"
+  },
+  {
+   "name": "DeMar DeRozan",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 17.6,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 4400,
+   "did": "45429492",
+   "proj": 15.69,
+   "med": 15.69,
+   "mean": 15.69,
+   "ceil": 26.33,
+   "own": 0.13743,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Isaiah Jackson",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 18.2,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 4000,
+   "did": "45429493",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "C"
+  },
+  {
+   "name": "Julian Strawther",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 17.7,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 3800,
+   "did": "45429494",
+   "proj": 10.1,
+   "med": 12.63,
+   "mean": 10.1,
+   "ceil": 22.4,
+   "own": 0.05063,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Gradey Dick",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 12.1,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 3600,
+   "did": "45429495",
+   "proj": 8.08,
+   "med": 10.1,
+   "mean": 8.08,
+   "ceil": 19.19,
+   "own": 0.02991,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Yanic Konan Niederhauser",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out",
+   "dkppg": 11.0,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 3400,
+   "did": "45429496",
+   "proj": 15.65,
+   "med": 15.65,
+   "mean": 15.65,
+   "ceil": 26.44,
+   "own": 0.17668,
+   "role": "C"
+  },
+  {
+   "name": "Marvin Bagley III",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 12.6,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 3200,
+   "did": "45429497",
+   "proj": 10.23,
+   "med": 12.78,
+   "mean": 10.23,
+   "ceil": 22.7,
+   "own": 0.06215,
+   "role": "C"
+  },
+  {
+   "name": "Jalen Pickett",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 5.9,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 3000,
+   "did": "45429498",
+   "proj": 1.8,
+   "med": 2.25,
+   "mean": 1.8,
+   "ceil": 9.83,
+   "own": 0.00072,
+   "role": "PG"
+  },
+  {
+   "name": "Kris Dunn",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": null,
+   "dkppg": 19.7,
+   "pp": 1.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 2800,
+   "did": "45429499",
+   "proj": 12.37,
+   "med": 12.37,
+   "mean": 12.37,
+   "ceil": 22.39,
+   "own": 0.11639,
+   "role": "PG"
+  },
+  {
+   "name": "Bradley Beal",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 0.0,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 2600,
+   "did": "45429513",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  },
+  {
+   "name": "Zeke Nnaji",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.8,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 2400,
+   "did": "45429500",
+   "proj": 1.1,
+   "med": 1.37,
+   "mean": 1.1,
+   "ceil": 8.76,
+   "own": 0.00025,
+   "role": "C"
+  },
+  {
+   "name": "Nick Martinelli",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 5.7,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 2000,
+   "did": "45429501",
+   "proj": 3.46,
+   "med": 4.33,
+   "mean": 3.46,
+   "ceil": 12.37,
+   "own": 0.00594,
+   "role": "SF/PF"
+  },
+  {
+   "name": "Cam Christie",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.7,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1600,
+   "did": "45429502",
+   "proj": 2.42,
+   "med": 3.02,
+   "mean": 2.42,
+   "ceil": 10.78,
+   "own": 0.00293,
+   "role": "SG/SF"
+  },
+  {
+   "name": "Cam Whitmore",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 8.7,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429503",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SF"
+  },
+  {
+   "name": "Ryan Nembhard",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 9.8,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429504",
+   "proj": 5.86,
+   "med": 7.33,
+   "mean": 5.86,
+   "ceil": 16.02,
+   "own": 0.04671,
+   "role": "PG"
+  },
+  {
+   "name": "Bryce Hopkins",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 7.7,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429505",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SF"
+  },
+  {
+   "name": "Blake Wesley",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "+6%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 6.4,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429506",
+   "proj": 3.74,
+   "med": 4.68,
+   "mean": 3.74,
+   "ceil": 12.8,
+   "own": 0.01453,
+   "role": "PG/SG"
+  },
+  {
+   "name": "Spencer Jones",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 8 - not projected",
+   "dkppg": 8.7,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429507",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "SG"
+  },
+  {
+   "name": "Alpha Diallo",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 3.7,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429508",
+   "proj": 0.65,
+   "med": 0.81,
+   "mean": 0.65,
+   "ceil": 8.08,
+   "own": 0.00015,
+   "role": "SF"
+  },
+  {
+   "name": "Tyus Jones",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "clear",
+   "news": "no props and a bench role - sits ~1 in 5 of these nights",
+   "dkppg": 6.2,
+   "pp": 0.8,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429509",
+   "proj": 0.95,
+   "med": 1.19,
+   "mean": 0.95,
+   "ceil": 8.54,
+   "own": 0.00041,
+   "role": "PG"
+  },
+  {
+   "name": "DaRon Holmes II",
+   "team": "DEN",
+   "opp": "LAC",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "no NBA game in his team's last 7 - not projected",
+   "dkppg": 1.9,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429510",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "C"
+  },
+  {
+   "name": "Jordan Miller",
+   "team": "LAC",
+   "opp": "DEN",
+   "game": "DEN@LAC",
+   "start": "2026-12-22T03:30Z",
+   "status": "out",
+   "news": "out (O)",
+   "dkppg": 0.0,
+   "pp": 0.0,
+   "pos": "UTIL",
+   "elig": [
+    "UTIL"
+   ],
+   "salary": 1000,
+   "did": "45429514",
+   "proj": 0.0,
+   "med": 0.0,
+   "mean": 0.0,
+   "ceil": 0.0,
+   "own": 0.0,
+   "role": "PG"
+  }
+ ],
+ "lineups": [
+  {
+   "p": [
+    0,
+    37,
+    42,
+    45,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 213.76,
+   "ceil": 300.0,
+   "sal": 50000,
+   "own": 228.2,
+   "top1": 4.33,
+   "cash": 84.7,
+   "port": 0,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    42,
+    43,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 211.7,
+   "ceil": 298.7,
+   "sal": 50000,
+   "own": 215.6,
+   "top1": 4.2,
+   "cash": 75.7,
+   "port": 1,
+   "src": "showdown-sim",
+   "opt_n": 4
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    45,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 214.95,
+   "ceil": 301.2,
+   "sal": 49800,
+   "own": 233.0,
+   "top1": 3.87,
+   "cash": 84.8,
+   "port": 2,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    45,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 215.07,
+   "ceil": 301.7,
+   "sal": 50000,
+   "own": 236.2,
+   "top1": 3.73,
+   "cash": 87.3,
+   "port": 3,
+   "src": "showdown-sim",
+   "opt_n": 0
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    43,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.88,
+   "ceil": 297.1,
+   "sal": 50000,
+   "own": 213.0,
+   "top1": 3.47,
+   "cash": 74.7,
+   "port": 4,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    47,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 211.38,
+   "ceil": 296.9,
+   "sal": 49600,
+   "own": 223.2,
+   "top1": 3.2,
+   "cash": 80.0,
+   "port": 5,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.58,
+   "ceil": 297.4,
+   "sal": 50000,
+   "own": 212.4,
+   "top1": 3.2,
+   "cash": 72.4,
+   "port": 6,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    44,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.57,
+   "ceil": 294.4,
+   "sal": 50000,
+   "own": 208.1,
+   "top1": 3.2,
+   "cash": 72.5,
+   "port": 7,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    47,
+    55,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.45,
+   "ceil": 294.1,
+   "sal": 49800,
+   "own": 219.7,
+   "top1": 2.87,
+   "cash": 76.5,
+   "port": 8,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    45,
+    48,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 211.18,
+   "ceil": 296.5,
+   "sal": 49900,
+   "own": 183.1,
+   "top1": 2.73,
+   "cash": 76.8,
+   "port": 9,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    43,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.66,
+   "ceil": 284.2,
+   "sal": 49700,
+   "own": 200.6,
+   "top1": 2.73,
+   "cash": 50.5,
+   "port": 10,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    45,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.15,
+   "ceil": 292.5,
+   "sal": 49800,
+   "own": 202.0,
+   "top1": 2.6,
+   "cash": 65.6,
+   "port": 11,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    45,
+    58,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 212.05,
+   "ceil": 299.4,
+   "sal": 49800,
+   "own": 231.9,
+   "top1": 2.53,
+   "cash": 82.6,
+   "port": 12,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    45,
+    47,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.85,
+   "ceil": 296.3,
+   "sal": 49300,
+   "own": 183.3,
+   "top1": 2.53,
+   "cash": 77.6,
+   "port": 13,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    45,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.56,
+   "ceil": 296.8,
+   "sal": 49900,
+   "own": 181.3,
+   "top1": 2.53,
+   "cash": 75.1,
+   "port": 14,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    43,
+    51,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.87,
+   "ceil": 285.7,
+   "sal": 50000,
+   "own": 200.8,
+   "top1": 2.53,
+   "cash": 62.1,
+   "port": 15,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    43,
+    45,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.78,
+   "ceil": 296.4,
+   "sal": 49900,
+   "own": 183.5,
+   "top1": 2.47,
+   "cash": 74.5,
+   "port": 16,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    48,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.11,
+   "ceil": 295.6,
+   "sal": 50000,
+   "own": 213.9,
+   "top1": 2.4,
+   "cash": 73.0,
+   "port": 17,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    43,
+    44,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.14,
+   "ceil": 289.5,
+   "sal": 49800,
+   "own": 197.8,
+   "top1": 2.4,
+   "cash": 66.0,
+   "port": 18,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    43,
+    45,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.28,
+   "ceil": 294.6,
+   "sal": 49900,
+   "own": 234.2,
+   "top1": 2.33,
+   "cash": 74.5,
+   "port": 19,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    48,
+    49,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.25,
+   "ceil": 295.3,
+   "sal": 49600,
+   "own": 219.3,
+   "top1": 2.33,
+   "cash": 77.3,
+   "port": 20,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    19,
+    36,
+    37,
+    39,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.91,
+   "ceil": 296.2,
+   "sal": 49700,
+   "own": 250.9,
+   "top1": 2.33,
+   "cash": 75.3,
+   "port": 21,
+   "src": "showdown-sim",
+   "opt_n": 3
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    43,
+    44,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.24,
+   "ceil": 295.0,
+   "sal": 49600,
+   "own": 210.1,
+   "top1": 2.33,
+   "cash": 72.5,
+   "port": 22,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    47,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.58,
+   "ceil": 291.2,
+   "sal": 49900,
+   "own": 170.9,
+   "top1": 2.33,
+   "cash": 73.4,
+   "port": 23,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    47,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.44,
+   "ceil": 292.0,
+   "sal": 49200,
+   "own": 204.0,
+   "top1": 2.33,
+   "cash": 68.0,
+   "port": 24,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    47,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.14,
+   "ceil": 288.8,
+   "sal": 49800,
+   "own": 206.3,
+   "top1": 2.33,
+   "cash": 72.3,
+   "port": 25,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    48,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.23,
+   "ceil": 287.3,
+   "sal": 50000,
+   "own": 199.7,
+   "top1": 2.33,
+   "cash": 65.2,
+   "port": 26,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    45,
+    48,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.58,
+   "ceil": 291.0,
+   "sal": 50000,
+   "own": 199.1,
+   "top1": 2.27,
+   "cash": 66.7,
+   "port": 27,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    47,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.98,
+   "ceil": 285.6,
+   "sal": 50000,
+   "own": 186.8,
+   "top1": 2.27,
+   "cash": 59.9,
+   "port": 28,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    42,
+    44,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.05,
+   "ceil": 293.7,
+   "sal": 49800,
+   "own": 205.3,
+   "top1": 2.2,
+   "cash": 70.3,
+   "port": 29,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    47,
+    48,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.68,
+   "ceil": 289.3,
+   "sal": 49900,
+   "own": 169.8,
+   "top1": 2.2,
+   "cash": 65.5,
+   "port": 30,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    48,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 210.2,
+   "ceil": 297.1,
+   "sal": 50000,
+   "own": 214.1,
+   "top1": 2.13,
+   "cash": 74.3,
+   "port": 31,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    37,
+    45,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.57,
+   "ceil": 295.1,
+   "sal": 49900,
+   "own": 213.5,
+   "top1": 2.13,
+   "cash": 71.7,
+   "port": 32,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    44,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.95,
+   "ceil": 288.3,
+   "sal": 50000,
+   "own": 193.1,
+   "top1": 2.13,
+   "cash": 65.9,
+   "port": 33,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    47,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.24,
+   "ceil": 297.2,
+   "sal": 50000,
+   "own": 217.8,
+   "top1": 2.0,
+   "cash": 75.5,
+   "port": 34,
+   "src": "showdown-sim",
+   "opt_n": 5
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    47,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.05,
+   "ceil": 287.7,
+   "sal": 49900,
+   "own": 160.7,
+   "top1": 2.0,
+   "cash": 65.1,
+   "port": 35,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    39,
+    42,
+    43,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.52,
+   "ceil": 289.7,
+   "sal": 50000,
+   "own": 186.4,
+   "top1": 2.0,
+   "cash": 56.7,
+   "port": 36,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    45,
+    48,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 211.19,
+   "ceil": 297.3,
+   "sal": 49800,
+   "own": 225.1,
+   "top1": 1.93,
+   "cash": 79.9,
+   "port": 37,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    45,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.19,
+   "ceil": 293.6,
+   "sal": 50000,
+   "own": 212.7,
+   "top1": 1.93,
+   "cash": 71.4,
+   "port": 38,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    48,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.42,
+   "ceil": 288.6,
+   "sal": 49800,
+   "own": 204.5,
+   "top1": 1.93,
+   "cash": 67.2,
+   "port": 39,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.96,
+   "ceil": 287.7,
+   "sal": 50000,
+   "own": 191.9,
+   "top1": 1.93,
+   "cash": 60.7,
+   "port": 40,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    19,
+    36,
+    37,
+    39,
+    43,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.95,
+   "ceil": 287.8,
+   "sal": 49900,
+   "own": 232.2,
+   "top1": 1.93,
+   "cash": 63.3,
+   "port": 41,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    47,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.15,
+   "ceil": 286.8,
+   "sal": 50000,
+   "own": 197.9,
+   "top1": 1.93,
+   "cash": 62.8,
+   "port": 42,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    47,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.49,
+   "ceil": 280.8,
+   "sal": 50000,
+   "own": 177.3,
+   "top1": 1.93,
+   "cash": 53.3,
+   "port": 43,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    47,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.2,
+   "ceil": 297.3,
+   "sal": 49000,
+   "own": 221.7,
+   "top1": 1.87,
+   "cash": 77.6,
+   "port": 44,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    45,
+    47,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.51,
+   "ceil": 294.1,
+   "sal": 49100,
+   "own": 177.9,
+   "top1": 1.8,
+   "cash": 73.6,
+   "port": 45,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    49,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.86,
+   "ceil": 294.9,
+   "sal": 49800,
+   "own": 208.7,
+   "top1": 1.8,
+   "cash": 68.9,
+   "port": 46,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    43,
+    51,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.02,
+   "ceil": 288.4,
+   "sal": 49800,
+   "own": 204.9,
+   "top1": 1.8,
+   "cash": 63.9,
+   "port": 47,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    44,
+    45,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.47,
+   "ceil": 286.2,
+   "sal": 49800,
+   "own": 190.9,
+   "top1": 1.8,
+   "cash": 62.0,
+   "port": 48,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.36,
+   "ceil": 285.6,
+   "sal": 50000,
+   "own": 186.7,
+   "top1": 1.8,
+   "cash": 60.7,
+   "port": 49,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    43,
+    45,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.97,
+   "ceil": 281.0,
+   "sal": 49300,
+   "own": 194.2,
+   "top1": 1.8,
+   "cash": 45.9,
+   "port": 50,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    42,
+    43,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.42,
+   "ceil": 294.7,
+   "sal": 49400,
+   "own": 209.6,
+   "top1": 1.73,
+   "cash": 69.5,
+   "port": 51,
+   "src": "showdown-sim",
+   "opt_n": 3
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    47,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.14,
+   "ceil": 289.7,
+   "sal": 50000,
+   "own": 194.7,
+   "top1": 1.73,
+   "cash": 62.3,
+   "port": 52,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    42,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 208.8,
+   "ceil": 296.9,
+   "sal": 50000,
+   "own": 214.5,
+   "top1": 1.67,
+   "cash": 71.1,
+   "port": 53,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    45,
+    48,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.92,
+   "ceil": 291.5,
+   "sal": 50000,
+   "own": 217.8,
+   "top1": 1.67,
+   "cash": 75.4,
+   "port": 54,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    45,
+    49,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.99,
+   "ceil": 290.1,
+   "sal": 50000,
+   "own": 212.8,
+   "top1": 1.67,
+   "cash": 69.3,
+   "port": 55,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    45,
+    49,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.24,
+   "ceil": 288.8,
+   "sal": 49800,
+   "own": 193.6,
+   "top1": 1.67,
+   "cash": 61.0,
+   "port": 56,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    53,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.78,
+   "ceil": 289.6,
+   "sal": 50000,
+   "own": 203.9,
+   "top1": 1.67,
+   "cash": 63.3,
+   "port": 57,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    44,
+    49,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.0,
+   "ceil": 283.0,
+   "sal": 49800,
+   "own": 198.5,
+   "top1": 1.67,
+   "cash": 58.7,
+   "port": 58,
+   "src": "showdown-sim",
+   "opt_n": 3
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    47,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.73,
+   "ceil": 287.9,
+   "sal": 49600,
+   "own": 205.9,
+   "top1": 1.6,
+   "cash": 72.2,
+   "port": 59,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    45,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.43,
+   "ceil": 290.3,
+   "sal": 49100,
+   "own": 174.0,
+   "top1": 1.6,
+   "cash": 66.0,
+   "port": 60,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    45,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.95,
+   "ceil": 291.9,
+   "sal": 49900,
+   "own": 165.1,
+   "top1": 1.6,
+   "cash": 61.6,
+   "port": 61,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    45,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.83,
+   "ceil": 286.2,
+   "sal": 50000,
+   "own": 187.9,
+   "top1": 1.6,
+   "cash": 59.9,
+   "port": 62,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    43,
+    44,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.69,
+   "ceil": 290.9,
+   "sal": 50000,
+   "own": 197.5,
+   "top1": 1.6,
+   "cash": 59.5,
+   "port": 63,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    43,
+    45,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.07,
+   "ceil": 286.2,
+   "sal": 49900,
+   "own": 183.2,
+   "top1": 1.6,
+   "cash": 54.5,
+   "port": 64,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    43,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.31,
+   "ceil": 278.8,
+   "sal": 50000,
+   "own": 174.5,
+   "top1": 1.6,
+   "cash": 54.5,
+   "port": 65,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    45,
+    58,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 209.93,
+   "ceil": 296.2,
+   "sal": 49800,
+   "own": 228.7,
+   "top1": 1.53,
+   "cash": 78.3,
+   "port": 66,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    45,
+    49,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.7,
+   "ceil": 292.5,
+   "sal": 49800,
+   "own": 215.6,
+   "top1": 1.53,
+   "cash": 73.6,
+   "port": 67,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    40,
+    42,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.49,
+   "ceil": 291.7,
+   "sal": 50000,
+   "own": 201.1,
+   "top1": 1.53,
+   "cash": 65.9,
+   "port": 68,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    47,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.74,
+   "ceil": 290.9,
+   "sal": 49800,
+   "own": 204.6,
+   "top1": 1.53,
+   "cash": 68.3,
+   "port": 69,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    43,
+    44,
+    45,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.8,
+   "ceil": 287.3,
+   "sal": 49600,
+   "own": 192.4,
+   "top1": 1.53,
+   "cash": 60.9,
+   "port": 70,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    43,
+    55,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.24,
+   "ceil": 286.7,
+   "sal": 49200,
+   "own": 205.2,
+   "top1": 1.53,
+   "cash": 63.6,
+   "port": 71,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    49,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.74,
+   "ceil": 282.5,
+   "sal": 50000,
+   "own": 190.2,
+   "top1": 1.53,
+   "cash": 57.9,
+   "port": 72,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    47,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.18,
+   "ceil": 279.7,
+   "sal": 49400,
+   "own": 175.9,
+   "top1": 1.53,
+   "cash": 50.4,
+   "port": 73,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    48,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.56,
+   "ceil": 288.9,
+   "sal": 49700,
+   "own": 166.6,
+   "top1": 1.47,
+   "cash": 66.7,
+   "port": 74,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    45,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.35,
+   "ceil": 289.8,
+   "sal": 49900,
+   "own": 166.9,
+   "top1": 1.47,
+   "cash": 64.5,
+   "port": 75,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.55,
+   "ceil": 286.9,
+   "sal": 49800,
+   "own": 191.4,
+   "top1": 1.47,
+   "cash": 61.0,
+   "port": 76,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    43,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.04,
+   "ceil": 284.7,
+   "sal": 49500,
+   "own": 158.4,
+   "top1": 1.47,
+   "cash": 60.3,
+   "port": 77,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    15,
+    36,
+    37,
+    39,
+    42,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.88,
+   "ceil": 282.8,
+   "sal": 50000,
+   "own": 223.5,
+   "top1": 1.47,
+   "cash": 51.7,
+   "port": 78,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    46,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.59,
+   "ceil": 279.8,
+   "sal": 49900,
+   "own": 142.1,
+   "top1": 1.47,
+   "cash": 49.8,
+   "port": 79,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    40,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.7,
+   "ceil": 289.4,
+   "sal": 49800,
+   "own": 195.8,
+   "top1": 1.4,
+   "cash": 61.8,
+   "port": 80,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    49,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.08,
+   "ceil": 286.3,
+   "sal": 49600,
+   "own": 199.1,
+   "top1": 1.4,
+   "cash": 62.7,
+   "port": 81,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    49,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.71,
+   "ceil": 285.4,
+   "sal": 50000,
+   "own": 194.8,
+   "top1": 1.4,
+   "cash": 64.3,
+   "port": 82,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    45,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.04,
+   "ceil": 289.9,
+   "sal": 49900,
+   "own": 164.2,
+   "top1": 1.4,
+   "cash": 62.1,
+   "port": 83,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    40,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.8,
+   "ceil": 281.9,
+   "sal": 50000,
+   "own": 229.6,
+   "top1": 1.4,
+   "cash": 54.9,
+   "port": 84,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    44,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.76,
+   "ceil": 283.4,
+   "sal": 49900,
+   "own": 178.3,
+   "top1": 1.4,
+   "cash": 52.3,
+   "port": 85,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    48,
+    49,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.34,
+   "ceil": 278.8,
+   "sal": 49300,
+   "own": 144.7,
+   "top1": 1.4,
+   "cash": 48.7,
+   "port": 86,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    42,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.0,
+   "ceil": 292.8,
+   "sal": 49800,
+   "own": 201.9,
+   "top1": 1.33,
+   "cash": 66.1,
+   "port": 87,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    43,
+    45,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.22,
+   "ceil": 289.4,
+   "sal": 50000,
+   "own": 200.1,
+   "top1": 1.33,
+   "cash": 62.1,
+   "port": 88,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    45,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.14,
+   "ceil": 293.1,
+   "sal": 49700,
+   "own": 169.9,
+   "top1": 1.33,
+   "cash": 62.5,
+   "port": 89,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    44,
+    45,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.83,
+   "ceil": 288.3,
+   "sal": 49300,
+   "own": 215.4,
+   "top1": 1.33,
+   "cash": 63.2,
+   "port": 90,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    43,
+    45,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.97,
+   "ceil": 286.5,
+   "sal": 48200,
+   "own": 193.1,
+   "top1": 1.33,
+   "cash": 56.1,
+   "port": 91,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    45,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.63,
+   "ceil": 289.0,
+   "sal": 49700,
+   "own": 163.8,
+   "top1": 1.33,
+   "cash": 60.0,
+   "port": 92,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    39,
+    42,
+    43,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.18,
+   "ceil": 287.5,
+   "sal": 49800,
+   "own": 181.0,
+   "top1": 1.33,
+   "cash": 52.3,
+   "port": 93,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    45,
+    53,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.07,
+   "ceil": 291.1,
+   "sal": 49300,
+   "own": 171.6,
+   "top1": 1.33,
+   "cash": 56.7,
+   "port": 94,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    19,
+    36,
+    37,
+    39,
+    42,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.42,
+   "ceil": 284.4,
+   "sal": 49900,
+   "own": 222.0,
+   "top1": 1.33,
+   "cash": 55.7,
+   "port": 95,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    44,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.01,
+   "ceil": 279.2,
+   "sal": 49500,
+   "own": 190.3,
+   "top1": 1.33,
+   "cash": 44.5,
+   "port": 96,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    43,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.7,
+   "ceil": 289.5,
+   "sal": 49600,
+   "own": 195.6,
+   "top1": 1.27,
+   "cash": 63.5,
+   "port": 97,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    46,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.3,
+   "ceil": 290.9,
+   "sal": 49400,
+   "own": 205.5,
+   "top1": 1.27,
+   "cash": 61.3,
+   "port": 98,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    45,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.17,
+   "ceil": 290.2,
+   "sal": 49300,
+   "own": 165.4,
+   "top1": 1.27,
+   "cash": 59.9,
+   "port": 99,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    39,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.32,
+   "ceil": 284.8,
+   "sal": 49500,
+   "own": 212.3,
+   "top1": 1.27,
+   "cash": 57.7,
+   "port": 100,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    39,
+    42,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.62,
+   "ceil": 283.2,
+   "sal": 49900,
+   "own": 198.3,
+   "top1": 1.27,
+   "cash": 53.6,
+   "port": 101,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    40,
+    42,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.25,
+   "ceil": 275.3,
+   "sal": 49900,
+   "own": 173.0,
+   "top1": 1.27,
+   "cash": 41.9,
+   "port": 102,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    43,
+    44,
+    45,
+    46
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.3,
+   "ceil": 274.0,
+   "sal": 49700,
+   "own": 178.8,
+   "top1": 1.27,
+   "cash": 36.5,
+   "port": 103,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    37,
+    42,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.75,
+   "ceil": 291.8,
+   "sal": 49900,
+   "own": 235.0,
+   "top1": 1.2,
+   "cash": 68.9,
+   "port": 104,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    40,
+    45,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.45,
+   "ceil": 287.9,
+   "sal": 49900,
+   "own": 218.0,
+   "top1": 1.2,
+   "cash": 62.7,
+   "port": 105,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    55,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.91,
+   "ceil": 289.9,
+   "sal": 49400,
+   "own": 205.0,
+   "top1": 1.2,
+   "cash": 63.3,
+   "port": 106,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    46,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.17,
+   "ceil": 285.4,
+   "sal": 49600,
+   "own": 198.5,
+   "top1": 1.2,
+   "cash": 61.5,
+   "port": 107,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    37,
+    47,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.69,
+   "ceil": 285.7,
+   "sal": 49300,
+   "own": 195.3,
+   "top1": 1.2,
+   "cash": 58.3,
+   "port": 108,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    48,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.9,
+   "ceil": 285.1,
+   "sal": 49600,
+   "own": 194.1,
+   "top1": 1.2,
+   "cash": 59.2,
+   "port": 109,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    40,
+    44,
+    45,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.27,
+   "ceil": 282.9,
+   "sal": 48800,
+   "own": 185.5,
+   "top1": 1.2,
+   "cash": 55.4,
+   "port": 110,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    47,
+    49,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.22,
+   "ceil": 283.9,
+   "sal": 49700,
+   "own": 161.2,
+   "top1": 1.2,
+   "cash": 57.7,
+   "port": 111,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    43,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.9,
+   "ceil": 285.0,
+   "sal": 49900,
+   "own": 152.9,
+   "top1": 1.2,
+   "cash": 54.1,
+   "port": 112,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    47,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.0,
+   "ceil": 283.1,
+   "sal": 48800,
+   "own": 193.0,
+   "top1": 1.2,
+   "cash": 55.3,
+   "port": 113,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    39,
+    40,
+    43,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.49,
+   "ceil": 281.7,
+   "sal": 49900,
+   "own": 204.1,
+   "top1": 1.2,
+   "cash": 47.5,
+   "port": 114,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    43,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.22,
+   "ceil": 279.5,
+   "sal": 49200,
+   "own": 178.7,
+   "top1": 1.2,
+   "cash": 50.1,
+   "port": 115,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    48,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.8,
+   "ceil": 277.6,
+   "sal": 49600,
+   "own": 171.0,
+   "top1": 1.2,
+   "cash": 46.5,
+   "port": 116,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    43,
+    44,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.05,
+   "ceil": 270.9,
+   "sal": 49700,
+   "own": 171.5,
+   "top1": 1.2,
+   "cash": 36.1,
+   "port": 117,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    45,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.02,
+   "ceil": 274.6,
+   "sal": 47900,
+   "own": 183.0,
+   "top1": 1.2,
+   "cash": 36.6,
+   "port": 118,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    41,
+    42,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.49,
+   "ceil": 265.3,
+   "sal": 49300,
+   "own": 160.6,
+   "top1": 1.2,
+   "cash": 30.1,
+   "port": 119,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.96,
+   "ceil": 289.4,
+   "sal": 49800,
+   "own": 246.0,
+   "top1": 1.13,
+   "cash": 63.7,
+   "port": 120,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    45,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.91,
+   "ceil": 292.0,
+   "sal": 48900,
+   "own": 169.0,
+   "top1": 1.13,
+   "cash": 62.2,
+   "port": 121,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    45,
+    54,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.73,
+   "ceil": 289.0,
+   "sal": 49800,
+   "own": 208.0,
+   "top1": 1.13,
+   "cash": 62.3,
+   "port": 122,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    37,
+    39,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.31,
+   "ceil": 285.4,
+   "sal": 49500,
+   "own": 223.3,
+   "top1": 1.13,
+   "cash": 60.0,
+   "port": 123,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    46,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.17,
+   "ceil": 290.6,
+   "sal": 50000,
+   "own": 204.4,
+   "top1": 1.13,
+   "cash": 63.1,
+   "port": 124,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    48,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.92,
+   "ceil": 287.4,
+   "sal": 50000,
+   "own": 197.1,
+   "top1": 1.13,
+   "cash": 62.1,
+   "port": 125,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    42,
+    55,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.04,
+   "ceil": 285.5,
+   "sal": 49700,
+   "own": 163.8,
+   "top1": 1.13,
+   "cash": 57.7,
+   "port": 126,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    45,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.69,
+   "ceil": 288.9,
+   "sal": 48600,
+   "own": 194.5,
+   "top1": 1.13,
+   "cash": 52.8,
+   "port": 127,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    47,
+    48,
+    51,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.54,
+   "ceil": 284.3,
+   "sal": 49600,
+   "own": 192.1,
+   "top1": 1.13,
+   "cash": 55.3,
+   "port": 128,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    45,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.76,
+   "ceil": 285.9,
+   "sal": 49200,
+   "own": 186.1,
+   "top1": 1.13,
+   "cash": 50.1,
+   "port": 129,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    44,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.39,
+   "ceil": 279.7,
+   "sal": 49300,
+   "own": 148.1,
+   "top1": 1.13,
+   "cash": 53.5,
+   "port": 130,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    44,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.08,
+   "ceil": 279.9,
+   "sal": 49200,
+   "own": 227.8,
+   "top1": 1.13,
+   "cash": 51.1,
+   "port": 131,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    40,
+    42,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.22,
+   "ceil": 278.0,
+   "sal": 49900,
+   "own": 179.3,
+   "top1": 1.13,
+   "cash": 43.3,
+   "port": 132,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    49,
+    53,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.15,
+   "ceil": 278.6,
+   "sal": 49400,
+   "own": 181.5,
+   "top1": 1.13,
+   "cash": 45.9,
+   "port": 133,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    37,
+    42,
+    43,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.1,
+   "ceil": 277.8,
+   "sal": 48900,
+   "own": 222.9,
+   "top1": 1.13,
+   "cash": 39.3,
+   "port": 134,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    47,
+    55,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.33,
+   "ceil": 290.8,
+   "sal": 49800,
+   "own": 216.5,
+   "top1": 1.07,
+   "cash": 72.5,
+   "port": 135,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    45,
+    58,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 207.14,
+   "ceil": 292.0,
+   "sal": 49800,
+   "own": 227.3,
+   "top1": 1.07,
+   "cash": 75.3,
+   "port": 136,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    19,
+    36,
+    37,
+    42,
+    43,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.44,
+   "ceil": 290.6,
+   "sal": 48700,
+   "own": 240.0,
+   "top1": 1.07,
+   "cash": 64.3,
+   "port": 137,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    44,
+    47,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.93,
+   "ceil": 286.2,
+   "sal": 49700,
+   "own": 160.6,
+   "top1": 1.07,
+   "cash": 66.5,
+   "port": 138,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    43,
+    45,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.87,
+   "ceil": 288.9,
+   "sal": 49900,
+   "own": 178.9,
+   "top1": 1.07,
+   "cash": 66.7,
+   "port": 139,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    45,
+    46,
+    47,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.36,
+   "ceil": 289.0,
+   "sal": 49500,
+   "own": 167.4,
+   "top1": 1.07,
+   "cash": 63.5,
+   "port": 140,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    45,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.16,
+   "ceil": 287.6,
+   "sal": 49300,
+   "own": 210.2,
+   "top1": 1.07,
+   "cash": 56.3,
+   "port": 141,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    43,
+    44,
+    45,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.11,
+   "ceil": 284.2,
+   "sal": 49200,
+   "own": 186.1,
+   "top1": 1.07,
+   "cash": 55.7,
+   "port": 142,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    41,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.52,
+   "ceil": 288.1,
+   "sal": 48800,
+   "own": 194.2,
+   "top1": 1.07,
+   "cash": 55.3,
+   "port": 143,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    44,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.31,
+   "ceil": 282.7,
+   "sal": 49800,
+   "own": 181.6,
+   "top1": 1.07,
+   "cash": 55.1,
+   "port": 144,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    44,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.25,
+   "ceil": 281.9,
+   "sal": 49100,
+   "own": 155.0,
+   "top1": 1.07,
+   "cash": 54.4,
+   "port": 145,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    51,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.14,
+   "ceil": 281.0,
+   "sal": 48600,
+   "own": 191.8,
+   "top1": 1.07,
+   "cash": 56.1,
+   "port": 146,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    44,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.13,
+   "ceil": 281.5,
+   "sal": 48900,
+   "own": 151.8,
+   "top1": 1.07,
+   "cash": 56.1,
+   "port": 147,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    43,
+    44,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.78,
+   "ceil": 279.3,
+   "sal": 50000,
+   "own": 172.8,
+   "top1": 1.07,
+   "cash": 52.0,
+   "port": 148,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    44,
+    45,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.46,
+   "ceil": 283.4,
+   "sal": 49800,
+   "own": 179.9,
+   "top1": 1.07,
+   "cash": 49.9,
+   "port": 149,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    42,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.32,
+   "ceil": 283.4,
+   "sal": 49700,
+   "own": 176.1,
+   "top1": 1.07,
+   "cash": 47.7,
+   "port": 150,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    44,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.98,
+   "ceil": 278.8,
+   "sal": 49100,
+   "own": 147.7,
+   "top1": 1.07,
+   "cash": 55.0,
+   "port": 151,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    47,
+    48,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.56,
+   "ceil": 281.9,
+   "sal": 49800,
+   "own": 175.4,
+   "top1": 1.07,
+   "cash": 49.1,
+   "port": 152,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    43,
+    45,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.03,
+   "ceil": 277.4,
+   "sal": 47700,
+   "own": 190.4,
+   "top1": 1.07,
+   "cash": 37.8,
+   "port": 153,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    41,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.21,
+   "ceil": 274.1,
+   "sal": 48300,
+   "own": 184.3,
+   "top1": 1.07,
+   "cash": 38.4,
+   "port": 154,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    42,
+    45,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.14,
+   "ceil": 274.2,
+   "sal": 49300,
+   "own": 178.0,
+   "top1": 1.07,
+   "cash": 35.3,
+   "port": 155,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    44,
+    45,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.24,
+   "ceil": 272.1,
+   "sal": 49300,
+   "own": 174.8,
+   "top1": 1.07,
+   "cash": 35.2,
+   "port": 156,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    37,
+    40,
+    43,
+    44,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.44,
+   "ceil": 265.9,
+   "sal": 49700,
+   "own": 196.5,
+   "top1": 1.07,
+   "cash": 30.8,
+   "port": 157,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    47,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.68,
+   "ceil": 287.4,
+   "sal": 49300,
+   "own": 163.1,
+   "top1": 1.0,
+   "cash": 64.9,
+   "port": 158,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    41,
+    45,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.04,
+   "ceil": 287.0,
+   "sal": 49700,
+   "own": 217.6,
+   "top1": 1.0,
+   "cash": 62.3,
+   "port": 159,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    49,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.22,
+   "ceil": 286.7,
+   "sal": 49500,
+   "own": 161.2,
+   "top1": 1.0,
+   "cash": 62.5,
+   "port": 160,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    44,
+    45,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.05,
+   "ceil": 289.7,
+   "sal": 49900,
+   "own": 162.0,
+   "top1": 1.0,
+   "cash": 60.3,
+   "port": 161,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    45,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.76,
+   "ceil": 289.3,
+   "sal": 49100,
+   "own": 164.9,
+   "top1": 1.0,
+   "cash": 61.1,
+   "port": 162,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    43,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.75,
+   "ceil": 284.3,
+   "sal": 49500,
+   "own": 161.2,
+   "top1": 1.0,
+   "cash": 59.9,
+   "port": 163,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    37,
+    41,
+    45,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.56,
+   "ceil": 283.8,
+   "sal": 49500,
+   "own": 219.2,
+   "top1": 1.0,
+   "cash": 56.7,
+   "port": 164,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    47,
+    49,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.57,
+   "ceil": 282.0,
+   "sal": 50000,
+   "own": 197.4,
+   "top1": 1.0,
+   "cash": 56.8,
+   "port": 165,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    45,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.64,
+   "ceil": 285.4,
+   "sal": 49800,
+   "own": 182.7,
+   "top1": 1.0,
+   "cash": 51.7,
+   "port": 166,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    37,
+    40,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.47,
+   "ceil": 280.0,
+   "sal": 50000,
+   "own": 198.2,
+   "top1": 1.0,
+   "cash": 52.7,
+   "port": 167,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    3,
+    36,
+    42,
+    45,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.28,
+   "ceil": 283.5,
+   "sal": 48700,
+   "own": 180.0,
+   "top1": 1.0,
+   "cash": 49.8,
+   "port": 168,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    46,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.81,
+   "ceil": 285.0,
+   "sal": 49800,
+   "own": 182.7,
+   "top1": 1.0,
+   "cash": 48.1,
+   "port": 169,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    42,
+    45,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.83,
+   "ceil": 280.2,
+   "sal": 49600,
+   "own": 174.8,
+   "top1": 1.0,
+   "cash": 47.4,
+   "port": 170,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    44,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.4,
+   "ceil": 275.6,
+   "sal": 49400,
+   "own": 167.9,
+   "top1": 1.0,
+   "cash": 48.5,
+   "port": 171,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    44,
+    45,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.58,
+   "ceil": 274.3,
+   "sal": 49500,
+   "own": 180.3,
+   "top1": 1.0,
+   "cash": 39.5,
+   "port": 172,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    3,
+    37,
+    41,
+    42,
+    43,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.8,
+   "ceil": 265.6,
+   "sal": 49500,
+   "own": 195.3,
+   "top1": 1.0,
+   "cash": 29.8,
+   "port": 173,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    40,
+    44,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.03,
+   "ceil": 287.9,
+   "sal": 49600,
+   "own": 195.6,
+   "top1": 0.93,
+   "cash": 61.3,
+   "port": 174,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    45,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.73,
+   "ceil": 288.8,
+   "sal": 49600,
+   "own": 190.6,
+   "top1": 0.93,
+   "cash": 52.3,
+   "port": 175,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    45,
+    47,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.96,
+   "ceil": 283.7,
+   "sal": 48400,
+   "own": 185.8,
+   "top1": 0.93,
+   "cash": 52.5,
+   "port": 176,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    45,
+    48,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.62,
+   "ceil": 284.0,
+   "sal": 48700,
+   "own": 164.5,
+   "top1": 0.93,
+   "cash": 55.1,
+   "port": 177,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    43,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.49,
+   "ceil": 282.6,
+   "sal": 49200,
+   "own": 186.0,
+   "top1": 0.93,
+   "cash": 52.0,
+   "port": 178,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    40,
+    58,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.14,
+   "ceil": 282.9,
+   "sal": 49500,
+   "own": 157.3,
+   "top1": 0.93,
+   "cash": 53.8,
+   "port": 179,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    47,
+    48,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.87,
+   "ceil": 284.8,
+   "sal": 49400,
+   "own": 189.3,
+   "top1": 0.93,
+   "cash": 50.5,
+   "port": 180,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    46,
+    47,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.64,
+   "ceil": 280.9,
+   "sal": 49600,
+   "own": 191.5,
+   "top1": 0.93,
+   "cash": 54.1,
+   "port": 181,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    5,
+    36,
+    37,
+    39,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.35,
+   "ceil": 279.9,
+   "sal": 49900,
+   "own": 208.2,
+   "top1": 0.93,
+   "cash": 53.3,
+   "port": 182,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    44,
+    45,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.05,
+   "ceil": 282.5,
+   "sal": 49600,
+   "own": 179.5,
+   "top1": 0.93,
+   "cash": 50.5,
+   "port": 183,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    46,
+    48,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.67,
+   "ceil": 279.7,
+   "sal": 50000,
+   "own": 187.0,
+   "top1": 0.93,
+   "cash": 50.7,
+   "port": 184,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    39,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.07,
+   "ceil": 279.6,
+   "sal": 49800,
+   "own": 195.9,
+   "top1": 0.93,
+   "cash": 47.1,
+   "port": 185,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    47,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.99,
+   "ceil": 279.0,
+   "sal": 48600,
+   "own": 177.8,
+   "top1": 0.93,
+   "cash": 44.9,
+   "port": 186,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    46,
+    47,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.77,
+   "ceil": 278.2,
+   "sal": 49900,
+   "own": 139.5,
+   "top1": 0.93,
+   "cash": 46.8,
+   "port": 187,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    44,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.94,
+   "ceil": 273.5,
+   "sal": 49800,
+   "own": 162.4,
+   "top1": 0.93,
+   "cash": 42.5,
+   "port": 188,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    42,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.16,
+   "ceil": 268.6,
+   "sal": 49300,
+   "own": 167.5,
+   "top1": 0.93,
+   "cash": 33.2,
+   "port": 189,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    47,
+    48,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.65,
+   "ceil": 291.1,
+   "sal": 48400,
+   "own": 220.9,
+   "top1": 0.87,
+   "cash": 70.6,
+   "port": 190,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    43,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.08,
+   "ceil": 290.7,
+   "sal": 49800,
+   "own": 214.7,
+   "top1": 0.87,
+   "cash": 65.6,
+   "port": 191,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    42,
+    43,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.88,
+   "ceil": 284.6,
+   "sal": 49100,
+   "own": 213.2,
+   "top1": 0.87,
+   "cash": 58.4,
+   "port": 192,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    47,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.83,
+   "ceil": 288.3,
+   "sal": 49900,
+   "own": 161.5,
+   "top1": 0.87,
+   "cash": 61.5,
+   "port": 193,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    47,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.38,
+   "ceil": 288.1,
+   "sal": 50000,
+   "own": 196.7,
+   "top1": 0.87,
+   "cash": 57.8,
+   "port": 194,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    39,
+    41,
+    43,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.03,
+   "ceil": 284.9,
+   "sal": 50000,
+   "own": 176.9,
+   "top1": 0.87,
+   "cash": 51.1,
+   "port": 195,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    42,
+    55,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.93,
+   "ceil": 282.3,
+   "sal": 49400,
+   "own": 197.2,
+   "top1": 0.87,
+   "cash": 59.7,
+   "port": 196,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    43,
+    44,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.46,
+   "ceil": 280.7,
+   "sal": 49700,
+   "own": 203.7,
+   "top1": 0.87,
+   "cash": 53.7,
+   "port": 197,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    43,
+    54,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.49,
+   "ceil": 283.3,
+   "sal": 49900,
+   "own": 153.4,
+   "top1": 0.87,
+   "cash": 50.9,
+   "port": 198,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    48,
+    53,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.81,
+   "ceil": 286.6,
+   "sal": 49400,
+   "own": 199.6,
+   "top1": 0.87,
+   "cash": 48.3,
+   "port": 199,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    39,
+    40,
+    42,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.69,
+   "ceil": 282.9,
+   "sal": 50000,
+   "own": 170.2,
+   "top1": 0.87,
+   "cash": 45.5,
+   "port": 200,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    48,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.62,
+   "ceil": 281.1,
+   "sal": 49000,
+   "own": 188.1,
+   "top1": 0.87,
+   "cash": 50.9,
+   "port": 201,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    39,
+    41,
+    42,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.28,
+   "ceil": 282.1,
+   "sal": 49800,
+   "own": 169.8,
+   "top1": 0.87,
+   "cash": 46.3,
+   "port": 202,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    37,
+    43,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.75,
+   "ceil": 277.2,
+   "sal": 49800,
+   "own": 201.8,
+   "top1": 0.87,
+   "cash": 47.5,
+   "port": 203,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    41,
+    42,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.81,
+   "ceil": 277.1,
+   "sal": 49700,
+   "own": 178.8,
+   "top1": 0.87,
+   "cash": 44.1,
+   "port": 204,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    44,
+    46,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.35,
+   "ceil": 275.6,
+   "sal": 49500,
+   "own": 138.8,
+   "top1": 0.87,
+   "cash": 41.9,
+   "port": 205,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    47,
+    49,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.07,
+   "ceil": 276.2,
+   "sal": 50000,
+   "own": 166.7,
+   "top1": 0.87,
+   "cash": 38.8,
+   "port": 206,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    42,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.7,
+   "ceil": 273.8,
+   "sal": 50000,
+   "own": 158.3,
+   "top1": 0.87,
+   "cash": 40.9,
+   "port": 207,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    40,
+    43,
+    47,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.99,
+   "ceil": 272.5,
+   "sal": 49100,
+   "own": 157.9,
+   "top1": 0.87,
+   "cash": 35.9,
+   "port": 208,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    39,
+    40,
+    41,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.62,
+   "ceil": 269.9,
+   "sal": 49900,
+   "own": 171.4,
+   "top1": 0.87,
+   "cash": 36.3,
+   "port": 209,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    43,
+    44,
+    45,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.17,
+   "ceil": 275.1,
+   "sal": 48700,
+   "own": 183.3,
+   "top1": 0.87,
+   "cash": 37.5,
+   "port": 210,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    40,
+    42,
+    43,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.8,
+   "ceil": 271.9,
+   "sal": 48900,
+   "own": 175.7,
+   "top1": 0.87,
+   "cash": 34.7,
+   "port": 211,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    39,
+    40,
+    41,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.28,
+   "ceil": 267.7,
+   "sal": 49700,
+   "own": 166.0,
+   "top1": 0.87,
+   "cash": 33.3,
+   "port": 212,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    44,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.7,
+   "ceil": 264.8,
+   "sal": 48900,
+   "own": 162.0,
+   "top1": 0.87,
+   "cash": 29.8,
+   "port": 213,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    44,
+    46,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 184.23,
+   "ceil": 263.4,
+   "sal": 49300,
+   "own": 155.8,
+   "top1": 0.87,
+   "cash": 26.9,
+   "port": 214,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    43,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 206.63,
+   "ceil": 292.4,
+   "sal": 49200,
+   "own": 204.3,
+   "top1": 0.8,
+   "cash": 64.4,
+   "port": 215,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    48,
+    58,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.48,
+   "ceil": 286.9,
+   "sal": 48800,
+   "own": 207.4,
+   "top1": 0.8,
+   "cash": 62.3,
+   "port": 216,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    20,
+    36,
+    37,
+    39,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.78,
+   "ceil": 290.6,
+   "sal": 49400,
+   "own": 250.3,
+   "top1": 0.8,
+   "cash": 56.5,
+   "port": 217,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    41,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.7,
+   "ceil": 284.6,
+   "sal": 49000,
+   "own": 186.7,
+   "top1": 0.8,
+   "cash": 48.2,
+   "port": 218,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    45,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.08,
+   "ceil": 283.8,
+   "sal": 49400,
+   "own": 180.3,
+   "top1": 0.8,
+   "cash": 47.3,
+   "port": 219,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    42,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.03,
+   "ceil": 278.3,
+   "sal": 49400,
+   "own": 173.9,
+   "top1": 0.8,
+   "cash": 48.3,
+   "port": 220,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    45,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.59,
+   "ceil": 278.5,
+   "sal": 49800,
+   "own": 171.3,
+   "top1": 0.8,
+   "cash": 46.8,
+   "port": 221,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    49,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.31,
+   "ceil": 278.2,
+   "sal": 49100,
+   "own": 142.5,
+   "top1": 0.8,
+   "cash": 49.8,
+   "port": 222,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    41,
+    42,
+    45,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.27,
+   "ceil": 279.9,
+   "sal": 49700,
+   "own": 170.9,
+   "top1": 0.8,
+   "cash": 44.5,
+   "port": 223,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    48,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.53,
+   "ceil": 276.4,
+   "sal": 50000,
+   "own": 165.6,
+   "top1": 0.8,
+   "cash": 45.7,
+   "port": 224,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    40,
+    41,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.11,
+   "ceil": 276.0,
+   "sal": 49100,
+   "own": 179.6,
+   "top1": 0.8,
+   "cash": 41.8,
+   "port": 225,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    43,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.63,
+   "ceil": 276.8,
+   "sal": 49400,
+   "own": 166.7,
+   "top1": 0.8,
+   "cash": 42.9,
+   "port": 226,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    5,
+    36,
+    37,
+    44,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.3,
+   "ceil": 273.4,
+   "sal": 49700,
+   "own": 190.8,
+   "top1": 0.8,
+   "cash": 40.5,
+   "port": 227,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    37,
+    39,
+    41,
+    43,
+    44
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.6,
+   "ceil": 272.7,
+   "sal": 48600,
+   "own": 211.1,
+   "top1": 0.8,
+   "cash": 34.2,
+   "port": 228,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    42,
+    44,
+    46,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.14,
+   "ceil": 267.1,
+   "sal": 49200,
+   "own": 146.9,
+   "top1": 0.8,
+   "cash": 29.7,
+   "port": 229,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    47,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.58,
+   "ceil": 289.7,
+   "sal": 48400,
+   "own": 200.8,
+   "top1": 0.73,
+   "cash": 60.2,
+   "port": 230,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    45,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.72,
+   "ceil": 289.4,
+   "sal": 48700,
+   "own": 214.4,
+   "top1": 0.73,
+   "cash": 57.7,
+   "port": 231,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    43,
+    47,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.78,
+   "ceil": 283.7,
+   "sal": 49300,
+   "own": 162.1,
+   "top1": 0.73,
+   "cash": 57.5,
+   "port": 232,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    45,
+    54,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.76,
+   "ceil": 288.4,
+   "sal": 49300,
+   "own": 165.8,
+   "top1": 0.73,
+   "cash": 57.3,
+   "port": 233,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    43,
+    55,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.39,
+   "ceil": 280.6,
+   "sal": 49600,
+   "own": 200.4,
+   "top1": 0.73,
+   "cash": 59.0,
+   "port": 234,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    45,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.22,
+   "ceil": 283.5,
+   "sal": 49000,
+   "own": 185.7,
+   "top1": 0.73,
+   "cash": 52.5,
+   "port": 235,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    42,
+    43,
+    45,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.61,
+   "ceil": 283.7,
+   "sal": 49300,
+   "own": 179.8,
+   "top1": 0.73,
+   "cash": 47.8,
+   "port": 236,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    39,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.18,
+   "ceil": 282.3,
+   "sal": 49200,
+   "own": 196.2,
+   "top1": 0.73,
+   "cash": 49.0,
+   "port": 237,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    47,
+    53,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.09,
+   "ceil": 283.4,
+   "sal": 48700,
+   "own": 154.4,
+   "top1": 0.73,
+   "cash": 50.3,
+   "port": 238,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    44,
+    45,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.59,
+   "ceil": 281.2,
+   "sal": 49700,
+   "own": 186.8,
+   "top1": 0.73,
+   "cash": 46.6,
+   "port": 239,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    41,
+    45,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.58,
+   "ceil": 283.3,
+   "sal": 48500,
+   "own": 210.0,
+   "top1": 0.73,
+   "cash": 48.7,
+   "port": 240,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    41,
+    56,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.59,
+   "ceil": 282.3,
+   "sal": 49700,
+   "own": 151.5,
+   "top1": 0.73,
+   "cash": 47.3,
+   "port": 241,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    49,
+    56,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.43,
+   "ceil": 281.5,
+   "sal": 48600,
+   "own": 186.8,
+   "top1": 0.73,
+   "cash": 48.7,
+   "port": 242,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    40,
+    41,
+    43,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.24,
+   "ceil": 278.6,
+   "sal": 48800,
+   "own": 168.3,
+   "top1": 0.73,
+   "cash": 43.7,
+   "port": 243,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    13,
+    36,
+    37,
+    43,
+    44,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.82,
+   "ceil": 276.4,
+   "sal": 49400,
+   "own": 210.2,
+   "top1": 0.73,
+   "cash": 44.3,
+   "port": 244,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    49,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.37,
+   "ceil": 278.0,
+   "sal": 48100,
+   "own": 145.3,
+   "top1": 0.73,
+   "cash": 44.1,
+   "port": 245,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    42,
+    43,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.09,
+   "ceil": 282.8,
+   "sal": 49900,
+   "own": 144.0,
+   "top1": 0.73,
+   "cash": 45.1,
+   "port": 246,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    37,
+    39,
+    49,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.05,
+   "ceil": 276.3,
+   "sal": 49800,
+   "own": 199.9,
+   "top1": 0.73,
+   "cash": 40.5,
+   "port": 247,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    37,
+    41,
+    51,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.05,
+   "ceil": 272.6,
+   "sal": 49800,
+   "own": 189.7,
+   "top1": 0.73,
+   "cash": 41.3,
+   "port": 248,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    44,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.43,
+   "ceil": 274.9,
+   "sal": 49400,
+   "own": 163.0,
+   "top1": 0.73,
+   "cash": 40.6,
+   "port": 249,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    37,
+    39,
+    41,
+    42,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.93,
+   "ceil": 273.9,
+   "sal": 49300,
+   "own": 227.9,
+   "top1": 0.73,
+   "cash": 35.2,
+   "port": 250,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    44,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.5,
+   "ceil": 269.2,
+   "sal": 49800,
+   "own": 151.7,
+   "top1": 0.73,
+   "cash": 37.1,
+   "port": 251,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    43,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.38,
+   "ceil": 289.3,
+   "sal": 49000,
+   "own": 198.3,
+   "top1": 0.67,
+   "cash": 59.2,
+   "port": 252,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    45,
+    47,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.09,
+   "ceil": 290.4,
+   "sal": 48900,
+   "own": 166.4,
+   "top1": 0.67,
+   "cash": 60.3,
+   "port": 253,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    44,
+    45,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.93,
+   "ceil": 283.4,
+   "sal": 49900,
+   "own": 192.2,
+   "top1": 0.67,
+   "cash": 51.4,
+   "port": 254,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    44,
+    45,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.77,
+   "ceil": 280.8,
+   "sal": 49900,
+   "own": 164.5,
+   "top1": 0.67,
+   "cash": 57.8,
+   "port": 255,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    39,
+    42,
+    44,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.58,
+   "ceil": 278.4,
+   "sal": 49300,
+   "own": 197.5,
+   "top1": 0.67,
+   "cash": 43.3,
+   "port": 256,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    41,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.02,
+   "ceil": 272.8,
+   "sal": 49700,
+   "own": 170.0,
+   "top1": 0.67,
+   "cash": 38.1,
+   "port": 257,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    44,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.41,
+   "ceil": 270.1,
+   "sal": 49800,
+   "own": 152.2,
+   "top1": 0.67,
+   "cash": 38.7,
+   "port": 258,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    48,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.38,
+   "ceil": 273.9,
+   "sal": 49400,
+   "own": 159.5,
+   "top1": 0.67,
+   "cash": 35.7,
+   "port": 259,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    37,
+    40,
+    45,
+    47,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.06,
+   "ceil": 268.6,
+   "sal": 47700,
+   "own": 207.1,
+   "top1": 0.67,
+   "cash": 29.1,
+   "port": 260,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    43,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.03,
+   "ceil": 281.8,
+   "sal": 49000,
+   "own": 231.7,
+   "top1": 0.6,
+   "cash": 51.5,
+   "port": 261,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    45,
+    48,
+    49,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.25,
+   "ceil": 283.7,
+   "sal": 48900,
+   "own": 156.9,
+   "top1": 0.6,
+   "cash": 48.2,
+   "port": 262,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    37,
+    45,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.12,
+   "ceil": 284.1,
+   "sal": 49200,
+   "own": 206.5,
+   "top1": 0.6,
+   "cash": 48.0,
+   "port": 263,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    43,
+    45,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.82,
+   "ceil": 281.5,
+   "sal": 49100,
+   "own": 174.5,
+   "top1": 0.6,
+   "cash": 42.8,
+   "port": 264,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    45,
+    47,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.03,
+   "ceil": 279.9,
+   "sal": 49800,
+   "own": 174.3,
+   "top1": 0.6,
+   "cash": 45.5,
+   "port": 265,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    48,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.78,
+   "ceil": 277.2,
+   "sal": 48900,
+   "own": 142.3,
+   "top1": 0.6,
+   "cash": 46.5,
+   "port": 266,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    41,
+    43,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.31,
+   "ceil": 278.2,
+   "sal": 49100,
+   "own": 197.6,
+   "top1": 0.6,
+   "cash": 44.1,
+   "port": 267,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    20,
+    36,
+    37,
+    39,
+    44,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.87,
+   "ceil": 280.4,
+   "sal": 49800,
+   "own": 227.6,
+   "top1": 0.6,
+   "cash": 43.6,
+   "port": 268,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    44,
+    49,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.05,
+   "ceil": 281.3,
+   "sal": 48200,
+   "own": 179.9,
+   "top1": 0.6,
+   "cash": 41.3,
+   "port": 269,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    41,
+    43,
+    53,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.84,
+   "ceil": 276.6,
+   "sal": 50000,
+   "own": 187.8,
+   "top1": 0.6,
+   "cash": 43.7,
+   "port": 270,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    37,
+    41,
+    47,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.78,
+   "ceil": 272.5,
+   "sal": 49000,
+   "own": 197.2,
+   "top1": 0.6,
+   "cash": 43.4,
+   "port": 271,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    39,
+    43,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.57,
+   "ceil": 274.9,
+   "sal": 49600,
+   "own": 178.4,
+   "top1": 0.6,
+   "cash": 38.7,
+   "port": 272,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    44,
+    47,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.45,
+   "ceil": 273.6,
+   "sal": 49800,
+   "own": 160.5,
+   "top1": 0.6,
+   "cash": 38.5,
+   "port": 273,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    41,
+    48,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.92,
+   "ceil": 270.2,
+   "sal": 49700,
+   "own": 141.8,
+   "top1": 0.6,
+   "cash": 42.1,
+   "port": 274,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    44,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.69,
+   "ceil": 270.4,
+   "sal": 49600,
+   "own": 156.5,
+   "top1": 0.6,
+   "cash": 37.4,
+   "port": 275,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    48,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.97,
+   "ceil": 275.0,
+   "sal": 48800,
+   "own": 161.3,
+   "top1": 0.6,
+   "cash": 34.3,
+   "port": 276,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    41,
+    42,
+    44,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 188.03,
+   "ceil": 263.2,
+   "sal": 50000,
+   "own": 159.8,
+   "top1": 0.6,
+   "cash": 29.4,
+   "port": 277,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 205.0,
+   "ceil": 290.1,
+   "sal": 48800,
+   "own": 250.5,
+   "top1": 0.53,
+   "cash": 64.3,
+   "port": 278,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    19,
+    36,
+    37,
+    41,
+    42,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 203.1,
+   "ceil": 286.7,
+   "sal": 49100,
+   "own": 231.2,
+   "top1": 0.53,
+   "cash": 60.9,
+   "port": 279,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    47,
+    48,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.4,
+   "ceil": 280.4,
+   "sal": 49200,
+   "own": 202.3,
+   "top1": 0.53,
+   "cash": 58.7,
+   "port": 280,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    45,
+    54,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.61,
+   "ceil": 282.4,
+   "sal": 49600,
+   "own": 182.9,
+   "top1": 0.53,
+   "cash": 45.9,
+   "port": 281,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    42,
+    48,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.87,
+   "ceil": 276.5,
+   "sal": 49400,
+   "own": 171.2,
+   "top1": 0.53,
+   "cash": 42.6,
+   "port": 282,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    15,
+    36,
+    37,
+    39,
+    41,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.46,
+   "ceil": 276.1,
+   "sal": 49600,
+   "own": 213.4,
+   "top1": 0.53,
+   "cash": 41.4,
+   "port": 283,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    39,
+    44,
+    45,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.24,
+   "ceil": 277.8,
+   "sal": 49600,
+   "own": 183.9,
+   "top1": 0.53,
+   "cash": 40.8,
+   "port": 284,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    42,
+    47,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.66,
+   "ceil": 278.1,
+   "sal": 49200,
+   "own": 167.6,
+   "top1": 0.53,
+   "cash": 40.4,
+   "port": 285,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    15,
+    36,
+    37,
+    40,
+    41,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.86,
+   "ceil": 272.2,
+   "sal": 50000,
+   "own": 202.9,
+   "top1": 0.53,
+   "cash": 39.6,
+   "port": 286,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    20,
+    36,
+    37,
+    39,
+    43,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.92,
+   "ceil": 278.5,
+   "sal": 49000,
+   "own": 223.8,
+   "top1": 0.53,
+   "cash": 36.2,
+   "port": 287,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    41,
+    48,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.6,
+   "ceil": 270.6,
+   "sal": 49600,
+   "own": 163.9,
+   "top1": 0.53,
+   "cash": 35.8,
+   "port": 288,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    42,
+    44,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.91,
+   "ceil": 270.1,
+   "sal": 50000,
+   "own": 152.1,
+   "top1": 0.53,
+   "cash": 38.9,
+   "port": 289,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    41,
+    49,
+    51,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.76,
+   "ceil": 274.1,
+   "sal": 49500,
+   "own": 129.9,
+   "top1": 0.53,
+   "cash": 38.1,
+   "port": 290,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    42,
+    54,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.87,
+   "ceil": 271.9,
+   "sal": 49800,
+   "own": 159.6,
+   "top1": 0.53,
+   "cash": 33.4,
+   "port": 291,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    5,
+    36,
+    39,
+    44,
+    47,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.19,
+   "ceil": 265.9,
+   "sal": 49700,
+   "own": 167.6,
+   "top1": 0.53,
+   "cash": 30.6,
+   "port": 292,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    37,
+    39,
+    41,
+    42,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.76,
+   "ceil": 269.1,
+   "sal": 47400,
+   "own": 204.5,
+   "top1": 0.53,
+   "cash": 28.1,
+   "port": 293,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    37,
+    39,
+    42,
+    43,
+    46
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 179.59,
+   "ceil": 257.5,
+   "sal": 49600,
+   "own": 201.6,
+   "top1": 0.53,
+   "cash": 20.5,
+   "port": 294,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    49,
+    54,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.02,
+   "ceil": 288.4,
+   "sal": 48800,
+   "own": 206.8,
+   "top1": 0.47,
+   "cash": 58.1,
+   "port": 295,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    45,
+    58,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.57,
+   "ceil": 286.0,
+   "sal": 48600,
+   "own": 211.2,
+   "top1": 0.47,
+   "cash": 58.3,
+   "port": 296,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    45,
+    48,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.26,
+   "ceil": 285.9,
+   "sal": 48000,
+   "own": 196.8,
+   "top1": 0.47,
+   "cash": 51.3,
+   "port": 297,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    41,
+    46,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.04,
+   "ceil": 285.4,
+   "sal": 49400,
+   "own": 189.5,
+   "top1": 0.47,
+   "cash": 56.3,
+   "port": 298,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    43,
+    45,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.79,
+   "ceil": 286.9,
+   "sal": 48700,
+   "own": 217.7,
+   "top1": 0.47,
+   "cash": 54.3,
+   "port": 299,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    43,
+    45,
+    47,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.59,
+   "ceil": 283.3,
+   "sal": 47800,
+   "own": 188.2,
+   "top1": 0.47,
+   "cash": 51.5,
+   "port": 300,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    45,
+    47,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.51,
+   "ceil": 283.8,
+   "sal": 49000,
+   "own": 198.8,
+   "top1": 0.47,
+   "cash": 53.7,
+   "port": 301,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    44,
+    45,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.58,
+   "ceil": 279.7,
+   "sal": 48400,
+   "own": 179.2,
+   "top1": 0.47,
+   "cash": 49.7,
+   "port": 302,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    46,
+    48,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.16,
+   "ceil": 277.5,
+   "sal": 50000,
+   "own": 191.1,
+   "top1": 0.47,
+   "cash": 47.9,
+   "port": 303,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    47,
+    49,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.02,
+   "ceil": 276.0,
+   "sal": 49400,
+   "own": 193.1,
+   "top1": 0.47,
+   "cash": 51.7,
+   "port": 304,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    49,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.35,
+   "ceil": 282.7,
+   "sal": 49400,
+   "own": 185.0,
+   "top1": 0.47,
+   "cash": 45.3,
+   "port": 305,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    46,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.5,
+   "ceil": 276.9,
+   "sal": 49100,
+   "own": 140.9,
+   "top1": 0.47,
+   "cash": 43.4,
+   "port": 306,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    45,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.21,
+   "ceil": 281.9,
+   "sal": 49600,
+   "own": 173.5,
+   "top1": 0.47,
+   "cash": 38.7,
+   "port": 307,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    43,
+    53,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.67,
+   "ceil": 275.5,
+   "sal": 49600,
+   "own": 166.1,
+   "top1": 0.47,
+   "cash": 38.3,
+   "port": 308,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    46,
+    49,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.63,
+   "ceil": 274.1,
+   "sal": 50000,
+   "own": 180.9,
+   "top1": 0.47,
+   "cash": 41.9,
+   "port": 309,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    46,
+    47,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.32,
+   "ceil": 274.0,
+   "sal": 48800,
+   "own": 164.1,
+   "top1": 0.47,
+   "cash": 39.4,
+   "port": 310,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    46,
+    49,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.72,
+   "ceil": 271.2,
+   "sal": 50000,
+   "own": 155.5,
+   "top1": 0.47,
+   "cash": 35.9,
+   "port": 311,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    43,
+    51,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.36,
+   "ceil": 270.3,
+   "sal": 48700,
+   "own": 142.8,
+   "top1": 0.47,
+   "cash": 35.1,
+   "port": 312,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    46,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.75,
+   "ceil": 268.8,
+   "sal": 49400,
+   "own": 152.7,
+   "top1": 0.47,
+   "cash": 30.7,
+   "port": 313,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    37,
+    41,
+    44,
+    45,
+    47
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.3,
+   "ceil": 270.2,
+   "sal": 48900,
+   "own": 208.5,
+   "top1": 0.47,
+   "cash": 33.0,
+   "port": 314,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    5,
+    36,
+    39,
+    45,
+    46,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.21,
+   "ceil": 269.7,
+   "sal": 49700,
+   "own": 174.1,
+   "top1": 0.47,
+   "cash": 28.9,
+   "port": 315,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    46,
+    48,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 200.75,
+   "ceil": 284.7,
+   "sal": 48800,
+   "own": 204.6,
+   "top1": 0.4,
+   "cash": 55.6,
+   "port": 316,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    36,
+    37,
+    39,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.57,
+   "ceil": 289.7,
+   "sal": 49200,
+   "own": 192.2,
+   "top1": 0.4,
+   "cash": 47.1,
+   "port": 317,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    45,
+    56,
+    57
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 197.77,
+   "ceil": 283.7,
+   "sal": 50000,
+   "own": 205.2,
+   "top1": 0.4,
+   "cash": 49.3,
+   "port": 318,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    45,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.68,
+   "ceil": 280.6,
+   "sal": 49000,
+   "own": 176.9,
+   "top1": 0.4,
+   "cash": 42.3,
+   "port": 319,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
+    4,
+    36,
+    37,
+    44,
+    48,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.64,
+   "ceil": 275.3,
+   "sal": 49800,
+   "own": 196.1,
+   "top1": 0.4,
+   "cash": 46.3,
+   "port": 320,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    41,
+    45,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.43,
+   "ceil": 279.8,
+   "sal": 48900,
+   "own": 206.8,
+   "top1": 0.4,
+   "cash": 44.1,
+   "port": 321,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    42,
+    45,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.17,
+   "ceil": 279.4,
+   "sal": 48100,
+   "own": 187.9,
+   "top1": 0.4,
+   "cash": 40.1,
+   "port": 322,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    46,
+    48,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.69,
+   "ceil": 275.2,
+   "sal": 49400,
+   "own": 190.8,
+   "top1": 0.4,
+   "cash": 45.9,
+   "port": 323,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    45,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.08,
+   "ceil": 278.6,
+   "sal": 49000,
+   "own": 171.7,
+   "top1": 0.4,
+   "cash": 40.5,
+   "port": 324,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    46,
+    48,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.76,
+   "ceil": 272.2,
+   "sal": 50000,
+   "own": 182.4,
+   "top1": 0.4,
+   "cash": 43.6,
+   "port": 325,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    17,
+    36,
+    37,
+    39,
+    43,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.73,
+   "ceil": 278.0,
+   "sal": 49900,
+   "own": 223.8,
+   "top1": 0.4,
+   "cash": 35.7,
+   "port": 326,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    46,
+    49,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.43,
+   "ceil": 276.0,
+   "sal": 49200,
+   "own": 171.6,
+   "top1": 0.4,
+   "cash": 35.7,
+   "port": 327,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    42,
+    48,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.01,
+   "ceil": 270.7,
+   "sal": 49600,
+   "own": 152.0,
+   "top1": 0.4,
+   "cash": 34.9,
+   "port": 328,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    42,
+    46,
+    48,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.86,
+   "ceil": 269.1,
+   "sal": 50000,
+   "own": 148.7,
+   "top1": 0.4,
+   "cash": 34.5,
+   "port": 329,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    37,
+    40,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.23,
+   "ceil": 270.3,
+   "sal": 49800,
+   "own": 184.7,
+   "top1": 0.4,
+   "cash": 33.7,
+   "port": 330,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    43,
+    44,
+    49,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 188.14,
+   "ceil": 267.7,
+   "sal": 48400,
+   "own": 149.5,
+   "top1": 0.4,
+   "cash": 29.3,
+   "port": 331,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    42,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 180.19,
+   "ceil": 259.6,
+   "sal": 47100,
+   "own": 151.9,
+   "top1": 0.4,
+   "cash": 21.1,
+   "port": 332,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    42,
+    43,
+    55,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 202.86,
+   "ceil": 285.3,
+   "sal": 48800,
+   "own": 205.6,
+   "top1": 0.33,
+   "cash": 62.3,
+   "port": 333,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    42,
+    47,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 201.41,
+   "ceil": 282.7,
+   "sal": 49100,
+   "own": 202.7,
+   "top1": 0.33,
+   "cash": 55.2,
+   "port": 334,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    45,
+    56,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.97,
+   "ceil": 282.5,
+   "sal": 48600,
+   "own": 200.2,
+   "top1": 0.33,
+   "cash": 47.1,
+   "port": 335,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    39,
+    48,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.84,
+   "ceil": 277.7,
+   "sal": 49700,
+   "own": 201.7,
+   "top1": 0.33,
+   "cash": 44.5,
+   "port": 336,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    46,
+    51,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.7,
+   "ceil": 278.9,
+   "sal": 48800,
+   "own": 187.6,
+   "top1": 0.33,
+   "cash": 43.2,
+   "port": 337,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    43,
+    53,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.57,
+   "ceil": 279.5,
+   "sal": 49600,
+   "own": 189.3,
+   "top1": 0.33,
+   "cash": 45.9,
+   "port": 338,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    43,
+    45,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.4,
+   "ceil": 277.8,
+   "sal": 48200,
+   "own": 179.8,
+   "top1": 0.33,
+   "cash": 44.1,
+   "port": 339,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    40,
+    45,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.89,
+   "ceil": 278.5,
+   "sal": 49700,
+   "own": 166.1,
+   "top1": 0.33,
+   "cash": 40.9,
+   "port": 340,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    40,
+    41,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.43,
+   "ceil": 274.9,
+   "sal": 49300,
+   "own": 189.0,
+   "top1": 0.33,
+   "cash": 41.3,
+   "port": 341,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    53,
+    55,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.96,
+   "ceil": 278.0,
+   "sal": 48200,
+   "own": 183.5,
+   "top1": 0.33,
+   "cash": 43.3,
+   "port": 342,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    37,
+    42,
+    53,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.05,
+   "ceil": 278.3,
+   "sal": 49300,
+   "own": 176.8,
+   "top1": 0.33,
+   "cash": 38.5,
+   "port": 343,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    43,
+    49,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.96,
+   "ceil": 273.7,
+   "sal": 48000,
+   "own": 166.0,
+   "top1": 0.33,
+   "cash": 35.3,
+   "port": 344,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    15,
+    36,
+    39,
+    40,
+    41,
+    45
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.31,
+   "ceil": 272.1,
+   "sal": 49400,
+   "own": 194.5,
+   "top1": 0.33,
+   "cash": 32.8,
+   "port": 345,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    41,
+    44,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.26,
+   "ceil": 267.7,
+   "sal": 49100,
+   "own": 182.8,
+   "top1": 0.33,
+   "cash": 33.1,
+   "port": 346,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    42,
+    45,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.82,
+   "ceil": 270.3,
+   "sal": 47700,
+   "own": 175.9,
+   "top1": 0.33,
+   "cash": 29.5,
+   "port": 347,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    46,
+    47,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.8,
+   "ceil": 265.0,
+   "sal": 49400,
+   "own": 155.9,
+   "top1": 0.33,
+   "cash": 27.7,
+   "port": 348,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    44,
+    46,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 186.3,
+   "ceil": 267.9,
+   "sal": 49200,
+   "own": 145.9,
+   "top1": 0.33,
+   "cash": 25.5,
+   "port": 349,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    10,
+    36,
+    39,
+    42,
+    44,
+    49
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 180.86,
+   "ceil": 258.8,
+   "sal": 49300,
+   "own": 166.8,
+   "top1": 0.33,
+   "cash": 18.6,
+   "port": 350,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    37,
+    39,
+    40,
+    42,
+    48
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 178.29,
+   "ceil": 254.7,
+   "sal": 48200,
+   "own": 202.4,
+   "top1": 0.33,
+   "cash": 19.2,
+   "port": 351,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    45,
+    55,
+    57
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 204.38,
+   "ceil": 288.7,
+   "sal": 50000,
+   "own": 221.4,
+   "top1": 0.27,
+   "cash": 66.1,
+   "port": 352,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    37,
+    41,
+    43,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.18,
+   "ceil": 277.9,
+   "sal": 49700,
+   "own": 196.5,
+   "top1": 0.27,
+   "cash": 43.9,
+   "port": 353,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    45,
+    47,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.91,
+   "ceil": 277.2,
+   "sal": 48000,
+   "own": 173.9,
+   "top1": 0.27,
+   "cash": 42.7,
+   "port": 354,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    44,
+    45,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.09,
+   "ceil": 276.7,
+   "sal": 47600,
+   "own": 178.3,
+   "top1": 0.27,
+   "cash": 39.1,
+   "port": 355,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    43,
+    51,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.79,
+   "ceil": 281.1,
+   "sal": 49000,
+   "own": 182.6,
+   "top1": 0.27,
+   "cash": 41.1,
+   "port": 356,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    48,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.59,
+   "ceil": 275.0,
+   "sal": 48300,
+   "own": 185.6,
+   "top1": 0.27,
+   "cash": 38.5,
+   "port": 357,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    48,
+    51,
+    54
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.42,
+   "ceil": 277.0,
+   "sal": 49100,
+   "own": 142.1,
+   "top1": 0.27,
+   "cash": 40.9,
+   "port": 358,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    10,
+    36,
+    37,
+    42,
+    43,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.03,
+   "ceil": 275.0,
+   "sal": 49700,
+   "own": 211.7,
+   "top1": 0.27,
+   "cash": 39.1,
+   "port": 359,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    40,
+    43,
+    49,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.92,
+   "ceil": 271.9,
+   "sal": 49100,
+   "own": 145.2,
+   "top1": 0.27,
+   "cash": 40.5,
+   "port": 360,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    37,
+    42,
+    51,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.55,
+   "ceil": 275.7,
+   "sal": 49100,
+   "own": 182.0,
+   "top1": 0.27,
+   "cash": 35.3,
+   "port": 361,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    6,
+    36,
+    37,
+    41,
+    51,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.88,
+   "ceil": 271.2,
+   "sal": 48600,
+   "own": 184.0,
+   "top1": 0.27,
+   "cash": 36.3,
+   "port": 362,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    43,
+    46,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.49,
+   "ceil": 268.8,
+   "sal": 49400,
+   "own": 151.1,
+   "top1": 0.27,
+   "cash": 32.8,
+   "port": 363,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    42,
+    44,
+    47,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.08,
+   "ceil": 269.3,
+   "sal": 48500,
+   "own": 151.3,
+   "top1": 0.27,
+   "cash": 32.4,
+   "port": 364,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    44,
+    45,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.0,
+   "ceil": 269.2,
+   "sal": 47100,
+   "own": 175.1,
+   "top1": 0.27,
+   "cash": 30.0,
+   "port": 365,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    40,
+    41,
+    43,
+    46
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 182.46,
+   "ceil": 257.0,
+   "sal": 49800,
+   "own": 149.6,
+   "top1": 0.27,
+   "cash": 20.9,
+   "port": 366,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    46,
+    47,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 172.09,
+   "ceil": 253.2,
+   "sal": 46700,
+   "own": 137.5,
+   "top1": 0.27,
+   "cash": 13.7,
+   "port": 367,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    49,
+    58,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.02,
+   "ceil": 281.4,
+   "sal": 48600,
+   "own": 198.7,
+   "top1": 0.2,
+   "cash": 53.4,
+   "port": 368,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    47,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.53,
+   "ceil": 280.6,
+   "sal": 47800,
+   "own": 176.1,
+   "top1": 0.2,
+   "cash": 35.3,
+   "port": 369,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    45,
+    46,
+    55,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.18,
+   "ceil": 278.2,
+   "sal": 47800,
+   "own": 172.5,
+   "top1": 0.2,
+   "cash": 35.3,
+   "port": 370,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    47,
+    49,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 191.11,
+   "ceil": 271.2,
+   "sal": 47800,
+   "own": 164.7,
+   "top1": 0.2,
+   "cash": 32.9,
+   "port": 371,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    40,
+    48,
+    54,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.37,
+   "ceil": 272.1,
+   "sal": 47800,
+   "own": 178.3,
+   "top1": 0.2,
+   "cash": 30.7,
+   "port": 372,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    12,
+    36,
+    37,
+    39,
+    41,
+    68
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 189.59,
+   "ceil": 267.4,
+   "sal": 48700,
+   "own": 202.6,
+   "top1": 0.2,
+   "cash": 31.9,
+   "port": 373,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    40,
+    41,
+    48,
+    49,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 188.98,
+   "ceil": 266.0,
+   "sal": 47800,
+   "own": 150.6,
+   "top1": 0.2,
+   "cash": 30.9,
+   "port": 374,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    37,
+    46,
+    47,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.92,
+   "ceil": 268.7,
+   "sal": 50000,
+   "own": 178.0,
+   "top1": 0.2,
+   "cash": 28.6,
+   "port": 375,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    7,
+    36,
+    39,
+    46,
+    47,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 185.28,
+   "ceil": 264.5,
+   "sal": 48100,
+   "own": 154.5,
+   "top1": 0.2,
+   "cash": 22.5,
+   "port": 376,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    39,
+    41,
+    42,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 183.81,
+   "ceil": 262.9,
+   "sal": 49800,
+   "own": 158.6,
+   "top1": 0.2,
+   "cash": 23.1,
+   "port": 377,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    42,
+    46,
+    49,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 182.51,
+   "ceil": 262.2,
+   "sal": 48900,
+   "own": 129.9,
+   "top1": 0.2,
+   "cash": 21.1,
+   "port": 378,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    41,
+    42,
+    44,
+    46,
+    64
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 181.71,
+   "ceil": 258.8,
+   "sal": 47400,
+   "own": 138.7,
+   "top1": 0.2,
+   "cash": 20.1,
+   "port": 379,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    22,
+    36,
+    37,
+    39,
+    45,
+    46
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 199.09,
+   "ceil": 283.7,
+   "sal": 49200,
+   "own": 234.3,
+   "top1": 0.13,
+   "cash": 49.9,
+   "port": 380,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    43,
+    45,
+    49,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 198.89,
+   "ceil": 282.7,
+   "sal": 48500,
+   "own": 166.3,
+   "top1": 0.13,
+   "cash": 50.9,
+   "port": 381,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    45,
+    57,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.57,
+   "ceil": 279.4,
+   "sal": 50000,
+   "own": 215.7,
+   "top1": 0.13,
+   "cash": 48.3,
+   "port": 382,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    44,
+    47,
+    51,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 196.55,
+   "ceil": 276.7,
+   "sal": 49200,
+   "own": 189.5,
+   "top1": 0.13,
+   "cash": 47.5,
+   "port": 383,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    36,
+    39,
+    47,
+    56,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 193.92,
+   "ceil": 278.3,
+   "sal": 49100,
+   "own": 150.4,
+   "top1": 0.13,
+   "cash": 40.7,
+   "port": 384,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    43,
+    51,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 190.63,
+   "ceil": 269.8,
+   "sal": 48400,
+   "own": 164.6,
+   "top1": 0.13,
+   "cash": 31.3,
+   "port": 385,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    37,
+    40,
+    54,
+    66
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 188.17,
+   "ceil": 270.1,
+   "sal": 49500,
+   "own": 167.8,
+   "top1": 0.13,
+   "cash": 29.1,
+   "port": 386,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    11,
+    36,
+    39,
+    40,
+    45,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 187.87,
+   "ceil": 271.5,
+   "sal": 47100,
+   "own": 177.4,
+   "top1": 0.13,
+   "cash": 27.2,
+   "port": 387,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    15,
+    36,
+    39,
+    40,
+    41,
+    44
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 185.39,
+   "ceil": 262.0,
+   "sal": 49800,
+   "own": 171.7,
+   "top1": 0.13,
+   "cash": 24.4,
+   "port": 388,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    37,
+    47,
+    54,
+    62
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 185.17,
+   "ceil": 266.8,
+   "sal": 48300,
+   "own": 169.3,
+   "top1": 0.13,
+   "cash": 22.9,
+   "port": 389,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    9,
+    37,
+    39,
+    41,
+    42,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 182.82,
+   "ceil": 265.4,
+   "sal": 45800,
+   "own": 200.6,
+   "top1": 0.13,
+   "cash": 23.3,
+   "port": 390,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    42,
+    43,
+    48,
+    53
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 178.91,
+   "ceil": 260.7,
+   "sal": 47100,
+   "own": 153.2,
+   "top1": 0.13,
+   "cash": 18.5,
+   "port": 391,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    37,
+    39,
+    46,
+    47,
+    55
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 166.93,
+   "ceil": 243.3,
+   "sal": 45000,
+   "own": 184.5,
+   "top1": 0.13,
+   "cash": 8.8,
+   "port": 392,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    45,
+    47,
+    56,
+    57
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 195.35,
+   "ceil": 280.7,
+   "sal": 48600,
+   "own": 204.1,
+   "top1": 0.07,
+   "cash": 40.3,
+   "port": 393,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    3,
+    36,
+    44,
+    45,
+    48,
+    51
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 194.17,
+   "ceil": 276.5,
+   "sal": 48900,
+   "own": 164.2,
+   "top1": 0.07,
+   "cash": 37.7,
+   "port": 394,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    47,
+    60,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 192.5,
+   "ceil": 272.7,
+   "sal": 49800,
+   "own": 198.0,
+   "top1": 0.07,
+   "cash": 38.7,
+   "port": 395,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    4,
+    36,
+    37,
+    48,
+    51,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 184.67,
+   "ceil": 265.3,
+   "sal": 47600,
+   "own": 175.0,
+   "top1": 0.07,
+   "cash": 22.1,
+   "port": 396,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    41,
+    49,
+    53,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 182.89,
+   "ceil": 266.2,
+   "sal": 48200,
+   "own": 143.1,
+   "top1": 0.07,
+   "cash": 20.8,
+   "port": 397,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    1,
+    39,
+    40,
+    42,
+    44,
+    58
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 181.9,
+   "ceil": 260.2,
+   "sal": 48100,
+   "own": 153.2,
+   "top1": 0.07,
+   "cash": 24.3,
+   "port": 398,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    8,
+    36,
+    43,
+    45,
+    47,
+    56
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 179.24,
+   "ceil": 260.6,
+   "sal": 44400,
+   "own": 168.1,
+   "top1": 0.07,
+   "cash": 15.3,
+   "port": 399,
+   "src": "showdown-sim",
+   "opt_n": 1
+  }
+ ],
+ "showdown": {
+  "sims": 1500,
+  "pool": 400,
+  "note": "Captain scores 1.5x. Projections from this week's classic board; showdown ownership is an estimate."
+ }
+}

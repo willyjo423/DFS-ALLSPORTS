@@ -3622,15 +3622,55 @@
     "line": null,
     "news": "starting (expected)"
    }
+  ],
+  "2026-12-22": [
+   {
+    "name": "Alexandre Sarr",
+    "team": "WAS",
+    "pos": "C",
+    "salary": 5000,
+    "proj": 26.27,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 25.3,
+    "role_act": 0.0,
+    "lineups": 83,
+    "of": 331,
+    "top13": 3,
+    "own": 0.16058,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (confirmed)"
+   },
+   {
+    "name": "De'Anthony Melton",
+    "team": "GSW",
+    "pos": "PG/SG",
+    "salary": 5200,
+    "proj": 24.63,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 28.9,
+    "role_act": 0.0,
+    "lineups": 65,
+    "of": 331,
+    "top13": 0,
+    "own": 0.09787,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected); ESPN lists him out, but the NBA lineup has him starting; props 27.6 vs model 33.3; +13%/min with teammates out"
+   }
   ]
  },
  "summary": {
-  "nights": 31,
-  "misses_in_lineups": 168,
-  "blind": 41,
+  "nights": 32,
+  "misses_in_lineups": 170,
+  "blind": 43,
   "warned": 127,
   "by_reason": {
-   "did not play": 126,
+   "did not play": 128,
    "minutes cut": 42
   },
   "warning_ignored": {
@@ -3657,9 +3697,9 @@
    "DET",
    "CLE",
    "DAL",
+   "GSW",
    "PHI",
-   "BOS",
-   "SAS"
+   "BOS"
   ]
  }
 }

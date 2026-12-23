@@ -1,0 +1,329 @@
+{
+ "sport": "nba",
+ "date": "2026-12-22",
+ "slate": "7:00pm \u00b7 483 contests",
+ "draft_group": 158653,
+ "players": 107,
+ "graded": 59,
+ "mae_final": 7.329,
+ "mae_ours": 7.329,
+ "mae_season_avg": 7.549,
+ "n_card": 59,
+ "chalk": {
+  "n": 7,
+  "bias": -0.15
+ },
+ "props": {
+  "n": 40,
+  "mae_model": 8.75,
+  "mae_props": 7.504,
+  "mae_final": 8.115,
+  "sxy": 748.2088000000003,
+  "sxx": 513.4291000000003,
+  "weight": 1.457
+ },
+ "minutes": {
+  "n": 58,
+  "mae": 4.0,
+  "bias": 1.04
+ },
+ "late_scratches": [
+  "De'Anthony Melton"
+ ],
+ "pool": {
+  "n": 331,
+  "avg": 263.4,
+  "best": 341.8,
+  "top5_cash": [
+   299.5,
+   313.0,
+   292.2,
+   326.5,
+   301.0
+  ],
+  "top5_top1": [
+   326.5,
+   303.8,
+   329.5,
+   310.5,
+   286.8
+  ],
+  "hindsight": 376.0
+ },
+ "hindsight_lineup": [
+  "Brandin Podziemski",
+  "Max Christie",
+  "Cooper Flagg",
+  "Collin Murray-Boyles",
+  "Morez Johnson",
+  "Immanuel Quickley",
+  "Zaccharie Risacher",
+  "Ausar Thompson"
+ ],
+ "ceil_rows": [
+  [
+   81.48,
+   75.54,
+   55.0
+  ],
+  [
+   75.25,
+   69.95,
+   48.5
+  ],
+  [
+   69.28,
+   68.23,
+   44.0
+  ],
+  [
+   59.31,
+   56.54,
+   31.5
+  ],
+  [
+   58.32,
+   57.12,
+   20.25
+  ],
+  [
+   56.68,
+   55.71,
+   58.25
+  ],
+  [
+   52.94,
+   51.84,
+   36.0
+  ],
+  [
+   50.05,
+   48.87,
+   41.0
+  ],
+  [
+   51.93,
+   50.77,
+   44.75
+  ],
+  [
+   48.45,
+   48.86,
+   36.25
+  ],
+  [
+   52.92,
+   52.18,
+   57.5
+  ],
+  [
+   48.93,
+   47.15,
+   36.75
+  ],
+  [
+   45.2,
+   43.27,
+   42.75
+  ],
+  [
+   49.74,
+   44.27,
+   37.5
+  ],
+  [
+   44.22,
+   44.16,
+   38.25
+  ],
+  [
+   41.24,
+   39.64,
+   28.0
+  ],
+  [
+   47.9,
+   48.27,
+   55.75
+  ],
+  [
+   42.61,
+   40.04,
+   23.0
+  ],
+  [
+   38.36,
+   36.43,
+   26.25
+  ],
+  [
+   34.71,
+   36.49,
+   30.5
+  ],
+  [
+   34.08,
+   32.56,
+   6.0
+  ],
+  [
+   35.96,
+   34.2,
+   34.25
+  ],
+  [
+   36.75,
+   33.44,
+   17.5
+  ],
+  [
+   40.03,
+   39.47,
+   22.25
+  ],
+  [
+   35.04,
+   33.87,
+   14.75
+  ],
+  [
+   34.78,
+   32.91,
+   34.5
+  ],
+  [
+   35.02,
+   33.75,
+   18.25
+  ],
+  [
+   35.46,
+   34.13,
+   29.25
+  ],
+  [
+   32.97,
+   31.62,
+   16.25
+  ],
+  [
+   35.5,
+   33.14,
+   38.75
+  ],
+  [
+   33.49,
+   31.48,
+   7.0
+  ],
+  [
+   33.48,
+   30.65,
+   14.0
+  ],
+  [
+   32.42,
+   30.2,
+   28.25
+  ],
+  [
+   23.32,
+   22.34,
+   14.0
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Alexandre Sarr",
+   "team": "WAS",
+   "pos": "C",
+   "salary": 5000,
+   "proj": 26.27,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 25.3,
+   "role_act": 0.0,
+   "lineups": 83,
+   "of": 331,
+   "top13": 3,
+   "own": 0.16058,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (confirmed)"
+  },
+  {
+   "name": "De'Anthony Melton",
+   "team": "GSW",
+   "pos": "PG/SG",
+   "salary": 5200,
+   "proj": 24.63,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 28.9,
+   "role_act": 0.0,
+   "lineups": 65,
+   "of": 331,
+   "top13": 0,
+   "own": 0.09787,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (expected); ESPN lists him out, but the NBA lineup has him starting; props 27.6 vs model 33.3; +13%/min with teammates out"
+  }
+ ],
+ "biggest_unders": [
+  [
+   "RJ Barrett",
+   42.0,
+   20.25
+  ],
+  [
+   "Allen Graves",
+   21.2,
+   7.0
+  ],
+  [
+   "Yaxel Lendeborg",
+   42.3,
+   31.5
+  ],
+  [
+   "Ja'Kobe Walter",
+   22.4,
+   14.75
+  ],
+  [
+   "Anthony Davis",
+   51.6,
+   44.0
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "Max Christie",
+   8.2,
+   31.5
+  ],
+  [
+   "Collin Murray-Boyles",
+   33.2,
+   55.75
+  ],
+  [
+   "Brandin Podziemski",
+   37.0,
+   57.5
+  ],
+  [
+   "Charles Bassey",
+   16.8,
+   35.25
+  ],
+  [
+   "Immanuel Quickley",
+   40.7,
+   58.25
+  ]
+ ]
+}

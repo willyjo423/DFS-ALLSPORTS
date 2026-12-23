@@ -1,48 +1,48 @@
 {
  "sport": "nhl",
- "nights": 32,
- "props_nights": 31,
- "props_players": 4958,
- "props_weight": 0.613,
- "mae_model": 5.202,
- "mae_props": 5.28,
- "mae_final": 5.257,
- "pool_avg": 90.997,
+ "nights": 33,
+ "props_nights": 32,
+ "props_players": 5236,
+ "props_weight": 0.628,
+ "mae_model": 5.206,
+ "mae_props": 5.281,
+ "mae_final": 5.26,
+ "pool_avg": 90.618,
  "card": {
   "nights": 7,
-  "from": "2026-12-13",
-  "to": "2026-12-21",
-  "players": 1595,
-  "mae_ours": 4.43,
-  "mae_season_avg": 4.56,
-  "better_pct": 2.9,
-  "chalk_n": 19,
-  "chalk_bias": -0.56,
+  "from": "2026-12-14",
+  "to": "2026-12-22",
+  "players": 1894,
+  "mae_ours": 4.48,
+  "mae_season_avg": 4.57,
+  "better_pct": 1.9,
+  "chalk_n": 13,
+  "chalk_bias": 0.11,
   "late_scratches": 0,
   "worst": [
    [
-    "Jimmy Snuggerud",
-    9.4,
-    35.0
+    "Adrian Kempe",
+    9.8,
+    47.5
    ],
    [
-    "Pavel Buchnevich",
-    5.7,
-    28.6
+    "Alex Laferriere",
+    10.3,
+    31.0
    ],
    [
-    "Leevi Merilainen",
-    9.3,
-    24.2
+    "Ivan Provorov",
+    5.4,
+    23.4
    ]
   ]
  },
- "updated": "2026-12-22T20:28+00:00",
+ "updated": "2026-12-23T20:01+00:00",
  "ceiling": {
-  "n": 3970,
+  "n": 4225,
   "target": 0.030000000000000027,
-  "model_rate": 0.028,
-  "props_rate": 0.0126,
+  "model_rate": 0.0286,
+  "props_rate": 0.0133,
   "best_w": 0.0,
   "applied": true
  }

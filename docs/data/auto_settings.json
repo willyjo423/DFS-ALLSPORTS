@@ -1,6 +1,6 @@
 {
  "nba": {
-  "slates": 32,
+  "slates": 33,
   "buckets": [
    {
     "games": [
@@ -8,7 +8,7 @@
      3
     ],
     "slates": 8,
-    "own_lo": 174,
+    "own_lo": 177,
     "own_hi": 270,
     "own_median": 231
    },
@@ -34,10 +34,10 @@
    }
   ],
   "all": {
-   "slates": 32,
-   "own_lo": 64,
-   "own_hi": 211,
-   "own_median": 104
+   "slates": 33,
+   "own_lo": 59,
+   "own_hi": 210,
+   "own_median": 102
   },
   "sort_by_entries": {
    "1": "cash",
@@ -427,7 +427,7 @@
      "first>=4": 0.01,
      "first>=5": 0.0,
      "second>=2": 0.58,
-     "line>=2": 0.44,
+     "line>=2": 0.43,
      "line>=3": 0.04
     }
    },

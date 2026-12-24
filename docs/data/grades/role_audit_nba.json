@@ -3662,20 +3662,82 @@
     "line": null,
     "news": "starting (expected); ESPN lists him out, but the NBA lineup has him starting; props 27.6 vs model 33.3; +13%/min with teammates out"
    }
+  ],
+  "2026-12-23": [
+   {
+    "name": "Alexandre Sarr",
+    "team": "WAS",
+    "pos": "C",
+    "salary": 5100,
+    "proj": 29.03,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 28.5,
+    "role_act": 0.0,
+    "lineups": 91,
+    "of": 313,
+    "top13": 7,
+    "own": 0.09665,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "+9%/min with teammates out"
+   },
+   {
+    "name": "Grayson Allen",
+    "team": "CHA",
+    "pos": "SG/SF",
+    "salary": 5300,
+    "proj": 26.77,
+    "act": 4.75,
+    "reason": "minutes cut",
+    "role_proj": 28.3,
+    "role_act": 8.0,
+    "lineups": 20,
+    "of": 313,
+    "top13": 0,
+    "own": 0.03185,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": null
+   },
+   {
+    "name": "Zyon Pullin",
+    "team": "MIN",
+    "pos": "PG/SF",
+    "salary": 3300,
+    "proj": 10.67,
+    "act": 7.0,
+    "reason": "minutes cut",
+    "role_proj": 14.2,
+    "role_act": 5.0,
+    "lineups": 1,
+    "of": 313,
+    "top13": 0,
+    "own": 0.00248,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+8%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 32,
-  "misses_in_lineups": 170,
-  "blind": 43,
-  "warned": 127,
+  "nights": 33,
+  "misses_in_lineups": 173,
+  "blind": 45,
+  "warned": 128,
   "by_reason": {
-   "did not play": 128,
-   "minutes cut": 42
+   "did not play": 129,
+   "minutes cut": 44
   },
   "warning_ignored": {
-   "no props posted": 115,
-   "chance": 99,
+   "no props posted": 116,
+   "chance": 100,
    "news: day-to-day": 16,
    "doubtful tag": 15
   },
@@ -3699,7 +3761,7 @@
    "DAL",
    "GSW",
    "PHI",
-   "BOS"
+   "CHA"
   ]
  }
 }

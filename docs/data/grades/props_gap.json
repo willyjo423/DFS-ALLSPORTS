@@ -1,160 +1,160 @@
 {
  "nba": {
-  "players": 2914,
-  "nights": 31,
+  "players": 3145,
+  "nights": 33,
   "buckets": [
    {
     "group": "props 25%+ under model",
-    "n": 42,
-    "model": 36.07,
-    "props": 25.44,
-    "actual": 28.73,
-    "best_w": 0.747,
-    "props_closer": 54.8,
-    "boom": 45.2,
-    "hit_ceil": 9.5
+    "n": 45,
+    "model": 35.82,
+    "props": 25.34,
+    "actual": 28.49,
+    "best_w": 0.75,
+    "props_closer": 57.8,
+    "boom": 42.2,
+    "hit_ceil": 8.9
    },
    {
     "group": "props 10-25% under",
-    "n": 294,
-    "model": 31.26,
-    "props": 26.27,
-    "actual": 25.34,
-    "best_w": 1.21,
-    "props_closer": 66.0,
-    "boom": 24.1,
+    "n": 341,
+    "model": 31.52,
+    "props": 26.47,
+    "actual": 25.54,
+    "best_w": 1.231,
+    "props_closer": 66.6,
+    "boom": 24.0,
     "hit_ceil": 8.5
    },
    {
     "group": "within 10%",
-    "n": 1353,
-    "model": 27.17,
-    "props": 27.37,
-    "actual": 26.66,
-    "best_w": 0.971,
-    "props_closer": 51.7,
-    "boom": 20.4,
-    "hit_ceil": 10.6
+    "n": 1469,
+    "model": 27.37,
+    "props": 27.55,
+    "actual": 26.79,
+    "best_w": 1.012,
+    "props_closer": 51.9,
+    "boom": 21.2,
+    "hit_ceil": 10.9
    },
    {
     "group": "props 10-25% over",
-    "n": 817,
-    "model": 26.71,
-    "props": 31.03,
-    "actual": 29.31,
-    "best_w": 0.538,
+    "n": 866,
+    "model": 26.74,
+    "props": 31.07,
+    "actual": 29.24,
+    "best_w": 0.515,
     "props_closer": 49.3,
-    "boom": 21.1,
-    "hit_ceil": 9.5
+    "boom": 21.2,
+    "hit_ceil": 9.7
    },
    {
     "group": "props 25%+ over model",
-    "n": 408,
-    "model": 23.52,
-    "props": 32.2,
-    "actual": 29.79,
-    "best_w": 0.692,
-    "props_closer": 56.6,
-    "boom": 23.3,
-    "hit_ceil": 10.3
+    "n": 424,
+    "model": 23.51,
+    "props": 32.25,
+    "actual": 29.7,
+    "best_w": 0.699,
+    "props_closer": 55.7,
+    "boom": 22.9,
+    "hit_ceil": 10.1
    }
   ],
   "walk_forward": {
    "flat": {
-    "mae": 7.72,
-    "nights": 24,
+    "mae": 7.806,
+    "nights": 26,
     "beats_flat": 0
    },
    "escalate": {
-    "mae": 7.766,
-    "nights": 24,
-    "beats_flat": 7
+    "mae": 7.849,
+    "nights": 26,
+    "beats_flat": 8
    },
    "flat_cap25": {
-    "mae": 7.759,
-    "nights": 24,
-    "beats_flat": 10
+    "mae": 7.85,
+    "nights": 26,
+    "beats_flat": 11
    }
   },
-  "best_w_all": 0.737
+  "best_w_all": 0.747
  },
  "nhl": {
-  "players": 5194,
-  "nights": 31,
+  "players": 5450,
+  "nights": 32,
   "buckets": [
    {
     "group": "props 25%+ under model",
-    "n": 144,
-    "model": 7.92,
-    "props": 5.51,
-    "actual": 7.18,
-    "best_w": 0.379,
-    "props_closer": 57.6,
-    "boom": 16.7,
-    "hit_ceil": 9.7
+    "n": 147,
+    "model": 7.89,
+    "props": 5.49,
+    "actual": 7.22,
+    "best_w": 0.356,
+    "props_closer": 57.1,
+    "boom": 17.0,
+    "hit_ceil": 10.2
    },
    {
     "group": "props 10-25% under",
-    "n": 769,
-    "model": 8.12,
-    "props": 6.83,
-    "actual": 7.06,
-    "best_w": 0.835,
-    "props_closer": 60.7,
+    "n": 795,
+    "model": 8.08,
+    "props": 6.81,
+    "actual": 7.01,
+    "best_w": 0.858,
+    "props_closer": 60.8,
     "boom": 11.1,
-    "hit_ceil": 3.3
+    "hit_ceil": 3.1
    },
    {
     "group": "within 10%",
-    "n": 2410,
-    "model": 8.57,
-    "props": 8.59,
-    "actual": 8.46,
-    "best_w": 0.636,
-    "props_closer": 49.2,
-    "boom": 13.5,
+    "n": 2525,
+    "model": 8.55,
+    "props": 8.58,
+    "actual": 8.45,
+    "best_w": 0.758,
+    "props_closer": 49.5,
+    "boom": 13.6,
     "hit_ceil": 3.0
    },
    {
     "group": "props 10-25% over",
-    "n": 1185,
-    "model": 7.11,
-    "props": 8.25,
-    "actual": 7.75,
-    "best_w": 0.491,
-    "props_closer": 39.7,
-    "boom": 16.1,
-    "hit_ceil": 2.0
+    "n": 1257,
+    "model": 7.14,
+    "props": 8.28,
+    "actual": 7.79,
+    "best_w": 0.49,
+    "props_closer": 39.9,
+    "boom": 16.2,
+    "hit_ceil": 2.2
    },
    {
     "group": "props 25%+ over model",
-    "n": 679,
-    "model": 5.42,
+    "n": 719,
+    "model": 5.41,
     "props": 7.62,
-    "actual": 6.49,
-    "best_w": 0.569,
+    "actual": 6.48,
+    "best_w": 0.578,
     "props_closer": 37.1,
     "boom": 15.2,
-    "hit_ceil": 0.9
+    "hit_ceil": 0.8
    }
   ],
   "walk_forward": {
    "flat": {
-    "mae": 4.975,
-    "nights": 24,
+    "mae": 4.982,
+    "nights": 25,
     "beats_flat": 0
    },
    "escalate": {
-    "mae": 5.01,
-    "nights": 24,
+    "mae": 5.018,
+    "nights": 25,
     "beats_flat": 4
    },
    "flat_cap25": {
-    "mae": 4.971,
-    "nights": 24,
+    "mae": 4.98,
+    "nights": 25,
     "beats_flat": 12
    }
   },
-  "best_w_all": 0.608
+  "best_w_all": 0.618
  }
 }

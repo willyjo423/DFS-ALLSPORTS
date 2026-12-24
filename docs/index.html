@@ -105,7 +105,7 @@ details summary{cursor:pointer;font-weight:650}
 
   <div class="card pad build">
     <div class="f"><label>Contest</label>
-      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
+      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: builds 3, play the one marked PLAY">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
     <button class="btn" id="go">Build lineups</button>
@@ -137,6 +137,11 @@ details summary{cursor:pointer;font-weight:650}
 
     <div id="t-lineups" class="hide">
       <div class="pad stats" id="sum"></div>
+      <div class="pad note" style="padding-top:0;padding-bottom:0"><label for="lusort">Sort lineups by</label>
+        <select id="lusort"><option value="">Build order</option><option value="proj">Projection (highest)</option>
+          <option value="ceil">Ceiling (highest)</option><option value="-own">Ownership (lowest)</option><option value="own">Ownership (highest)</option>
+          <option value="top1">Top 1% (highest)</option><option value="cash">Cash rate (highest)</option><option value="game">Most players from one game</option></select>
+        <span class="muted">Re-orders this build (and the CSV); it does not change which lineups are in it.</span></div>
       <label class="pad note" style="display:block;padding-top:0"><input type="checkbox" id="undersort"> Most under the field first
         <span class="muted">(players whose share of your lineups is below their projected field ownership; ties go to the bigger total gap)</span></label>
       <div class="lus" id="lus"></div>
@@ -174,6 +179,17 @@ const BOOM_X = {nfl: 4, cfb: 4, nba: 6, nhl: 3.5, mlb: 4};
 const DEFENDERS = new Set(["G", "DST", "P", "SP", "RP"]);
 let SLATES = [], SLATE = null, SPORT = null, LOCK = new Set(), EXCL = new Set();
 let SORT = {k: "proj", d: -1}, POS = "All", MODE = "m20", PICKED = [];
+let BUILT = [];   // the build in its own order; the "Sort lineups by" menu re-orders PICKED from it
+const gameMax = L => { const c = {}; L.p.forEach(i => { const g = SLATE.players[i].game || SLATE.players[i].team; c[g] = (c[g] || 0) + 1; });
+  return Math.max(0, ...Object.values(c)); };
+function applySort() {
+  const v = ($("lusort") || {}).value || "";
+  if (!BUILT.length || PICKED.some(L => !BUILT.includes(L))) return;    // late-swap results keep their file order
+  PICKED = BUILT.slice();
+  if (!v) return;
+  const k = v.replace("-", ""), sg = v[0] === "-" ? -1 : 1, f = k === "game" ? gameMax : L => L[k] ?? -1e9;
+  PICKED.sort((a, b) => sg * (f(b) - f(a)) || b.proj - a.proj);
+}
 
 // Contest types. n/expo: starting lineup count and max exposure. tier: the
 // engine's simulated contest of that size (small ~500 entries, mid ~10K
@@ -211,7 +227,15 @@ const CONTESTS = {
   //   NBA 78.3 / 83% / 12.5% vs 63.5 / 67% / 16.7% (24); 2017-21: 63.2 / 66% / 4.1% vs 63.2 / 63% / 3.6% (580)
   //   CFB 57.2 / 50% / 5.3% vs 46.4 / 40% / 2.6%   (38)
   // NFL keeps Top 1% (5.8% top-1% vs 1.9% for the cash order, 52 slates).
-  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "cash"}},
+  // SE (12-24): a single-entry GPP is about WINNING, not cashing. Build 3 by
+  // projection with a 67% exposure cap (so the 3 differ), then play one:
+  // NBA / CFB the lowest owned, NHL the highest ceiling. Estimated chance to
+  // win a 700-entry contest with that one lineup (pct^699 per slate):
+  //   NBA 0.97% vs 0.85 top cash lineup (610 slates; 12-23 it picked the 315.25 winner)
+  //   NHL 3.51% vs 1.62 / 3.32 with the stack rule (50 slates, both halves 4.0 / 3.0)
+  //   CFB 0.50% vs 0.08 (38). NFL keeps Top 1% (1.78% vs 0.74), MLB untested.
+  se:   {n: 3, expo: 67, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "proj"},
+         play: {nba: "-own", cfb: "-own", nhl: "ceil"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -309,7 +333,7 @@ async function loadSlate(file) {
     p.lev = p.sopt != null ? p.sopt - 100 * (p.own || 0) : null;
     p.out = p.status === "out" || (p.pp != null && p.pp <= 0) || !(p.proj > 0);
   });
-  LOCK.clear(); EXCL.clear(); POS = "All"; PICKED = []; $("q").value = "";
+  LOCK.clear(); EXCL.clear(); POS = "All"; PICKED = []; BUILT = []; $("q").value = "";
   const lk = SLATE.locks ? new Date(SLATE.locks) : null;
   $("lock").textContent = lk && !isNaN(lk) ? "Locks " + fmtTime(lk) : "";
   let st = "";
@@ -564,7 +588,19 @@ function build() {
   // Never leave entries empty: when the pool leans on a few players,
   // raise the cap just enough to fill them, and say so.
   while (PICKED.length < Math.min(N, ok.length) && used < 1) { used = Math.min(1, used + 0.05); pick(used); }
+  SLATE.lineups.forEach(L => delete L.play);
+  const play = (CONTESTS[MODE].play || {})[SLATE.sport];
+  if (PICKED.length) {
+    let j = 0;
+    if (play && SLATE.kind !== "showdown") {
+      const k = play.replace("-", ""), sg = play[0] === "-" ? -1 : 1;
+      PICKED.forEach((L, n) => { if (sg * (L[k] || 0) > sg * (PICKED[j][k] || 0)) j = n; });
+    }
+    if (MODE === "se") { PICKED[j].play = true; PICKED.unshift(...PICKED.splice(j, 1)); }
+  }
+  BUILT = PICKED.slice(); applySort();
   let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
+  if (MODE === "se" && PICKED.length) info += ` <b>Single-entry GPP: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : "the Top 1% pick"}); the others are alternates.`;
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;
@@ -575,6 +611,7 @@ function build() {
   drawLineups(); tab("lineups");
 }
 $("go").onclick = build;
+$("lusort").onchange = () => { applySort(); drawLineups(); };
 // ✕ on a lineup or exposure row: take that player out of the pool (or put him
 // back). Nothing rebuilds until Build lineups is pressed.
 const dropFromBuild = e => { const b = e.target.closest("button[data-ex]"); if (!b) return;
@@ -628,7 +665,7 @@ function drawLineups() {
         <td class="r" title="Projected field ownership">${fld.toFixed(0)}%</td>
         <td class="r">$${((p.salary || 0) / 1000).toFixed(1)}k</td><td class="r">${p.proj.toFixed(1)}</td>
         <td class="x"><button class="tog ${EXCL.has(i) ? "ex" : ""}" data-ex="${i}" title="${EXCL.has(i) ? "Put " + esc(p.name) + " back in the pool" : "Remove " + esc(p.name) + " from the pool (takes effect on the next build)"}">✕</button></td></tr>`; }).join("");
-    return `<div class="lu"><div class="hd"><span><b>#${n + 1}</b></span><span><b>${L.proj.toFixed(1)}</b> proj</span>
+    return `<div class="lu"><div class="hd"><span><b>#${n + 1}</b>${L.play ? ' <span class="chip" style="background:#16a34a;color:#fff">PLAY</span>' : ""}</span><span><b>${L.proj.toFixed(1)}</b> proj</span>
       <span>${L.ceil.toFixed(0)} ceil</span><span>${L.own.toFixed(1)}% own</span>
       ${L.top1 != null ? `<span title="Share of simulated slates where this lineup beats 99% of the field">${L.top1.toFixed(1)}% top-1%</span>` : ""}
       ${roiTag(L)}

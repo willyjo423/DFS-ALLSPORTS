@@ -23,9 +23,11 @@ import backtest as B
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "docs" / "data"
 OUT = DATA / "lastnight"
-# (entries, exposure cap, sort) - keep in step with CONTESTS in docs/index.html
-PICKS = {"nhl": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
-         "nba": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
+# (entries, exposure cap, sort[, play]) - keep in step with CONTESTS in docs/index.html.
+# With a 4th field the rule builds that many lineups and plays the one lineup it
+# names ("-own" = lowest owned, "ceil" = highest ceiling): single-entry GPP.
+PICKS = {"nhl": ((3, 0.67, "proj", "ceil"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
+         "nba": ((3, 0.67, "proj", "-own"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
 OLD = {"nhl": ((1, 1.0, "blend"), (3, 0.67, "blend"), (20, 0.40, "blend"), (150, 0.30, "blend")),
        "nba": ((1, 1.0, "top1"), (3, 0.67, "blend"), (20, 0.40, "port"), (150, 0.30, "port"))}
 
@@ -114,11 +116,16 @@ def night(sport: str, dg: str, day: str, sims: int) -> dict:
            "pool_beat_win": int((pts >= lines["win"]).sum()), "pool_top1": int((pts >= lines["top1"]).sum()),
            "picks": {}, "old_picks": {}}
     for key, rules in (("picks", PICKS[sport]), ("old_picks", OLD[sport])):
-        for n, expo, how in rules:
+        for rule in rules:
+            n, expo, how = rule[:3]
             o = _order(sport, L, how)
-            if sport == "nhl" and how != "cash":
+            if sport == "nhl" and how not in ("cash", "proj"):
                 o = [j for j in o if _stacked(b, L[j])] + [j for j in o if not _stacked(b, L[j])]
             J = _pick(L, o, n, expo)
+            if len(rule) > 3:                 # build n, play one
+                k = rule[3].lstrip("-"); sg = -1 if rule[3].startswith("-") else 1
+                J = [max(J, key=lambda j: sg * float(L[j].get(k) or 0))]
+                n = 1
             a = pts[J]
             res[key][n] = {"best": round(float(a.max()), 1), "cash": int((a >= lines["cash"]).sum()),
                            "top10": int((a >= lines["top10"]).sum()), "top1": int((a >= lines["top1"]).sum()),

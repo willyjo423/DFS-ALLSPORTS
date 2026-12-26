@@ -564,7 +564,10 @@ function lateSet() {
 // -3.5 on the best of 20, 3 cost -2.9 to -4.0; keeping the goalie no better.
 function lateMin(ok, isLate) {
   const v = $("late").value;
-  const auto = {nfl: "qb", nhl: "1"};
+  // NFL 20/150-max: 1. Replay of 14 NFL slates (12-13 to 12-25), best of 20:
+  // none 161.6, 1 164.6, 2 161.3, the QB rule 158.2. Single entry keeps the
+  // QB rule (+1.7 over none on the same slates).
+  const auto = {nfl: MODE === "m20" || MODE === "m150" ? "1" : "qb", nhl: "1"};
   const mode = v === "auto" ? ((SLATE && auto[SLATE.sport]) || "2") : v;
   if (mode !== "qb") return +mode;
   const P = SLATE.players, qb = L => L && L.p.find(i => P[i].pos === "QB");
@@ -681,7 +684,7 @@ function build() {
   if (lateK && isLate) {
     const g = [...new Set(SLATE.players.filter((p, i) => isLate[i]).map(p => p.game || p.team))].join(", ");
     const short = PICKED.filter(L => L.p.filter(i => isLate[i]).length < lateK).length;
-    info += ` At least ${lateK} from the last game (${esc(g)}${$("late").value === "qb" || ($("late").value === "auto" && SLATE.sport === "nfl") ? "; the most, up to 3, that keeps the top lineup's QB" : ""}): ${lateMet} of the pool's lineups qualify${short ? `; ${short} built lineup${short === 1 ? "" : "s"} have fewer (the exposure cap ran out of qualifying lineups)` : ""}.`;
+    info += ` At least ${lateK} from the last game (${esc(g)}${$("late").value === "qb" || ($("late").value === "auto" && SLATE.sport === "nfl" && MODE !== "m20" && MODE !== "m150") ? "; the most, up to 3, that keeps the top lineup's QB" : ""}): ${lateMet} of the pool's lineups qualify${short ? `; ${short} built lineup${short === 1 ? "" : "s"} have fewer (the exposure cap ran out of qualifying lineups)` : ""}.`;
   }
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;

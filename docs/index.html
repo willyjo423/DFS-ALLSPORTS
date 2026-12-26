@@ -108,6 +108,7 @@ details summary{cursor:pointer;font-weight:650}
       <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
+    <div class="f"><label for="late">Players in last game</label><select id="late" title="At least this many players from the latest-starting game on the slate (and any game starting with it). Lineups that meet it go first; others fill in only if there are not enough."><option value="auto">Auto</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
     <button class="btn" id="go">Build lineups</button>
     <div class="row" style="margin-left:auto">
       <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
@@ -539,6 +540,22 @@ function repair(L) {
           own: 100 * sum("own"), edited: true, rank: L.rank};
 }
 
+// The latest start on the slate, and every player whose game starts within
+// 5 minutes of it. Null on showdown and single-game or untimed slates.
+function lateSet() {
+  if (!SLATE || SLATE.kind === "showdown") return null;
+  const st = SLATE.players.map(p => p.start ? Date.parse(p.start) : NaN), ok = st.filter(x => !isNaN(x));
+  if (new Set(ok).size < 2) return null;
+  const last = Math.max(...ok);
+  return st.map(x => x >= last - 5 * 60e3);
+}
+// Auto: NFL 3 (3-game Christmas slate graded above), every other sport 2.
+function lateMin() {
+  const v = $("late").value;
+  if (v !== "auto") return +v;
+  return SLATE && SLATE.sport === "nfl" ? 3 : 2;
+}
+
 function build() {
   if (!SLATE || !SLATE.lineups.length) return;
   const P = SLATE.players;
@@ -600,7 +617,19 @@ function build() {
     if (seen.has(key)) continue; seen.add(key);
     (r.edited ? fixed : clean).push(r);
   }
-  const ok = clean.concat(fixed);
+  let ok = clean.concat(fixed);
+  // Last-game rule: at least K players from the latest-starting game (and
+  // any game within 5 minutes of it). Christmas 2026 NFL: the projection #1
+  // pick had 1 player from LAR@SEA and finished #119 of our 391; the
+  // projection #1 with 3+ from that game scored 184.34, #3 of 391, 0.4 behind
+  // the contest winner, who had 4. Meeting lineups go first, in the same order.
+  const lateK = lateMin(), isLate = lateSet();
+  let lateMet = 0;
+  if (lateK && isLate) {
+    const meet = ok.filter(L => L.p.filter(i => isLate[i]).length >= lateK);
+    lateMet = meet.length;
+    ok = meet.concat(ok.filter(L => !meet.includes(L)));
+  }
   let used = cap, count;
   const pick = c => {
     PICKED = []; count = new Map();
@@ -628,6 +657,11 @@ function build() {
   BUILT = PICKED.slice(); applySort();
   let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
   if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "recipe" ? RECIPE[SLATE.sport].label : contestSort() === "cash" ? "highest cash rate" : contestSort() === "proj" ? "highest projection" : "the Top 1% pick"}).`;
+  if (lateK && isLate) {
+    const g = [...new Set(SLATE.players.filter((p, i) => isLate[i]).map(p => p.game || p.team))].join(", ");
+    const short = PICKED.filter(L => L.p.filter(i => isLate[i]).length < lateK).length;
+    info += ` At least ${lateK} from the last game (${esc(g)}): ${lateMet} of the pool's lineups qualify${short ? `; ${short} built lineup${short === 1 ? "" : "s"} have fewer (the exposure cap ran out of qualifying lineups)` : ""}.`;
+  }
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;

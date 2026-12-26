@@ -1,0 +1,430 @@
+{
+ "sport": "nba",
+ "date": "2026-12-25",
+ "slate": "12:00pm \u00b7 422 contests",
+ "draft_group": 158679,
+ "players": 174,
+ "graded": 108,
+ "mae_final": 6.924,
+ "mae_ours": 6.924,
+ "mae_season_avg": 6.801,
+ "n_card": 108,
+ "chalk": {
+  "n": 6,
+  "bias": 1.02
+ },
+ "props": {
+  "n": 66,
+  "mae_model": 8.476,
+  "mae_props": 8.425,
+  "mae_final": 8.205,
+  "sxy": 504.01820000000043,
+  "sxx": 1673.2594000000004,
+  "weight": 0.301
+ },
+ "minutes": {
+  "n": 108,
+  "mae": 4.0,
+  "bias": 0.87
+ },
+ "late_scratches": [
+  "Jonathan Kuminga"
+ ],
+ "pool": {
+  "n": 318,
+  "avg": 223.0,
+  "best": 293.8,
+  "top5_cash": [
+   223.8,
+   232.8,
+   209.5,
+   232.8,
+   240.2
+  ],
+  "top5_top1": [
+   271.2,
+   232.8,
+   200.8,
+   212.0,
+   232.8
+  ],
+  "hindsight": 344.0
+ },
+ "hindsight_lineup": [
+  "Collin Sexton",
+  "Julian Strawther",
+  "Gui Santos",
+  "LeBron James",
+  "Nikola Jokic",
+  "Jared McCain",
+  "Derrick Jones Jr.",
+  "Shai Gilgeous-Alexander"
+ ],
+ "ceil_rows": [
+  [
+   86.05,
+   84.61,
+   65.75
+  ],
+  [
+   75.48,
+   74.73,
+   33.75
+  ],
+  [
+   77.37,
+   75.11,
+   70.5
+  ],
+  [
+   72.07,
+   70.94,
+   61.5
+  ],
+  [
+   70.24,
+   68.24,
+   64.0
+  ],
+  [
+   65.96,
+   63.25,
+   37.25
+  ],
+  [
+   58.52,
+   57.19,
+   47.25
+  ],
+  [
+   62.98,
+   61.98,
+   40.25
+  ],
+  [
+   66.12,
+   63.28,
+   38.5
+  ],
+  [
+   61.23,
+   60.31,
+   30.75
+  ],
+  [
+   54.76,
+   54.45,
+   22.25
+  ],
+  [
+   61.62,
+   60.15,
+   49.25
+  ],
+  [
+   54.85,
+   54.88,
+   37.25
+  ],
+  [
+   54.91,
+   55.06,
+   46.5
+  ],
+  [
+   56.27,
+   56.15,
+   21.75
+  ],
+  [
+   56.16,
+   52.99,
+   35.25
+  ],
+  [
+   51.32,
+   51.4,
+   14.75
+  ],
+  [
+   56.72,
+   56.81,
+   51.0
+  ],
+  [
+   49.26,
+   49.58,
+   19.75
+  ],
+  [
+   51.22,
+   48.11,
+   36.25
+  ],
+  [
+   49.51,
+   48.05,
+   21.25
+  ],
+  [
+   48.94,
+   48.51,
+   32.25
+  ],
+  [
+   49.58,
+   46.89,
+   30.75
+  ],
+  [
+   46.48,
+   45.57,
+   10.75
+  ],
+  [
+   50.98,
+   47.43,
+   32.25
+  ],
+  [
+   43.12,
+   40.73,
+   41.0
+  ],
+  [
+   45.13,
+   43.1,
+   33.5
+  ],
+  [
+   46.06,
+   42.8,
+   30.5
+  ],
+  [
+   44.13,
+   43.84,
+   23.0
+  ],
+  [
+   43.02,
+   42.29,
+   37.5
+  ],
+  [
+   37.64,
+   35.62,
+   28.75
+  ],
+  [
+   39.67,
+   39.07,
+   30.5
+  ],
+  [
+   44.0,
+   42.3,
+   28.0
+  ],
+  [
+   39.47,
+   36.84,
+   42.75
+  ],
+  [
+   40.71,
+   37.65,
+   19.5
+  ],
+  [
+   35.31,
+   34.64,
+   15.5
+  ],
+  [
+   35.05,
+   33.24,
+   20.25
+  ],
+  [
+   33.71,
+   31.68,
+   18.25
+  ],
+  [
+   33.57,
+   32.4,
+   30.25
+  ],
+  [
+   33.79,
+   31.16,
+   15.5
+  ],
+  [
+   35.08,
+   34.88,
+   8.5
+  ],
+  [
+   35.56,
+   33.75,
+   8.0
+  ],
+  [
+   31.29,
+   29.26,
+   29.5
+  ],
+  [
+   28.91,
+   26.9,
+   5.75
+  ],
+  [
+   30.39,
+   31.08,
+   28.5
+  ]
+ ],
+ "role_misses": [
+  {
+   "name": "Rui Hachimura",
+   "team": "DEN",
+   "pos": "PF",
+   "salary": 5100,
+   "proj": 25.33,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 27.8,
+   "role_act": 0.0,
+   "lineups": 69,
+   "of": 318,
+   "top13": 1,
+   "own": 0.0776,
+   "signals": [],
+   "kind": "blind",
+   "line": null,
+   "news": "starting (expected)"
+  },
+  {
+   "name": "Nique Clifford",
+   "team": "OKC",
+   "pos": "SG/SF",
+   "salary": 3200,
+   "proj": 12.04,
+   "act": 2.75,
+   "reason": "minutes cut",
+   "role_proj": 16.0,
+   "role_act": 7.0,
+   "lineups": 12,
+   "of": 318,
+   "top13": 0,
+   "own": 0.00947,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "+15%/min with teammates out"
+  },
+  {
+   "name": "Jonathan Kuminga",
+   "team": "MIN",
+   "pos": "SF/PF",
+   "salary": 6300,
+   "proj": 18.55,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": 35.6,
+   "role_act": 0.0,
+   "lineups": 4,
+   "of": 318,
+   "top13": 0,
+   "own": 0.0068,
+   "signals": [
+    "chance to play 60%",
+    "doubtful tag",
+    "news: day-to-day"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": "starting (expected); day-to-day; props 30.0 vs model 36.9; +17%/min with teammates out"
+  },
+  {
+   "name": "L.J. Cryer",
+   "team": "GSW",
+   "pos": "PG",
+   "salary": 3100,
+   "proj": 9.91,
+   "act": 0.0,
+   "reason": "did not play",
+   "role_proj": null,
+   "role_act": 0.0,
+   "lineups": 2,
+   "of": 318,
+   "top13": 0,
+   "own": 0.00408,
+   "signals": [
+    "no props posted"
+   ],
+   "kind": "warned",
+   "line": null,
+   "news": null
+  }
+ ],
+ "biggest_unders": [
+  [
+   "Giannis Antetokounmpo",
+   57.1,
+   33.75
+  ],
+  [
+   "Paul George",
+   37.5,
+   14.75
+  ],
+  [
+   "Davion Mitchell",
+   32.5,
+   10.75
+  ],
+  [
+   "Bam Adebayo",
+   40.5,
+   21.75
+  ],
+  [
+   "Stephon Castle",
+   39.8,
+   22.25
+  ]
+ ],
+ "biggest_overs": [
+  [
+   "LeBron James",
+   25.0,
+   51.0
+  ],
+  [
+   "Dru Smith",
+   3.5,
+   23.0
+  ],
+  [
+   "Jared McCain",
+   25.9,
+   42.75
+  ],
+  [
+   "Al Horford",
+   10.7,
+   26.25
+  ],
+  [
+   "Jordan Walsh",
+   11.3,
+   25.25
+  ]
+ ]
+}

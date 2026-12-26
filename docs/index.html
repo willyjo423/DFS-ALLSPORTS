@@ -460,7 +460,8 @@ $("posf").onclick = e => { const p = e.target.dataset.p; if (!p) return; POS = p
 $("q").oninput = drawPlayers;
 $("mode").onclick = e => { const m = e.target.dataset.m; if (!m) return; MODE = m;
   [...$("mode").children].forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  $("n").value = CONTESTS[m].n; $("expo").value = CONTESTS[m].expo; $("late").value = "auto"; };
+  $("n").value = CONTESTS[m].n; $("expo").value = CONTESTS[m].expo; $("late").value = "auto";
+  $("late").closest(".f").classList.toggle("hide", m === "se"); };   // Single entry sets it per sport
 $("tabs").onclick = e => { const t = e.target.closest("button"); if (t) tab(t.dataset.t); };
 function tab(t) {
   [...$("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));

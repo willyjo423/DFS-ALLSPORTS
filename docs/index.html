@@ -105,7 +105,7 @@ details summary{cursor:pointer;font-weight:650}
 
   <div class="card pad build">
     <div class="f"><label>Contest</label>
-      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
+      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: the one best lineup, picked the way each sport tested best. NFL: highest projection, with as many players (up to 3) from the last game as keep its QB. NBA: ceiling and duplication both in the pool's top 25%, then the lowest Top-10% rate, 2+ from the last game. NHL: projection and Top-10% rate both in the top 10%, then the lowest cash rate, 1+ from the last game. MLB: Top 1% rate. College football: cash rate, 2+ from the last game.">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
     <div class="f"><label for="late" id="latel">Players in last game</label><select id="late" title="At least this many players from the latest-starting game on the slate (and any game starting with it). Lineups that meet it go first; others fill in only if there are not enough."><option value="auto">Auto</option><option value="qb">Most without changing QB (max 3)</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
@@ -460,7 +460,7 @@ $("posf").onclick = e => { const p = e.target.dataset.p; if (!p) return; POS = p
 $("q").oninput = drawPlayers;
 $("mode").onclick = e => { const m = e.target.dataset.m; if (!m) return; MODE = m;
   [...$("mode").children].forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  $("n").value = CONTESTS[m].n; $("expo").value = CONTESTS[m].expo; };
+  $("n").value = CONTESTS[m].n; $("expo").value = CONTESTS[m].expo; $("late").value = "auto"; };
 $("tabs").onclick = e => { const t = e.target.closest("button"); if (t) tab(t.dataset.t); };
 function tab(t) {
   [...$("tabs").children].forEach(b => b.classList.toggle("on", b.dataset.t === t));

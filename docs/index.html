@@ -227,16 +227,13 @@ const CONTESTS = {
   //   NBA 78.3 / 83% / 12.5% vs 63.5 / 67% / 16.7% (24); 2017-21: 63.2 / 66% / 4.1% vs 63.2 / 63% / 3.6% (580)
   //   CFB 57.2 / 50% / 5.3% vs 46.4 / 40% / 2.6%   (38)
   // NFL keeps Top 1% (5.8% top-1% vs 1.9% for the cash order, 52 slates).
-  // SE (12-26): back to ONE lineup, the cash order (NFL / MLB: Top 1%). The
-  // 12-24 preset (3 by projection at 67%, play the lowest owned / highest
-  // ceiling) won on simulated fields but was the WORST pick against the 12 real
-  // DraftKings contests in data/contests (8 NBA, 3 NHL, 1 CFB; every entry's
-  // real lineup and score): average finish 31st percentile and 1 cash in 12,
-  // below a random pool lineup (48.5). Cash #1: 59.2 / 5 of 12; Top 1% #1:
-  // 61.7 / 7 of 12. Cash #1 is also top tier on 750 simulated slates (NBA
-  // 0.99% wins in a 700-entry GPP, 610 slates), so it is the pick that holds up
-  // in both. NFL has no real contests; Top 1% is its best simulated pick.
-  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "cash"}},
+  // SE (12-26): ONE lineup. NBA and NHL use a filter-and-sort recipe (RECIPE
+  // below), found by scoring 32,640 two-filter + sort recipes per sport on
+  // every past slate and kept only if it (a) beat Cash #1 in all 5 slices of
+  // history and (b) beat it again against the real DraftKings contests in
+  // data/contests (real_contest_grade.py). CFB keeps Cash #1 (no recipe beat
+  // it on its one real contest); NFL / MLB keep Top 1% (no real contests).
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nba: "recipe", nhl: "recipe", nfl: "top1", mlb: "top1", _: "cash"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -252,8 +249,28 @@ const CONTESTS = {
 };
 // Showdown boards have no graded nights (and no Top 10%): they keep the old orders.
 const SD_SORT = {se: "top1", m3: "blend", m20: "port", m150: "port"};
+// Single-entry recipes: keep lineups in the given top fraction of the pool on
+// each filter (percentile within this slate's pool), then take the one with
+// the lowest "by". Results vs Cash #1 (history = simulated 700-entry GPP):
+//  NBA ceiling top 25% & duplication top 25%, lowest Top-10% rate. 610 slates:
+//      win 1.31% vs 0.99, cash 43.0% vs 39.9, payout 2.73x vs 2.58. 8 real
+//      contests: cashed 6 vs 3, won 1 (1st of 206), avg finish 81st pct vs 60th.
+//  NHL projection top 10% & Top-10% rate top 10%, lowest cash rate. 50 slates:
+//      win 5.15% vs 1.62, cash 47.5% vs 46.0, payout 7.30x vs 2.85. 3 real
+//      contests: cashed 2 vs 1, avg finish 66th pct vs 48th.
+const RECIPE = {
+  nba: {keep: [["ceil", 0.25], ["dup", 0.25]], by: "top10", label: "ceiling and duplication both in the pool's top 25%, then the lowest Top-10% rate"},
+  nhl: {keep: [["proj", 0.10], ["top10", 0.10]], by: "cash", label: "projection and Top-10% rate both in the pool's top 10%, then the lowest cash rate"},
+};
+const pctRank = (pool, f) => {            // pandas rank(pct=True): average rank / n
+  const v = pool.map(L => +L[f] || 0), o = v.map((x, i) => i).sort((a, b) => v[a] - v[b]), r = new Array(v.length);
+  for (let i = 0; i < o.length;) { let j = i; while (j + 1 < o.length && v[o[j + 1]] === v[o[i]]) j++;
+    for (let k = i; k <= j; k++) r[o[k]] = (i + j + 2) / 2 / v.length; i = j + 1; }
+  return new Map(pool.map((L, i) => [L, r[i]]));
+};
 const contestSort = () => { const s = CONTESTS[MODE].sort;
   const how = typeof s === "string" ? s : (s[SLATE && SLATE.sport] || s._ || "port");
+  if (how === "recipe" && (!SLATE || SLATE.kind === "showdown" || !RECIPE[SLATE.sport])) return "cash";
   return how === "lev" && SLATE && SLATE.kind === "showdown" ? SD_SORT[MODE] : how; };
 
 // ------------------------------------------------------------ loading
@@ -536,7 +553,11 @@ function build() {
   const rank = f => { const m = new Map(), s = pool.slice().sort((a, b) => (f(b) ?? 0) - (f(a) ?? 0));
     s.forEach((L, k) => m.set(L, k / Math.max(1, s.length - 1))); return m; };
   const rkC = how === "blend" ? rank(L => L.cash) : null, rkT = how === "blend" ? rank(L => L.top1) : null;
-  let lev = null;
+  let lev = null, rec = null;
+  if (how === "recipe") {
+    const R = RECIPE[SLATE.sport], rk = R.keep.map(([f, q]) => [pctRank(pool, f), 1 - q]);
+    rec = new Map(pool.map(L => [L, rk.every(([m, t]) => m.get(L) > t) ? 0 : 1]));
+  }
   if (how === "lev") {
     const rC = rank(L => L.ceil), r10 = rank(L => L.top10), r1 = rank(L => L.top1), rO = rank(L => L.own);
     lev = new Map(pool.map(L => [L, rC.get(L) + r10.get(L) + 0.5 * r1.get(L) - rO.get(L)]));
@@ -550,6 +571,8 @@ function build() {
     // a 5-man stack at 85% (12-13 afternoon: 111.5 vs 131.6).
     : how === "proj" ? (a, b) => (b.proj ?? 0) - (a.proj ?? 0)
     : how === "lev" ? (a, b) => lev.get(a) - lev.get(b) || b.proj - a.proj
+    : how === "recipe" ? (a, b) => rec.get(a) - rec.get(b) || (rec.get(a) ? (b.cash ?? 0) - (a.cash ?? 0)
+        : (a[RECIPE[SLATE.sport].by] ?? 0) - (b[RECIPE[SLATE.sport].by] ?? 0)) || b.proj - a.proj
     : how === "blend" ? (a, b) => (2 * rkC.get(a) + rkT.get(a)) - (2 * rkC.get(b) + rkT.get(b)) || b.proj - a.proj
     : how === "top1" ? (a, b) => (a.proj < 0.9 * best) - (b.proj < 0.9 * best) || (b.top1 ?? 0) - (a.top1 ?? 0) || b.proj - a.proj
     : (a, b) => gpp(a) - gpp(b));
@@ -559,7 +582,7 @@ function build() {
   // 1/3/20/150 entries vs 8.40 / 3.66 / 3.15 / 2.47 without it; a top-1%
   // lineup in the 150 on 85% of slates vs 77%. 2-stacks reached the top 1%
   // 1.1% of the time, 4-stacks 3.5%.
-  if (SLATE.sport === "nhl" && MODE !== "cash" && how !== "cash" && how !== "proj") {
+  if (SLATE.sport === "nhl" && MODE !== "cash" && how !== "cash" && how !== "proj" && how !== "recipe") {
     const weak = L => { const c = {}; L.p.forEach(i => { const p = SLATE.players[i]; if (p.pos !== "G") c[p.team] = (c[p.team] || 0) + 1; });
       const v = Object.values(c).sort((x, y) => y - x); return (v[0] || 0) < 3 || (v[1] || 0) < 2 ? 1 : 0; };
     pool.sort((a, b) => weak(a) - weak(b));
@@ -601,7 +624,7 @@ function build() {
   }
   BUILT = PICKED.slice(); applySort();
   let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
-  if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "cash" ? "highest cash rate - the pick that held up against real DraftKings contests" : "the Top 1% pick"}).`;
+  if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "recipe" ? RECIPE[SLATE.sport].label : contestSort() === "cash" ? "highest cash rate" : "the Top 1% pick"}).`;
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;

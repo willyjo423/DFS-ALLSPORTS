@@ -555,10 +555,17 @@ function lateSet() {
 // lineup's QB the same as with no rule. Christmas 2026 NFL: 3 kept Allen and
 // scored 184.34 (#3 of 391); 5 also kept him but fell to 144.8 (#71), so the
 // cap is 3. Sunday 12-27 main: 3 swaps Rattler for Purdy, so it stops at 2.
-// Auto: NFL "qb", every other sport 2. Sports without a QB treat "qb" as 2.
+// Auto: NFL "qb"; NHL 1; NBA and the rest 2. Sports without a QB treat "qb"
+// as 2. Graded on real box scores (2026-12-03 to 12-26), the published pool's
+// top lineup with vs without the rule: NBA (39 slates) 2+ from the last game
+// +6.0 pts on the cash pick [CI +1.7, +11.4], +2.5 on projection; 4+ hurt
+// (-7.2). Keeping the top lineup's priciest player did nothing (+2.2/+1.1).
+// NHL (33 slates) 1 was neutral (+0.2), 2 cost -1.4 to -2.0 on the pick and
+// -3.5 on the best of 20, 3 cost -2.9 to -4.0; keeping the goalie no better.
 function lateMin(ok, isLate) {
   const v = $("late").value;
-  const mode = v === "auto" ? (SLATE && SLATE.sport === "nfl" ? "qb" : "2") : v;
+  const auto = {nfl: "qb", nhl: "1"};
+  const mode = v === "auto" ? ((SLATE && auto[SLATE.sport]) || "2") : v;
   if (mode !== "qb") return +mode;
   const P = SLATE.players, qb = L => L && L.p.find(i => P[i].pos === "QB");
   if (!ok.length || qb(ok[0]) == null || !isLate) return 2;

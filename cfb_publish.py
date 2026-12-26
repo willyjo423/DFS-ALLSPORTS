@@ -985,6 +985,8 @@ def write(payloads: list[dict]) -> None:
             cfb_props.apply(p, _CFB_PROPS)
         except Exception as exc:                               # noqa: BLE001
             log.warning("college props not applied (%s)", str(exc)[:80])
+        import espn_starts                       # for the page's last-game rule
+        espn_starts.attach(p, "cfb")
         if "lineups" not in p:
             p["lineups"] = LP.safe_build(p)
         try:

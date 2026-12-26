@@ -970,6 +970,8 @@ def write(payloads: list[dict]) -> None:
         # last step, so it sees the final board and ownership.
         # Calibrated expected points first: the lineup pool optimises them.
         PC.apply(payload)
+        import espn_starts                       # for the page's last-game rule
+        espn_starts.attach(payload, "mlb")
         if "lineups" not in payload:
             payload["lineups"] = LP.safe_build(payload)
         # The pre-lock warnings every other sport shows (sanity.check). Only

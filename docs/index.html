@@ -108,7 +108,7 @@ details summary{cursor:pointer;font-weight:650}
       <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
-    <div class="f"><label for="late" id="latel">Players in last game</label><select id="late" title="At least this many players from the latest-starting game on the slate (and any game starting with it). Lineups that meet it go first; others fill in only if there are not enough."><option value="auto">Auto</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+    <div class="f"><label for="late" id="latel">Players in last game</label><select id="late" title="At least this many players from the latest-starting game on the slate (and any game starting with it). Lineups that meet it go first; others fill in only if there are not enough."><option value="auto">Auto</option><option value="qb">Most without changing QB (max 3)</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
     <button class="btn" id="go">Build lineups</button>
     <div class="row" style="margin-left:auto">
       <button class="btn ghost" id="csv" disabled title="Upload file for DraftKings: Lineups → Upload Lineups">Download DK CSV</button>
@@ -551,11 +551,23 @@ function lateSet() {
   const last = Math.max(...ok);
   return st.map(x => x >= last - 5 * 60e3);
 }
-// Auto: NFL 3 (3-game Christmas slate graded above), every other sport 2.
-function lateMin() {
+// "qb": the most players (up to 3) from the last game that leave the top
+// lineup's QB the same as with no rule. Christmas 2026 NFL: 3 kept Allen and
+// scored 184.34 (#3 of 391); 5 also kept him but fell to 144.8 (#71), so the
+// cap is 3. Sunday 12-27 main: 3 swaps Rattler for Purdy, so it stops at 2.
+// Auto: NFL "qb", every other sport 2. Sports without a QB treat "qb" as 2.
+function lateMin(ok, isLate) {
   const v = $("late").value;
-  if (v !== "auto") return +v;
-  return SLATE && SLATE.sport === "nfl" ? 3 : 2;
+  const mode = v === "auto" ? (SLATE && SLATE.sport === "nfl" ? "qb" : "2") : v;
+  if (mode !== "qb") return +mode;
+  const P = SLATE.players, qb = L => L && L.p.find(i => P[i].pos === "QB");
+  if (!ok.length || qb(ok[0]) == null || !isLate) return 2;
+  const base = qb(ok[0]);
+  for (let k = 3; k >= 1; k--) {
+    const top = ok.find(L => L.p.filter(i => isLate[i]).length >= k);
+    if (top && qb(top) === base) return k;
+  }
+  return 0;
 }
 
 function build() {
@@ -625,7 +637,7 @@ function build() {
   // pick had 1 player from LAR@SEA and finished #119 of our 391; the
   // projection #1 with 3+ from that game scored 184.34, #3 of 391, 0.4 behind
   // the contest winner, who had 4. Meeting lineups go first, in the same order.
-  const lateK = lateMin(), isLate = lateSet();
+  const isLate = lateSet(), lateK = lateMin(ok, isLate);
   let lateMet = 0;
   if (lateK && isLate) {
     const meet = ok.filter(L => L.p.filter(i => isLate[i]).length >= lateK);
@@ -662,7 +674,7 @@ function build() {
   if (lateK && isLate) {
     const g = [...new Set(SLATE.players.filter((p, i) => isLate[i]).map(p => p.game || p.team))].join(", ");
     const short = PICKED.filter(L => L.p.filter(i => isLate[i]).length < lateK).length;
-    info += ` At least ${lateK} from the last game (${esc(g)}): ${lateMet} of the pool's lineups qualify${short ? `; ${short} built lineup${short === 1 ? "" : "s"} have fewer (the exposure cap ran out of qualifying lineups)` : ""}.`;
+    info += ` At least ${lateK} from the last game (${esc(g)}${$("late").value === "qb" || ($("late").value === "auto" && SLATE.sport === "nfl") ? "; the most, up to 3, that keeps the top lineup's QB" : ""}): ${lateMet} of the pool's lineups qualify${short ? `; ${short} built lineup${short === 1 ? "" : "s"} have fewer (the exposure cap ran out of qualifying lineups)` : ""}.`;
   }
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;

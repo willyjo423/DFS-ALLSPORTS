@@ -232,8 +232,11 @@ const CONTESTS = {
   // every past slate and kept only if it (a) beat Cash #1 in all 5 slices of
   // history and (b) beat it again against the real DraftKings contests in
   // data/contests (real_contest_grade.py). CFB keeps Cash #1 (no recipe beat
-  // it on its one real contest); NFL / MLB keep Top 1% (no real contests).
-  se:   {n: 1, expo: 100, tier: "mid", sort: {nba: "recipe", nhl: "recipe", nfl: "top1", mlb: "top1", _: "cash"}},
+  // it on its one real contest). NFL (12-26): Projection #1, not Top 1%. On
+  // 136 NFL slates (2014-2021) it finished 5 percentile points higher in the
+  // pool by real points (Top 1%'s sim rate fades chalk: 12-25 its pick was
+  // #121 of 391 as the 45-65% owned players went off). MLB keeps Top 1%.
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nba: "recipe", nhl: "recipe", nfl: "proj", mlb: "top1", _: "cash"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -624,7 +627,7 @@ function build() {
   }
   BUILT = PICKED.slice(); applySort();
   let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
-  if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "recipe" ? RECIPE[SLATE.sport].label : contestSort() === "cash" ? "highest cash rate" : "the Top 1% pick"}).`;
+  if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "recipe" ? RECIPE[SLATE.sport].label : contestSort() === "cash" ? "highest cash rate" : contestSort() === "proj" ? "highest projection" : "the Top 1% pick"}).`;
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;

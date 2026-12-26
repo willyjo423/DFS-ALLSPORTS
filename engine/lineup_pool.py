@@ -56,6 +56,15 @@ SWAP_GOALIES = 6            # hockey: likely starters swapped into the pool
 SWAP_PER_GOALIE = 6
 FORCED_PER_GOALIE = 4
 GOALIES = {"G"}
+# Floor on the ownership penalty: a player keeps at least this share of his
+# points in every family, so lam=2.5 cannot push a 50%+ owned player below
+# zero and out of every lineup of the family. None = no floor (the original).
+OWN_FLOOR = None
+
+
+def _penalty(lam, own):
+    f = 1.0 - lam * own
+    return f if OWN_FLOOR is None else np.maximum(OWN_FLOOR, f)
 # Who scores AGAINST the offence they face: never stacked, not counted in
 # per-team caps, and never rostered with a player from the team they face.
 DEFENDERS = {"G", "DST"}
@@ -456,7 +465,7 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
 
     def add_grid(obj_base, lam, k):
         nonlocal floor_ok
-        obj = obj_base * (1.0 - lam * own)
+        obj = obj_base * _penalty(lam, own)
         gl = [j for j, p in enumerate(pl) if str(p["pos"]) in GOALIES
               and float(p.get("pp") or 1.0) >= 0.5]
         lines_t = {}
@@ -492,7 +501,7 @@ def build(players: list[dict], roster: dict, field_size: int = 100_000,
 
     floor_ok = True
     for name, base, lam, stack, count in families:
-            obj = base * (1.0 - lam * own)
+            obj = base * _penalty(lam, own)
             for _ in range(count):
                 pick = solve(obj, floor_ok, stack)
                 if pick is None and floor_ok:

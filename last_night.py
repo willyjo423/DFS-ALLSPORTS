@@ -26,8 +26,8 @@ OUT = DATA / "lastnight"
 # (entries, exposure cap, sort[, play]) - keep in step with CONTESTS in docs/index.html.
 # With a 4th field the rule builds that many lineups and plays the one lineup it
 # names ("-own" = lowest owned, "ceil" = highest ceiling): single-entry GPP.
-PICKS = {"nhl": ((3, 0.67, "proj", "ceil"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
-         "nba": ((3, 0.67, "proj", "-own"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
+PICKS = {"nhl": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "lev"), (150, 0.30, "lev")),
+         "nba": ((1, 1.0, "cash"), (3, 0.67, "lev"), (20, 0.40, "port"), (150, 0.30, "lev"))}
 OLD = {"nhl": ((1, 1.0, "blend"), (3, 0.67, "blend"), (20, 0.40, "blend"), (150, 0.30, "blend")),
        "nba": ((1, 1.0, "top1"), (3, 0.67, "blend"), (20, 0.40, "port"), (150, 0.30, "port"))}
 

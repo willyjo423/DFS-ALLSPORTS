@@ -105,7 +105,7 @@ details summary{cursor:pointer;font-weight:650}
 
   <div class="card pad build">
     <div class="f"><label>Contest</label>
-      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: builds 3, play the one marked PLAY">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
+      <div class="seg" id="mode"><button data-m="cash" title="Cash games, 50/50s and double-ups">Cash</button><button data-m="se" title="Single-entry tournaments: one lineup">Single entry</button><button data-m="m3" title="3-max tournaments">3-max</button><button data-m="m20" class="on" title="20-max tournaments">20-max</button><button data-m="m150" title="Large-field 150-max tournaments">150-max</button><button data-m="proj" title="Highest projected score first, nothing else">Projection</button></div></div>
     <div class="f"><label for="n">Lineups</label><input id="n" type="number" min="1" max="150" value="20"></div>
     <div class="f"><label for="expo">Max exposure %</label><input id="expo" type="number" min="5" max="100" step="5" value="40"></div>
     <button class="btn" id="go">Build lineups</button>
@@ -227,15 +227,16 @@ const CONTESTS = {
   //   NBA 78.3 / 83% / 12.5% vs 63.5 / 67% / 16.7% (24); 2017-21: 63.2 / 66% / 4.1% vs 63.2 / 63% / 3.6% (580)
   //   CFB 57.2 / 50% / 5.3% vs 46.4 / 40% / 2.6%   (38)
   // NFL keeps Top 1% (5.8% top-1% vs 1.9% for the cash order, 52 slates).
-  // SE (12-24): a single-entry GPP is about WINNING, not cashing. Build 3 by
-  // projection with a 67% exposure cap (so the 3 differ), then play one:
-  // NBA / CFB the lowest owned, NHL the highest ceiling. Estimated chance to
-  // win a 700-entry contest with that one lineup (pct^699 per slate):
-  //   NBA 0.97% vs 0.85 top cash lineup (610 slates; 12-23 it picked the 315.25 winner)
-  //   NHL 3.51% vs 1.62 / 3.32 with the stack rule (50 slates, both halves 4.0 / 3.0)
-  //   CFB 0.50% vs 0.08 (38). NFL keeps Top 1% (1.78% vs 0.74), MLB untested.
-  se:   {n: 3, expo: 67, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "proj"},
-         play: {nba: "-own", cfb: "-own", nhl: "ceil"}},
+  // SE (12-26): back to ONE lineup, the cash order (NFL / MLB: Top 1%). The
+  // 12-24 preset (3 by projection at 67%, play the lowest owned / highest
+  // ceiling) won on simulated fields but was the WORST pick against the 12 real
+  // DraftKings contests in data/contests (8 NBA, 3 NHL, 1 CFB; every entry's
+  // real lineup and score): average finish 31st percentile and 1 cash in 12,
+  // below a random pool lineup (48.5). Cash #1: 59.2 / 5 of 12; Top 1% #1:
+  // 61.7 / 7 of 12. Cash #1 is also top tier on 750 simulated slates (NBA
+  // 0.99% wins in a 700-entry GPP, 610 slates), so it is the pick that holds up
+  // in both. NFL has no real contests; Top 1% is its best simulated pick.
+  se:   {n: 1, expo: 100, tier: "mid", sort: {nfl: "top1", mlb: "top1", _: "cash"}},
   // 3-max: twice the cash-rate rank plus the Top 1% rank. Beat the old order
   // on this season's NBA and NHL boards and on the 2026 NHL / 2017-21 NBA /
   // CFB backtests (props_gap-style replay, 12-13).
@@ -600,7 +601,7 @@ function build() {
   }
   BUILT = PICKED.slice(); applySort();
   let info = `Built ${PICKED.length} lineup${PICKED.length === 1 ? "" : "s"} from ${SLATE.lineups.length} the engine made for this slate.`;
-  if (MODE === "se" && PICKED.length) info += ` <b>Single-entry GPP: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : "the Top 1% pick"}); the others are alternates.`;
+  if (MODE === "se" && PICKED.length) info += ` <b>Single entry: play the lineup marked PLAY</b> (${play ? (play === "ceil" ? "highest ceiling" : "lowest owned") + " of the top 3 by projection" : contestSort() === "cash" ? "highest cash rate - the pick that held up against real DraftKings contests" : "the Top 1% pick"}).`;
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;

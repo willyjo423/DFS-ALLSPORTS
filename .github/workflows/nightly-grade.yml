@@ -39,6 +39,14 @@ jobs:
             python grade_nightly.py | tee grade.md
           fi
           cat grade.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Misses (wrong OUT, unmatched names, big scores the pick missed)
+        continue-on-error: true
+        run: |
+          if [ -n "${{ inputs.dates }}" ]; then
+            for d in ${{ inputs.dates }}; do python miss_audit.py --date "$d" | tee -a "$GITHUB_STEP_SUMMARY"; done
+          else
+            python miss_audit.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Projection audit (every sport vs DK average and salary)
         continue-on-error: true
         run: |

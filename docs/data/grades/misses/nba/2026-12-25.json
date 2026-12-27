@@ -1,0 +1,109 @@
+{
+ "sport": "nba",
+ "day": "2026-12-25",
+ "boards": [
+  {
+   "label": "12:00pm \u00b7 422 contests",
+   "draft_group": 158679,
+   "locks": "2026-12-25T17:00:00+00:00",
+   "matched": 135,
+   "priced": 174,
+   "findings": [
+    {
+     "kind": "nomatch",
+     "name": "Rui Hachimura",
+     "team": "DEN",
+     "proj": 25.3,
+     "msg": "projected 25.3 but no box-score line matched his name - a name mismatch (grading and history) or a late scratch; check which"
+    },
+    {
+     "kind": "status",
+     "name": "Donte DiVincenzo",
+     "team": "MIN",
+     "actual": 23.0,
+     "note": "out",
+     "msg": "marked OUT (out) but played and scored 23.0"
+    },
+    {
+     "kind": "boom",
+     "name": "LeBron James",
+     "team": "PHI",
+     "actual": 51.0,
+     "proj": 25.0,
+     "own": 1.5,
+     "in": 29,
+     "of": 318,
+     "msg": "scored 51.0 on a 25.0 projection, in 29 of 318 lineups, not in the Single entry pick - Joel Embiid was out (41.5 avg) and the projection did not move enough; projected under his own 39.0 average"
+    },
+    {
+     "kind": "boom",
+     "name": "Jared McCain",
+     "team": "OKC",
+     "actual": 42.8,
+     "proj": 25.9,
+     "own": 5.9,
+     "in": 25,
+     "of": 318,
+     "msg": "scored 42.8 on a 25.9 projection, in 25 of 318 lineups, not in the Single entry pick - Chet Holmgren was out (33.0 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    0,
+    3,
+    4,
+    5,
+    8,
+    13,
+    16,
+    21,
+    32,
+    44
+   ]
+  },
+  {
+   "label": "8:00pm (Night) \u00b7 208 contests",
+   "draft_group": 158824,
+   "locks": "2026-12-26T01:00:00+00:00",
+   "matched": 52,
+   "priced": 71,
+   "findings": [],
+   "top_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    18
+   ]
+  },
+  {
+   "label": "2:30pm (Afternoon) \u00b7 201 contests",
+   "draft_group": 158823,
+   "locks": "2026-12-25T19:30:00+00:00",
+   "matched": 57,
+   "priced": 69,
+   "findings": [],
+   "top_ids": [
+    1,
+    2,
+    3,
+    5,
+    7,
+    9,
+    12,
+    13,
+    14,
+    16
+   ]
+  }
+ ],
+ "counts": {
+  "status": 1,
+  "nomatch": 1,
+  "boom": 2
+ }
+}

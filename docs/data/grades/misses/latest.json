@@ -1,0 +1,137 @@
+{
+ "nba": {
+  "sport": "nba",
+  "day": "2026-12-26",
+  "boards": [
+   {
+    "label": "6:00pm \u00b7 330 contests",
+    "draft_group": 158835,
+    "locks": "2026-12-26T23:00:00+00:00",
+    "matched": 51,
+    "priced": 142,
+    "findings": [
+     {
+      "kind": "boom",
+      "name": "Mikel Brown Jr.",
+      "team": "BKN",
+      "actual": 39.0,
+      "proj": 22.5,
+      "own": 3.8,
+      "in": 25,
+      "of": 316,
+      "msg": "scored 39.0 on a 22.5 projection, in 25 of 316 lineups, not in the Single entry pick - Nolan Traore was out (22.2 avg) and the projection did not move enough"
+     }
+    ],
+    "top_ids": [
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     23,
+     27,
+     33
+    ]
+   },
+   {
+    "label": "8:00pm (Night) \u00b7 175 contests",
+    "draft_group": 158839,
+    "locks": "2026-12-27T01:00:00+00:00",
+    "matched": 0,
+    "priced": 106,
+    "findings": [],
+    "top_ids": []
+   },
+   {
+    "label": "1:00pm (Early) \u00b7 181 contests",
+    "draft_group": 158833,
+    "locks": "2026-12-26T18:00:00+00:00",
+    "matched": 52,
+    "priced": 72,
+    "findings": [
+     {
+      "kind": "status",
+      "name": "Deandre Ayton",
+      "team": "WAS",
+      "actual": 18.8,
+      "note": "out",
+      "msg": "marked OUT (out) but played and scored 18.8"
+     },
+     {
+      "kind": "boom",
+      "name": "Ja Morant",
+      "team": "POR",
+      "actual": 57.0,
+      "proj": 35.8,
+      "own": 11.8,
+      "in": 154,
+      "of": 388,
+      "msg": "scored 57.0 on a 35.8 projection, in 154 of 388 lineups, not in the Single entry pick - Damian Lillard at his position was out (33.5 avg) and the projection did not move enough"
+     }
+    ],
+    "top_ids": [
+     3,
+     4,
+     6,
+     7,
+     9,
+     10,
+     11,
+     12,
+     22,
+     39
+    ]
+   }
+  ],
+  "counts": {
+   "status": 1,
+   "nomatch": 0,
+   "boom": 2
+  }
+ },
+ "nfl": {
+  "sport": "nfl",
+  "day": "2026-12-26",
+  "boards": [
+   {
+    "label": "Sat \u00b7 sat 4:30pm \u00b7 2 games",
+    "draft_group": 158577,
+    "locks": "2026-12-26T21:30:00+00:00",
+    "matched": 25,
+    "priced": 110,
+    "findings": [
+     {
+      "kind": "boom",
+      "name": "Samaje Perine",
+      "team": "CIN",
+      "actual": 34.6,
+      "proj": 9.2,
+      "own": 27.6,
+      "in": 174,
+      "of": 443,
+      "msg": "scored 34.6 on a 9.2 projection, in 174 of 443 lineups, not in the Single entry pick - Chase Brown at his position was out (13.3 avg) and the projection did not move enough"
+     }
+    ],
+    "top_ids": [
+     0,
+     2,
+     3,
+     4,
+     9,
+     10,
+     22,
+     50,
+     51,
+     66
+    ]
+   }
+  ],
+  "counts": {
+   "status": 0,
+   "nomatch": 0,
+   "boom": 1
+  }
+ }
+}

@@ -100,6 +100,7 @@ details summary{cursor:pointer;font-weight:650}
     </div>
     <div id="status" class="note"></div>
     <div id="checks" class="checks hide"></div>
+    <details id="misses" class="card hide" style="padding:8px 12px;margin-top:10px;font-size:13px"></details>
     <div id="card" class="rcard hide"></div>
   </div>
 
@@ -335,6 +336,26 @@ async function drawCard(sport) {
   el.classList.remove("hide");
 }
 
+// Morning review of the last graded slate (miss_audit.py): players marked out
+// who played, names with no box-score line, big scores the Single entry pick
+// did not have. What went wrong last time, so the same thing gets a look now.
+async function drawMisses(sport) {
+  const el = $("misses");
+  el.classList.add("hide");
+  let r = null;
+  try { r = (await (await fetch("data/grades/misses/latest.json?" + Date.now())).json())[sport]; } catch (e) { return; }
+  if (!r || SLATE.sport !== sport) return;
+  const F = r.boards.flatMap(b => b.findings);
+  const lab = {status: "Marked OUT but played", nomatch: "Projected, no box-score line", boom: "Big score, not in the Single entry pick"};
+  const c = r.counts || {};
+  el.innerHTML = `<summary><b>Last slate review (${esc(r.day)})</b>: <span class="${c.status ? "bad" : ""}">${c.status || 0} wrong OUT</span>, ` +
+    `<span class="${c.nomatch ? "bad" : ""}">${c.nomatch || 0} unmatched</span>, ${c.boom || 0} big scores missed</summary>` +
+    (F.length ? ["status", "nomatch", "boom"].filter(k => F.some(f => f.kind === k)).map(k => `<p><b>${lab[k]}</b></p><ul>` +
+      F.filter(f => f.kind === k).slice(0, 8).map(f => `<li><b>${esc(f.name)}</b> (${esc(f.team)}): ${esc(f.msg)}</li>`).join("") + "</ul>").join("")
+      : "<p>Nothing flagged.</p>");
+  el.classList.remove("hide");
+}
+
 async function loadSlate(file) {
   $("status").textContent = "Loading…";
   try {
@@ -375,7 +396,7 @@ async function loadSlate(file) {
   $("checks").classList.toggle("hide", !C.length);
   $("checks").innerHTML = C.length ? `<b class="h">Check before lock (${C.length})</b><ul>` +
     C.map(c => `<li><b>${esc(c.name)}</b>: ${esc(c.msg)}${c.top ? ` <span class="muted">(in ${c.top} of the top lineups)</span>` : ""}</li>`).join("") + "</ul>" : "";
-  drawCard(SLATE.sport);
+  drawCard(SLATE.sport); drawMisses(SLATE.sport);
   { const ls = lateSet();
     $("latel").textContent = "Players in last game" + (ls ? " (" + [...new Set(SLATE.players.filter((p, i) => ls[i]).map(p => p.game || p.team))].join(", ") + ")" : ""); }
   // Position filters: the roster's named slots (NBA "G"/"F" included),

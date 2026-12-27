@@ -112,6 +112,33 @@ def check(payload: dict, today: str | None = None) -> list[dict]:
                 add(j, "blowout", f"big favourite (spread {p.get('spr')}): "
                     f"projection cut {100 * blow:.0f}% for sitting in a blowout")
 
+    # Priced like a regular, but no stat history matched: almost always a
+    # name the two feeds spell differently, and he is then projected off his
+    # DraftKings average (or not at all). 2026-12-14/15 PJ Washington (DAL,
+    # $5,500: DK "PJ", stats "P.J."), 2026-12-15 J.K. Dobbins (JAX, $4,600).
+    def no_history(p):
+        if sport == "nfl":
+            return "no NFL history" in str(p.get("news") or "")
+        if sport == "nba":
+            return "min" in p and p.get("min") is None
+        if sport == "nhl":
+            return p.get("pos") != "G" and "gp30" in p and p.get("gp30") is None
+        if sport == "cfb":
+            return "gp" in p and not p.get("gp")
+        return False
+    floor = {"nba": 4500, "nfl": 4500, "nhl": 4000, "cfb": 6000}.get(sport)
+    # Only when the history fields are filled for most of the board: an
+    # empty column board-wide is a feed problem (the feed checks say so),
+    # not one misspelled name.
+    live = [p for p in players if p.get("status") != "out" and p.get("pos") not in ("DST", "G")]
+    if floor and live and sum(map(no_history, live)) <= 0.2 * len(live):
+        for j, p in enumerate(players):
+            if (p.get("status") != "out" and p.get("pos") != "DST"
+                    and (_num(p.get("salary")) or 0) >= floor and no_history(p)):
+                add(j, "nohist", f"${_num(p.get('salary')):,.0f} but no stat history matched his name - "
+                    "probably spelled differently in the stats feed, so his projection is only "
+                    "DraftKings' average. Check him before playing or fading")
+
     # Starter out, fill-in under-projected (NFL/CFB). 2026-12-26: Chase Brown
     # (13.3 DK avg) was out and Samaje Perine, next up, was projected 9.2
     # with ~28% projected ownership; he scored 34.6. When a regular at a
@@ -142,7 +169,7 @@ def check(payload: dict, today: str | None = None) -> list[dict]:
                     "check who takes the role before lock")
 
     # one row per player, the most important reason first
-    order = {"own": 0, "fillin": 0, "gap": 1, "status": 2, "role": 3, "goalie": 4, "pool": 5, "blowout": 6}
+    order = {"own": 0, "fillin": 0, "nohist": 0, "gap": 1, "status": 2, "role": 3, "goalie": 4, "pool": 5, "blowout": 6}
     out.sort(key=lambda c: (order.get(c["kind"], 9), -c["top"]))
     return out
 

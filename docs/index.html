@@ -717,6 +717,21 @@ function build() {
   if (fixed.length && PICKED.some(L => L.edited)) info += ` ${PICKED.filter(L => L.edited).length} were edited to fit your locks/removals.`;
   if (used > cap + 1e-9) info += ` Max exposure raised to ${Math.round(used * 100)}% to fill every entry.`;
   if (PICKED.length < N) info += ` <span class="warn">Only ${PICKED.length} distinct lineups fit your locks - remove a lock to get more.</span>`;
+  // Last look before lock (Single entry): the field's 8 most-owned players
+  // and anyone named in the red check box, who are NOT in the PLAY lineup.
+  // Not a swap list: graded 2026-11-17 to 12-26, these players landed 1.7 pts
+  // under projection on average (NBA 34 slates, NHL 33); but they held 55 of
+  // the 131 NBA top-5 scorers the pick lacked, and the red box held Perine.
+  if (MODE === "se" && PICKED.length) {
+    const P = SLATE.players, inL = new Set(PICKED[0].p);
+    const live = P.map((p, i) => i).filter(i => P[i].status !== "out" && P[i].proj > 0);
+    const chk = new Set((SLATE.checks || []).filter(c => ["fillin", "gap", "nohist", "own"].includes(c.kind)).map(c => c.i));
+    const top = live.slice().sort((a, b) => (P[b].own || 0) - (P[a].own || 0)).slice(0, 8);
+    const look = [...new Set([...[...chk].filter(i => live.includes(i)), ...top])].filter(i => !inL.has(i));
+    if (look.length) info += `<br><b>Last look - not in your PLAY lineup:</b> ` + look.map(i =>
+      `${esc(P[i].name)} (${P[i].pos}, ${Math.round(100 * (P[i].own || 0))}% owned, proj ${(+P[i].proj).toFixed(1)}${chk.has(i) ? ', <span class="warn">flagged</span>' : ""})`).join("; ") +
+      `. <span class="muted">Check the news on these before lock; don't swap them in blind - as a group they score a bit under projection.</span>`;
+  }
   $("buildinfo").innerHTML = info;
   LS = null; $("lsout").classList.add("hide");
   $("csv").disabled = $("copy").disabled = !PICKED.length;

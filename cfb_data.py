@@ -403,7 +403,22 @@ def upcoming_games(key: str, season: int, after_week: int,
             if gid not in seen:
                 seen.add(gid)
                 out.append(g)
-    log.info("schedule window: weeks %d-%d, %d games",
+    # Bowls and the playoff are CFBD seasonType "postseason", numbered from
+    # week 1 again, so the regular-season loop above never sees them. From
+    # 2026-12-26 every bowl slate was skipped: 0-2 of 6-8 DraftKings codes
+    # resolved because none of the fixtures were in this list.
+    if after_week + span >= 14:
+        try:
+            post = cfbd("games", key, year=season, seasonType="postseason")
+        except Unavailable as exc:
+            log.warning("postseason schedule unavailable: %s", exc)
+            post = []
+        for g in post or []:
+            gid = g.get("id")
+            if gid not in seen:
+                seen.add(gid)
+                out.append(g)
+    log.info("schedule window: weeks %d-%d (+ postseason from week 14), %d games",
              after_week + 1, after_week + span, len(out))
     return out
 

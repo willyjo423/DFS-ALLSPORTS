@@ -1073,6 +1073,7 @@ def main() -> int:
         test_readiness_findings()
         test_the_shared_engine_honours_a_minimum_on_distinct_teams()
         test_fixture_window()
+        test_upcoming_games_includes_bowls()
         test_end_to_end(Path(tmp) / "a")
         test_no_market_still_publishes(Path(tmp) / "b")
         test_showdown_is_skipped(Path(tmp) / "c")
@@ -1092,6 +1093,25 @@ def main() -> int:
         for f in FAIL:
             print(f"  FAILED: {f}")
     return 1 if FAIL else 0
+
+
+def test_upcoming_games_includes_bowls():
+    # bowls are seasonType=postseason; 2026-12-26 every bowl slate was skipped without them
+    import cfb_data as D
+    calls = []
+    def fake(path, key, **kw):
+        calls.append(kw)
+        if kw.get("seasonType") == "postseason":
+            return [{"id": 9, "home_team": "Texas", "away_team": "Notre Dame"}]
+        return [{"id": kw["week"], "home_team": "A", "away_team": "B"}] if kw["week"] == 15 else []
+    old = D.cfbd; D.cfbd = fake
+    try:
+        g = D.upcoming_games("k", 2026, 14, span=4)
+        assert any(x["home_team"] == "Texas" for x in g) and len(g) == 2
+        calls.clear(); D.upcoming_games("k", 2026, 3, span=2)
+        assert all(c.get("seasonType") == "regular" for c in calls)
+    finally:
+        D.cfbd = old
 
 
 if __name__ == "__main__":

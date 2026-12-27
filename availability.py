@@ -191,6 +191,18 @@ def name_keys(name: str) -> set[str]:
     from nhl_data import normalise
     keys = {normalise(name), normalise(str(name).translate(_TRANSLIT)),
             fold(name)}
+    # Dotted initials: normalise() makes "P.J. Washington" "p j washington"
+    # while DraftKings writes "PJ Washington" - the two never met, and PJ
+    # Washington (DAL starter) was projected off his DraftKings average every
+    # night; J.K. Dobbins the same in the NFL. Leading single letters are
+    # joined into one token as well.
+    for k in list(keys):
+        parts = k.split()
+        j = 0
+        while j < len(parts) and len(parts[j]) == 1:
+            j += 1
+        if j >= 2 and j < len(parts):
+            keys.add("".join(parts[:j]) + " " + " ".join(parts[j:]))
     for k in list(keys):
         parts = k.split()
         if len(parts) >= 2:

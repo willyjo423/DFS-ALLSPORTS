@@ -177,6 +177,7 @@ def starters(day: str) -> dict:
                     teams.add(team)
                 for k in name_keys(pl.get("playerName") or ""):
                     out[k] = {"team": team, "status": status, "active": active,
+                              "name": pl.get("playerName") or "",
                               "starter": bool(status) and bool(pl.get("position"))}
     out["_teams"] = teams
     log.info("NBA lineups: %d teams posted, %d confirmed players", len(teams),

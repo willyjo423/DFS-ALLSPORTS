@@ -50,10 +50,35 @@ def _ceil(cond: float, sd: float, st) -> float:
     return LC.blend(model, cond + 1.28 * msd, "nba")
 
 
+def _ordered(name) -> list:
+    """name_keys, full-name spellings first, initial + surname last."""
+    return sorted(name_keys(name), key=lambda k: (len(k.split()[0]) == 1, k))
+
+
+def availability_same_first(a, b) -> bool:
+    """Initial + surname keys match only when the full first names agree too
+    (one may abbreviate the other: 'Nic' / 'Nicolas')."""
+    fa = str(a or "").lower().split()[:1]
+    fb = str(b or "").lower().split()[:1]
+    if not fa or not fb:
+        return False
+    x, y = fa[0].strip("."), fb[0].strip(".")
+    return x.startswith(y) or y.startswith(x)
+
+
 def _status(row, inj: dict) -> tuple[float, str]:
     """(chance he plays, note) from the DraftKings tag and ESPN's report."""
     tag = str(row.get("dk_status") or "").upper()
-    rep = next((inj[k] for k in name_keys(row["name"]) if k in inj), None)
+    # Same team only, exact name first. The keys include first initial +
+    # surname, and ESPN's report is keyed by name alone: Seth Curry out put
+    # Stephen Curry out (2026-12-07, he scored 57.5), Davion Mitchell's put
+    # Donovan Mitchell out 11 minutes before lock (12-18, 36.75), Keegan
+    # Murray's Kris Murray (12-21, 26.75).
+    team = F.canon(str(row.get("team") or ""))
+    keys = _ordered(row["name"])
+    rep = next((inj[k] for k in keys if k in inj
+                and F.canon(str(inj[k].get("team") or "")) == team
+                and (len(k.split()[0]) > 1 or availability_same_first(inj[k].get("name"), row["name"]))), None)
     if tag in OUT_DK:
         return 0.0, f"out ({tag})"
     if rep:
@@ -164,9 +189,16 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
             key_to_ids.setdefault(k, []).append((r.player_id, r.team))
 
     def hid(name, team):
-        cands = [c for k in name_keys(name) for c in key_to_ids.get(k, [])]
-        same = [c for c in cands if c[1] == team]
-        return (same or cands or [(None, None)])[0][0]
+        # Full-name keys before initial + surname ("s curry" is Stephen AND
+        # Seth); a loose key only counts when it names one player.
+        full = [c for k in _ordered(name) if len(k.split()[0]) > 1 for c in key_to_ids.get(k, [])]
+        same = [c for c in full if c[1] == team]
+        if same or full:
+            return (same or full)[0][0]
+        loose = [c for k in _ordered(name) for c in key_to_ids.get(k, [])]
+        same = [c for c in loose if c[1] == team]
+        pick = same or loose
+        return pick[0][0] if len({c[0] for c in pick}) == 1 else None
 
     b["pid_h"] = [hid(n, t) for n, t in zip(b["name"], b["team"])]
     st = [_status(r, inj) for r in b.to_dict("records")]
@@ -175,8 +207,10 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
     # The NBA's lineups: role tonight, and its own inactive list.
     role, rnote = [], []
     for r in b.itertuples():
-        lu = next((lineups[k] for k in name_keys(r.name) if k in lineups
-                   and lineups[k]["team"] == r.team), None)
+        lu = next((lineups[k] for k in _ordered(r.name) if k in lineups
+                   and lineups[k]["team"] == r.team
+                   and (len(k.split()[0]) > 1
+                        or availability_same_first(lineups[k].get("name"), r.name))), None)
         if lu and not lu["active"]:
             b.loc[r.Index, "pp"] = 0.0
             b.loc[r.Index, "note"] = "inactive (NBA)"

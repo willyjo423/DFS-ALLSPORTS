@@ -75,6 +75,9 @@ def official_report(season: int, week: int, refresh: bool = True) -> dict:
             for r in df.itertuples()}
 
 
+ESPN_TEAM = {"WSH": "WAS", "LAR": "LA", "JAC": "JAX"}   # ESPN -> DraftKings
+
+
 def espn_statuses(fetch=None) -> dict:
     """{name key: status} from ESPN's live NFL injury feed."""
     from grade_nightly import key
@@ -84,12 +87,19 @@ def espn_statuses(fetch=None) -> dict:
     except Exception as exc:                                   # noqa: BLE001
         log.warning("ESPN NFL injuries unavailable (%s)", str(exc)[:80])
         return {}
+    # Keyed "TEAM|name": the feed lists defenders too, and a name alone
+    # collides (Josh Allen the Jaguars linebacker vs the Bills quarterback).
+    # A name-only key only for an entry the feed gives no team for.
     out = {}
     for t in js.get("injuries") or []:
         for i in t.get("injuries") or []:
-            nm = (i.get("athlete") or {}).get("displayName") or ""
-            if nm:
-                out[key(nm)] = str(i.get("status") or "").lower()
+            ath = i.get("athlete") or {}
+            nm = ath.get("displayName") or ""
+            if not nm:
+                continue
+            tm = str((ath.get("team") or {}).get("abbreviation") or t.get("abbreviation") or "").upper()
+            tm = ESPN_TEAM.get(tm, tm)
+            out[f"{tm}|{key(nm)}" if tm else key(nm)] = str(i.get("status") or "").lower()
     return out
 
 
@@ -106,7 +116,7 @@ def apply_injuries(b: pd.DataFrame, report: dict, espn: dict, kick: dict,
         if r["position"] == "DST":
             continue
         st, prac = report.get(r.get("hid"), ("", "none")) if pd.notna(r.get("hid")) else ("", "none")
-        live = espn.get(key(r["name"]), "")
+        live = espn.get(f"{str(r['team']).upper()}|{key(r['name'])}", espn.get(key(r["name"]), ""))
         if st in OUT or live in OUT:
             b.at[ix, "avail"], b.at[ix, "pp"] = 0, 0.0
             b.at[ix, "inj_note"] = f"injury report: {(live if live in OUT else st).title()}"

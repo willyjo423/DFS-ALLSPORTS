@@ -19,6 +19,13 @@ def main():
     assert st("Davion Mitchell", "MIA")[0] == 0.0
     assert st("Nicolas Claxton", "BKN")[1] == "doubtful"  # abbreviated first name still matches
     assert NP._status({"name": "Stephen Curry", "team": "GS", "dk_status": "O"}, inj)[0] == 0.0
+    # A team's "ruled out" beats an expected lineup; a bare listing does not.
+    led = {"status": "Out", "team": "PHI", "name": "LeBron James",
+           "note": "James (back) has been ruled out for Sunday's game."}
+    assert NP._ruled_out(NP._espn_rep({"name": "LeBron James", "team": "PHI"},
+                                      {k: led for k in name_keys("LeBron James")}))
+    assert not NP._ruled_out({"status": "Out", "note": "Champagnie (ankle) is out."})
+    assert not NP._ruled_out(None)
     print("ok")
 
 

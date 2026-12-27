@@ -66,6 +66,20 @@ def availability_same_first(a, b) -> bool:
     return x.startswith(y) or y.startswith(x)
 
 
+def _espn_rep(row, inj: dict):
+    """His entry in ESPN's report: same team, exact name first."""
+    team = F.canon(str(row.get("team") or ""))
+    return next((inj[k] for k in _ordered(row["name"]) if k in inj
+                 and F.canon(str(inj[k].get("team") or "")) == team
+                 and (len(k.split()[0]) > 1 or availability_same_first(inj[k].get("name"), row["name"]))), None)
+
+
+def _ruled_out(rep) -> bool:
+    """ESPN's note says he has been ruled out (a team announcement), not
+    just a listed status that may be stale."""
+    return bool(rep) and "ruled out" in str(rep.get("note") or "").lower()
+
+
 def _status(row, inj: dict) -> tuple[float, str]:
     """(chance he plays, note) from the DraftKings tag and ESPN's report."""
     tag = str(row.get("dk_status") or "").upper()
@@ -74,11 +88,7 @@ def _status(row, inj: dict) -> tuple[float, str]:
     # Stephen Curry out (2026-12-07, he scored 57.5), Davion Mitchell's put
     # Donovan Mitchell out 11 minutes before lock (12-18, 36.75), Keegan
     # Murray's Kris Murray (12-21, 26.75).
-    team = F.canon(str(row.get("team") or ""))
-    keys = _ordered(row["name"])
-    rep = next((inj[k] for k in keys if k in inj
-                and F.canon(str(inj[k].get("team") or "")) == team
-                and (len(k.split()[0]) > 1 or availability_same_first(inj[k].get("name"), row["name"]))), None)
+    rep = _espn_rep(row, inj)
     if tag in OUT_DK:
         return 0.0, f"out ({tag})"
     if rep:
@@ -214,8 +224,13 @@ def build_slate(dg: int, starts, label: str, hist: pd.DataFrame, p: dict,
         if lu and not lu["active"]:
             b.loc[r.Index, "pp"] = 0.0
             b.loc[r.Index, "note"] = "inactive (NBA)"
+        confirmed = bool(lu) and str(lu["status"]).lower() == "confirmed"
         if (lu and lu["active"] and lu["starter"] and b.loc[r.Index, "pp"] == 0
-                and not str(b.loc[r.Index, "note"]).startswith("out (")):
+                and not str(b.loc[r.Index, "note"]).startswith("out (")
+                # An expected lineup is a guess posted hours early: on
+                # 2026-12-27 it still had LeBron James, Brandon Ingram and
+                # Darius Garland starting after their teams ruled them out.
+                and (confirmed or not _ruled_out(_espn_rep(r._asdict(), inj)))):
             # ESPN's injury feed lags: on 2026-11-30 it still had Julian
             # Champagnie out while the NBA's own lineup had him starting; we
             # projected him 0 and he scored 41.75 at 17% owned. The NBA lineup

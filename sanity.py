@@ -112,8 +112,37 @@ def check(payload: dict, today: str | None = None) -> list[dict]:
                 add(j, "blowout", f"big favourite (spread {p.get('spr')}): "
                     f"projection cut {100 * blow:.0f}% for sitting in a blowout")
 
+    # Starter out, fill-in under-projected (NFL/CFB). 2026-12-26: Chase Brown
+    # (13.3 DK avg) was out and Samaje Perine, next up, was projected 9.2
+    # with ~28% projected ownership; he scored 34.6. When a regular at a
+    # position is ruled out, the healthy man at that position the field is
+    # on most is his likely replacement; if we project him under 80% of
+    # what the regular usually scores, say so on the board.
+    if sport in ("nfl", "cfb"):
+        # One man takes over a back's or a quarterback's role; receivers'
+        # targets spread. Only where the field sees it too (12%+ projected
+        # owned), so season-long absences and committee backs stay quiet.
+        reg_min = {"QB": 14.0, "RB": 9.0}
+        for (team, pos) in {(p.get("team"), p.get("pos")) for p in players if p.get("pos") in reg_min}:
+            mates = [(j, p) for j, p in enumerate(players) if p.get("team") == team and p.get("pos") == pos]
+            gone = [p for _, p in mates if p.get("status") == "out"
+                    and (_num(p.get("dkppg")) or _num(p.get("avg")) or 0) >= reg_min[pos]]
+            if not gone:
+                continue
+            g = max(gone, key=lambda p: _num(p.get("dkppg")) or _num(p.get("avg")) or 0)
+            usual = _num(g.get("dkppg")) or _num(g.get("avg")) or 0
+            live = [(j, p) for j, p in mates if p.get("status") != "out"]
+            if not live:
+                continue
+            j, r = max(live, key=lambda x: (_num(x[1].get("own")) or 0, _num(x[1].get("salary")) or 0))
+            proj = _num(r.get("proj")) or 0
+            if proj < 0.8 * usual and (_num(r.get("own")) or 0) >= 0.12:
+                add(j, "fillin", f"{g['name']} ({usual:.1f} DK avg) is out and {r['name']} looks next up, "
+                    f"but is projected only {proj:.1f} ({100 * (_num(r.get('own')) or 0):.0f}% projected owned) - "
+                    "check who takes the role before lock")
+
     # one row per player, the most important reason first
-    order = {"own": 0, "gap": 1, "status": 2, "role": 3, "goalie": 4, "pool": 5, "blowout": 6}
+    order = {"own": 0, "fillin": 0, "gap": 1, "status": 2, "role": 3, "goalie": 4, "pool": 5, "blowout": 6}
     out.sort(key=lambda c: (order.get(c["kind"], 9), -c["top"]))
     return out
 

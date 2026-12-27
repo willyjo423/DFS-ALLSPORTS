@@ -49,3 +49,20 @@ def test_cheap_player_projected_heavily_owned_is_flagged():
     c = check({"sport": "nba", "players": pl, "lineups": [{"p": [0, 1, 2]}], "roster": {"salary_cap": 50000}})
     flagged = {x["name"] for x in c if x["kind"] == "own"}
     assert flagged == {"Cormac Ryan"}
+
+
+def test_fillin_flags_underprojected_next_man_up():
+    # 2026-12-26: Chase Brown out, Samaje Perine projected 9.2 at 28% owned (scored 34.6)
+    import sanity as S
+    pl = [{"name": "Chase Brown", "team": "CIN", "pos": "RB", "status": "out", "dkppg": 13.3, "proj": 0, "own": 0},
+          {"name": "Samaje Perine", "team": "CIN", "pos": "RB", "status": "clear", "dkppg": 5.0, "proj": 9.2, "own": 0.28, "salary": 4800},
+          {"name": "Tahj Brooks", "team": "CIN", "pos": "RB", "status": "clear", "proj": 2.0, "own": 0.01, "salary": 4000}]
+    c = [x for x in S.check({"sport": "nfl", "players": pl, "lineups": []}) if x["kind"] == "fillin"]
+    assert len(c) == 1 and c[0]["name"] == "Samaje Perine"
+    pl[1]["proj"] = 15.0                      # projected for the role: no flag
+    assert not [x for x in S.check({"sport": "nfl", "players": pl, "lineups": []}) if x["kind"] == "fillin"]
+
+
+if __name__ == "__main__":
+    test_fillin_flags_underprojected_next_man_up()
+    print("ok")

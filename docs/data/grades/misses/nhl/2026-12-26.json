@@ -1,0 +1,127 @@
+{
+ "sport": "nhl",
+ "day": "2026-12-26",
+ "boards": [
+  {
+   "label": "20 teams \u00b7 7:00pm",
+   "draft_group": 158718,
+   "locks": "2026-12-27T00:00:00+00:00",
+   "matched": 394,
+   "priced": 502,
+   "findings": [
+    {
+     "kind": "nomatch",
+     "name": "Viktor Arvidsson",
+     "team": "DET",
+     "proj": 9.8,
+     "msg": "projected 9.8 but no box-score line matched his name - a name mismatch (grading and history) or a late scratch; check which"
+    },
+    {
+     "kind": "boom",
+     "name": "Alex Tuch",
+     "team": "WSH",
+     "actual": 51.7,
+     "proj": 11.7,
+     "own": 4.6,
+     "in": 48,
+     "of": 1257,
+     "msg": "scored 51.7 on a 11.7 projection, in 48 of 1257 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Tage Thompson",
+     "team": "BUF",
+     "actual": 44.6,
+     "proj": 13.9,
+     "own": 8.6,
+     "in": 57,
+     "of": 1257,
+     "msg": "scored 44.6 on a 13.9 projection, in 57 of 1257 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Josh Doan",
+     "team": "BUF",
+     "actual": 35.5,
+     "proj": 9.0,
+     "own": 2.2,
+     "in": 37,
+     "of": 1257,
+     "msg": "scored 35.5 on a 9.0 projection, in 37 of 1257 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Anton Forsberg",
+     "team": "LAK",
+     "actual": 31.7,
+     "proj": 6.8,
+     "own": 1.0,
+     "in": 3,
+     "of": 1257,
+     "msg": "scored 31.7 on a 6.8 projection, in 3 of 1257 lineups, not in the Single entry pick - projected under his own 9.1 average"
+    },
+    {
+     "kind": "boom",
+     "name": "Rasmus Sandin",
+     "team": "WSH",
+     "actual": 28.0,
+     "proj": 6.7,
+     "own": 1.7,
+     "in": 9,
+     "of": 1257,
+     "msg": "scored 28.0 on a 6.7 projection, in 9 of 1257 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    }
+   ],
+   "top_ids": [
+    13,
+    36,
+    71,
+    109,
+    192
+   ]
+  },
+  {
+   "label": "6 teams \u00b7 10:00pm \u00b7 (Late)",
+   "draft_group": 158722,
+   "locks": "2026-12-27T03:00:00+00:00",
+   "matched": 119,
+   "priced": 155,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Kevin Fiala",
+     "team": "LAK",
+     "actual": 27.5,
+     "proj": 8.0,
+     "own": 6.2,
+     "in": 42,
+     "of": 932,
+     "msg": "scored 27.5 on a 8.0 projection, in 42 of 932 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Adrian Kempe",
+     "team": "LAK",
+     "actual": 27.5,
+     "proj": 11.1,
+     "own": 17.9,
+     "in": 184,
+     "of": 932,
+     "msg": "scored 27.5 on a 11.1 projection, in 184 of 932 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    }
+   ],
+   "top_ids": [
+    9,
+    23,
+    41,
+    48,
+    50
+   ]
+  }
+ ],
+ "counts": {
+  "status": 0,
+  "nomatch": 1,
+  "boom": 7
+ }
+}

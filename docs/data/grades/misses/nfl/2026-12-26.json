@@ -6,7 +6,7 @@
    "label": "Sat \u00b7 sat 4:30pm \u00b7 2 games",
    "draft_group": 158577,
    "locks": "2026-12-26T21:30:00+00:00",
-   "matched": 25,
+   "matched": 48,
    "priced": 110,
    "findings": [
     {
@@ -19,25 +19,47 @@
      "in": 174,
      "of": 443,
      "msg": "scored 34.6 on a 9.2 projection, in 174 of 443 lineups, not in the Single entry pick - Chase Brown at his position was out (13.3 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Antonio Williams",
+     "team": "WAS",
+     "actual": 24.3,
+     "proj": 10.1,
+     "own": 23.8,
+     "in": 109,
+     "of": 443,
+     "msg": "scored 24.3 on a 10.1 projection, in 109 of 443 lineups, not in the Single entry pick - Terry McLaurin at his position was out (9.2 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Jacory Croskey-Merritt",
+     "team": "WAS",
+     "actual": 24.2,
+     "proj": 10.0,
+     "own": 34.1,
+     "in": 149,
+     "of": 443,
+     "msg": "scored 24.2 on a 10.0 projection, in 149 of 443 lineups, not in the Single entry pick - a big game the projection had no sign of"
     }
    ],
    "top_ids": [
     0,
-    2,
     3,
     4,
+    6,
+    7,
     9,
     10,
-    22,
-    50,
-    51,
-    66
+    11,
+    17,
+    22
    ]
   }
  ],
  "counts": {
   "status": 0,
   "nomatch": 0,
-  "boom": 1
+  "boom": 3
  }
 }

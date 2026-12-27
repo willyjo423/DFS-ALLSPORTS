@@ -3810,28 +3810,90 @@
     "line": null,
     "news": null
    }
+  ],
+  "2026-12-26": [
+   {
+    "name": "John Collins",
+    "team": "DET",
+    "pos": "PF/C",
+    "salary": 5100,
+    "proj": 26.56,
+    "act": 0.0,
+    "reason": "minutes cut",
+    "role_proj": 26.6,
+    "role_act": 1.0,
+    "lineups": 58,
+    "of": 316,
+    "top13": 7,
+    "own": 0.19303,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected); +3%/min with teammates out"
+   },
+   {
+    "name": "Kevin Porter Jr.",
+    "team": "ORL",
+    "pos": "PG/SG",
+    "salary": 4300,
+    "proj": 20.82,
+    "act": 6.5,
+    "reason": "minutes cut",
+    "role_proj": 19.1,
+    "role_act": 5.0,
+    "lineups": 35,
+    "of": 316,
+    "top13": 0,
+    "own": 0.07576,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "+14%/min with teammates out"
+   },
+   {
+    "name": "Jaylin Sellers",
+    "team": "CHI",
+    "pos": "PG",
+    "salary": 3300,
+    "proj": 11.56,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 14.5,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 316,
+    "top13": 0,
+    "own": 0.01122,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+5%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 34,
-  "misses_in_lineups": 177,
-  "blind": 46,
-  "warned": 131,
+  "nights": 35,
+  "misses_in_lineups": 180,
+  "blind": 48,
+  "warned": 132,
   "by_reason": {
-   "did not play": 132,
-   "minutes cut": 45
+   "did not play": 133,
+   "minutes cut": 47
   },
   "warning_ignored": {
-   "no props posted": 118,
-   "chance": 101,
+   "no props posted": 119,
+   "chance": 102,
    "news: day-to-day": 17,
    "doubtful tag": 16
   },
   "repeat_players": [
    "Alexandre Sarr",
    "EJ Harkless",
-   "Rayan Rupert",
    "Jaylin Sellers",
+   "Rayan Rupert",
    "Chaney Johnson",
    "Nique Clifford",
    "Ben Saraf",

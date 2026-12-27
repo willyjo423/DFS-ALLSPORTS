@@ -6,9 +6,36 @@
    "label": "6:00pm \u00b7 330 contests",
    "draft_group": 158835,
    "locks": "2026-12-26T23:00:00+00:00",
-   "matched": 51,
+   "matched": 100,
    "priced": 142,
    "findings": [
+    {
+     "kind": "status",
+     "name": "Caleb Wilson",
+     "team": "CHI",
+     "actual": 20.0,
+     "note": "out",
+     "msg": "marked OUT (out) but played and scored 20.0"
+    },
+    {
+     "kind": "status",
+     "name": "Collin Gillespie",
+     "team": "PHX",
+     "actual": 30.8,
+     "note": "out",
+     "msg": "marked OUT (out) but played and scored 30.8"
+    },
+    {
+     "kind": "boom",
+     "name": "Nic Claxton",
+     "team": "CHI",
+     "actual": 39.2,
+     "proj": 23.2,
+     "own": 8.0,
+     "in": 30,
+     "of": 316,
+     "msg": "scored 39.2 on a 23.2 projection, in 30 of 316 lineups, not in the Single entry pick - Caleb Wilson was out (34.9 avg) and the projection did not move enough"
+    },
     {
      "kind": "boom",
      "name": "Mikel Brown Jr.",
@@ -22,26 +49,49 @@
     }
    ],
    "top_ids": [
+    0,
+    4,
     6,
     8,
-    10,
     12,
     14,
-    16,
-    18,
     23,
     27,
-    33
+    33,
+    46
    ]
   },
   {
    "label": "8:00pm (Night) \u00b7 175 contests",
    "draft_group": 158839,
    "locks": "2026-12-27T01:00:00+00:00",
-   "matched": 0,
+   "matched": 74,
    "priced": 106,
-   "findings": [],
-   "top_ids": []
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Ronald Holland II",
+     "team": "DET",
+     "actual": 33.5,
+     "proj": 15.3,
+     "own": 4.5,
+     "in": 16,
+     "of": 331,
+     "msg": "scored 33.5 on a 15.3 projection, in 16 of 331 lineups, not in the Single entry pick - Cade Cunningham was out (47.0 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    0,
+    2,
+    4,
+    5,
+    11,
+    15,
+    16,
+    22,
+    31,
+    63
+   ]
   },
   {
    "label": "1:00pm (Early) \u00b7 181 contests",
@@ -85,8 +135,8 @@
   }
  ],
  "counts": {
-  "status": 1,
+  "status": 3,
   "nomatch": 0,
-  "boom": 2
+  "boom": 4
  }
 }

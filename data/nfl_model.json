@@ -9,7 +9,8 @@
   "dst_a": 17.209,
   "dst_b": -0.4893,
   "share_norm_down": 1.0,
-  "share_norm_up": 0.25
+  "share_norm_up": 0.25,
+  "rb_next_up": 0.85
  },
  "pos_eff": {
   "QB": 0.4815,
@@ -184,5 +185,6 @@
   "corr": 0.671
  },
  "note": "vacated_fill set to 0.3 by hand: MAE is flat between 0 and 0.3 (4.521 vs 4.526) but at 0 players on teams missing a regular are under-projected by 0.27; 0.3 removes it.",
- "note_2026_12_13": "Team share normalisation (share_norm_down 1.0, share_norm_up 0.25) and the returning-regular adjustment (nfl_model.with_returners) added. Walk-forward 2025-26, same other params: MAE 4.497 -> 4.425, corr 0.666 -> 0.671; both seasons improve separately. Box-score extras tested and NOT adopted (no gain): air yards, target share, WOPR, first downs, EPA, defence vs position, spread, snap counts."
+ "note_2026_12_13": "Team share normalisation (share_norm_down 1.0, share_norm_up 0.25) and the returning-regular adjustment (nfl_model.with_returners) added. Walk-forward 2025-26, same other params: MAE 4.497 -> 4.425, corr 0.666 -> 0.671; both seasons improve separately. Box-score extras tested and NOT adopted (no gain): air yards, target share, WOPR, first downs, EPA, defence vs position, spread, snap counts.",
+ "note_2026_12_27": "rb_next_up 0.85 added: an absent back's carries and targets go 85% to the team's top available back, the rest pro rata. Walk-forward 2025-26: MAE 4.418 -> 4.409, corr 0.674 -> 0.676; top backup RB with the starter out (49 games) bias -4.99 -> -0.84, MAE 7.39 -> 6.75. Samaje Perine 2026-12-26 (Chase Brown out) was projected 9.2 and scored 34.6."
 }

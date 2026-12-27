@@ -156,6 +156,16 @@ def match(sport: str, p: dict, act: dict):
             want = _loose(key(p["name"]))
             hits = [v for k, v in act.items() if _loose(k) == want]
             hit = hits[0] if len(hits) == 1 else None
+        if hit is None:
+            # Same team, same surname, first names where one starts the other:
+            # DraftKings "Alexandre Sarr" is the box score's "Alex Sarr"
+            # (55.5 pts on 2026-12-26, graded 0 before this).
+            f0, _, l0 = key(p["name"]).partition(" ")
+            hits = [v for k, v in act.items()
+                    if str(v.get("team", "")).upper() == str(p.get("team", "")).upper()
+                    and k.partition(" ")[2] == l0
+                    and (k.partition(" ")[0].startswith(f0) or f0.startswith(k.partition(" ")[0]))]
+            hit = hits[0] if len(hits) == 1 else None
         return hit
     first, _, last = p["name"].partition(" ")
     hit = act.get(f"{p['team']}|{first[:1].lower()}|{key(last)}")

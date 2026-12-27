@@ -44,6 +44,7 @@ DEFAULTS = {
     "recent_w": 0.0,        # weight on his plain recent DK average
     "share_norm_down": 1.0,  # team target/carry shares over 100%: scale down fully
     "share_norm_up": 0.25,   # ... under 100%: a quarter of the way up
+    "rb_next_up": 0.85,      # absent back's carries/targets to the top available back
     "dst_a": 12.4, "dst_b": -0.26,   # DST pts = a + b * opponent implied
 }
 # Points per opportunity counts targets at 1.6x a carry for backs, which is
@@ -204,8 +205,23 @@ def project(rows: pd.DataFrame, p: dict, pos_eff: dict) -> pd.Series:
             share = np.where(starter, 1.0, share * 0.1)
             share = pd.Series(share, index=r.index)
         else:
-            out_share = share.where(r["avail"].eq(0), 0).groupby([r[c] for c in key]).transform("sum")
-            in_share = share.where(r["avail"].eq(1), 0).groupby([r[c] for c in key]).transform("sum")
+            grp = [r[c] for c in key]
+            out_share = share.where(r["avail"].eq(0), 0).groupby(grp).transform("sum")
+            nu = p.get("rb_next_up", 0.0)
+            if nu:
+                # Next man up: an absent back's carries and targets go mostly
+                # to the team's top available back, not pro rata. Samaje
+                # Perine 2026-12-26 (Chase Brown out): projected 9.2, scored
+                # 34.6. Pro-rata fill left the top backup -4.2 pts short.
+                rb, av = r["position"].eq("RB"), r["avail"].eq(1)
+                out_rb = share.where(rb & ~av, 0).groupby(grp).transform("sum")
+                top = share.where(rb & av, -1).groupby(grp).transform("max")
+                is_top = rb & av & (share == top) & (top >= 0)
+                has_top = is_top.groupby(grp).transform("any")
+                moved = np.where(has_top, nu * out_rb, 0.0)
+                share = share + np.where(is_top, moved, 0.0)
+                out_share = out_share - moved
+            in_share = share.where(r["avail"].eq(1), 0).groupby(grp).transform("sum")
             boost = 1 + p["vacated_fill"] * out_share / in_share.replace(0, np.nan)
             share = share * boost.fillna(1.0).clip(upper=2.5)
             # The players taking the field can't have more than all of the

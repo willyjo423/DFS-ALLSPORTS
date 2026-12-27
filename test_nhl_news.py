@@ -117,3 +117,25 @@ def test_no_lines_backup_flags_long_absent_skaters():
     assert pl[0]["pp"] == 1.0 and pl[3]["pp"] == 1.0
     assert pl[1]["pp"] == N.STALE_PP and "20 days" in pl[1]["news"] and pl[1]["mean"] == 0.5
     assert pl[2]["pp"] == N.STALE_PP and n["stale"] == 2
+
+
+def test_lines_beat_a_stale_injury_list_unless_espn_agrees():
+    # 2026-12-20: MacKinnon on COL's L1 and PP1 AND on the page's injury list;
+    # we had him out, he scored 29.0. ESPN did not list him.
+    now = datetime(2026, 12, 20, 20, tzinfo=timezone.utc)
+    page = [{"name": "Star Guy", "group": "f1", "cat": "ev", "inj": "", "gtd": False},
+            {"name": "Star Guy", "group": "pp1", "cat": "pp", "inj": "", "gtd": True},
+            {"name": "Star Guy", "group": "ir", "cat": "oi", "inj": "ir", "gtd": False},
+            {"name": "Really Hurt", "group": "f2", "cat": "ev", "inj": "", "gtd": False},
+            {"name": "Really Hurt", "group": "ir", "cat": "oi", "inj": "ir", "gtd": False}]
+    espn = {"COL|" + k for k in name_keys("Really Hurt")}
+    pl = [P("Star Guy", "COL", "C", line="L1", ppu=1), P("Really Hurt", "COL", "W", line="L2")]
+    N.apply_lines(pl, {"COL": {"updated": now - timedelta(hours=2), "players": [dict(q) for q in page]}},
+                  name_keys, now=now, espn=espn)
+    assert pl[0]["status"] == "clear" and pl[0]["line"] == "L1" and pl[0]["doubtful"]
+    assert pl[1]["status"] == "out"
+    # no ESPN read: the injury list still wins, as before
+    pl = [P("Star Guy", "COL", "C", line="L1", ppu=1), P("Really Hurt", "COL", "W", line="L2")]
+    N.apply_lines(pl, {"COL": {"updated": now - timedelta(hours=2), "players": [dict(q) for q in page]}},
+                  name_keys, now=now)
+    assert pl[0]["status"] == "out"

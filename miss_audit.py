@@ -45,7 +45,8 @@ OUT = DATA / "grades" / "misses"
 PLAYED = {"nba": 15.0, "nhl": 8.0, "nfl": 8.0}     # out but scored at least this
 EXPECT = {"nba": 18.0, "nhl": 9.0, "nfl": 9.0}     # projected this much: should have a box line
 BOOM_GAP = {"nba": 15.0, "nhl": 14.0, "nfl": 12.0}  # beat his projection by this much
-BOOM_TOP = 10                                       # and among the night's top-N scores
+BOOM_TOP = {"nba": 10, "nhl": 5, "nfl": 10}         # and among the night's top-N scores
+# (NHL 5: at 10 it listed ~14 a night over 82 nights, nearly all one-goal variance)
 BOOM_SHARE = 0.15                                   # and in under this share of the pool
 
 
@@ -232,9 +233,9 @@ def audit_board(sport: str, b: dict, act: dict) -> dict:
                              "msg": f"projected {p['proj']:.1f} but no box-score line matched his name - a name "
                                     "mismatch (grading and history) or a late scratch; check which"})
     scored = sorted(((a, i) for i, (a, _) in pts.items()), reverse=True)
-    top = {i for _, i in scored[:BOOM_TOP]}
+    top = {i for _, i in scored[:BOOM_TOP[sport]]}
     outs = [p for p in P if p.get("status") == "out" and (p.get("dkppg") or p.get("avg") or 0) > 0]
-    for a, i in scored[:BOOM_TOP]:
+    for a, i in scored[:BOOM_TOP[sport]]:
         p = P[i]
         proj = p.get("proj") or 0
         share = cnt[i] / len(L) if L else 0

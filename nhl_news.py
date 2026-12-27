@@ -217,9 +217,37 @@ def _slot(group: str, cat: str):
     return None
 
 
+ESPN_NHL = "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries"
+ESPN_TEAM = {"LA": "LAK", "NJ": "NJD", "SJ": "SJS", "TB": "TBL"}
+
+
+def espn_out(name_keys) -> set | None:
+    """{"TEAM|namekey"} of skaters ESPN lists Out or on IR; None if unreadable."""
+    try:
+        import requests
+        d = requests.get(ESPN_NHL, headers={"User-Agent": UA}, timeout=TIMEOUT).json()
+    except Exception as exc:                                   # noqa: BLE001
+        log.warning("ESPN NHL injuries unavailable (%s)", str(exc)[:80])
+        return None
+    out = set()
+    for t in d.get("injuries", []):
+        for i in t.get("injuries", []):
+            if str(i.get("status", "")).lower() not in ("out", "injured reserve", "suspension"):
+                continue
+            a = i.get("athlete") or {}
+            team = (a.get("team") or {}).get("abbreviation", "")
+            team = ESPN_TEAM.get(team, team)
+            for k in name_keys(a.get("displayName", "")):
+                out.add(f"{team}|{k}")
+    return out
+
+
 def apply_lines(players: list[dict], team_lines: dict, name_keys,
-                now: datetime | None = None) -> dict:
-    """Tonight's lines, scratches and promotions. Returns counts."""
+                now: datetime | None = None, espn: set | None = None) -> dict:
+    """Tonight's lines, scratches and promotions. Returns counts.
+
+    `espn`: ESPN's Out/IR skaters, the tiebreak when the lines page lists a
+    man both in tonight's lines and on its injury list."""
     now = now or datetime.now(timezone.utc)
     idx = _lookup(players, name_keys)
     n = {"lines": 0, "out": 0, "scratch": 0, "moved": 0}
@@ -228,11 +256,25 @@ def apply_lines(players: list[dict], team_lines: dict, name_keys,
     for team, tl in team_lines.items():
         upd = tl.get("updated")
         fresh = upd is not None and now - upd <= timedelta(hours=FRESH_HOURS)
-        # The page can list an injured man on the injury list AND, stale, on
-        # a power-play unit. The injury list wins.
+        # The page can list a man on its injury list AND in tonight's lines.
+        # The injury list used to win; over 61 such cases 2026-11-18 to 12-22,
+        # 38 played (MacKinnon 12-20 on L1/PP1, 29.0; Pastrnak 12-17;
+        # Pettersson 12-12, 18.4). A fresh page's lines now win unless ESPN
+        # also lists him Out or on IR; with no ESPN read, the injury list
+        # still wins, as before.
         hurt = {q["name"] for q in tl["players"] if q["group"] == "ir"}
+        lined = {q["name"] for q in tl["players"] if q["group"] != "ir"}
+
+        def espn_says_out(nm):
+            return any(f"{team}|{k}" in espn for k in name_keys(nm))
+        playing = ({nm for nm in hurt & lined if not espn_says_out(nm)}
+                   if fresh and espn is not None else set())
         for q in tl["players"]:
-            if q["name"] in hurt and q["group"] != "ir":
+            if q["name"] in playing:
+                if q["group"] == "ir":
+                    continue
+                q = dict(q, inj="", gtd=True)
+            elif q["name"] in hurt and q["group"] != "ir":
                 continue
             i = _find(idx, team, q["name"], name_keys)
             if i is None:
@@ -245,6 +287,8 @@ def apply_lines(players: list[dict], team_lines: dict, name_keys,
                 continue
             if q["gtd"]:
                 p["doubtful"] = True
+            if q["name"] in playing and not p.get("news"):
+                p["news"] = "on the lines page's injury list too, but in tonight's lines and not on ESPN's - playing"
             if q["group"] == "ir":
                 # On the injury list but only day-to-day: not in tonight's
                 # lines, so he is treated like any man missing from them.
@@ -466,7 +510,7 @@ def apply(payload: dict) -> None:
             day = None
     starters, slugs, team_lines = _pull(day, teams)
     g = apply_goalies(players, starters, name_keys)
-    n = apply_lines(players, team_lines, name_keys)
+    n = apply_lines(players, team_lines, name_keys, espn=espn_out(name_keys))
     conf = sum(1 for t in teams if starters.get(t, {}).get("status") == "Confirmed")
     payload["news"] = {
         "source": "Daily Faceoff",

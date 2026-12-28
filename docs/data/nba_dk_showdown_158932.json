@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T09:01:40+00:00",
+ "generated_at": "2026-12-28T10:17:59+00:00",
  "sport": "nba",
  "site": "dk",
  "kind": "showdown",
@@ -1773,6 +1773,33 @@
   },
   {
    "p": [
+    3,
+    35,
+    37,
+    39,
+    55,
+    67
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 239.05,
+   "ceil": 319.8,
+   "sal": 49500,
+   "own": 234.2,
+   "top1": 2.73,
+   "cash": 83.9,
+   "port": 5,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
     2,
     35,
     38,
@@ -1794,7 +1821,7 @@
    "own": 236.0,
    "top1": 2.73,
    "cash": 86.0,
-   "port": 5,
+   "port": 6,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -1821,36 +1848,9 @@
    "own": 237.1,
    "top1": 2.73,
    "cash": 65.8,
-   "port": 6,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
-    3,
-    35,
-    37,
-    39,
-    55,
-    67
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 239.05,
-   "ceil": 319.8,
-   "sal": 49500,
-   "own": 234.2,
-   "top1": 2.67,
-   "cash": 83.9,
    "port": 7,
    "src": "showdown-sim",
-   "opt_n": 2
+   "opt_n": 1
   },
   {
    "p": [
@@ -2016,6 +2016,33 @@
   },
   {
    "p": [
+    0,
+    37,
+    39,
+    41,
+    52,
+    67
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 234.03,
+   "ceil": 312.3,
+   "sal": 49900,
+   "own": 230.9,
+   "top1": 2.4,
+   "cash": 73.4,
+   "port": 14,
+   "src": "showdown-sim",
+   "opt_n": 2
+  },
+  {
+   "p": [
     3,
     37,
     39,
@@ -2037,7 +2064,7 @@
    "own": 235.3,
    "top1": 2.4,
    "cash": 65.5,
-   "port": 14,
+   "port": 15,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2064,7 +2091,7 @@
    "own": 233.8,
    "top1": 2.4,
    "cash": 64.7,
-   "port": 15,
+   "port": 16,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -2091,33 +2118,6 @@
    "own": 283.8,
    "top1": 2.33,
    "cash": 80.5,
-   "port": 16,
-   "src": "showdown-sim",
-   "opt_n": 2
-  },
-  {
-   "p": [
-    0,
-    37,
-    39,
-    41,
-    52,
-    67
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 234.03,
-   "ceil": 312.3,
-   "sal": 49900,
-   "own": 230.9,
-   "top1": 2.33,
-   "cash": 73.4,
    "port": 17,
    "src": "showdown-sim",
    "opt_n": 2
@@ -2279,37 +2279,10 @@
    "sal": 49900,
    "own": 251.5,
    "top1": 2.2,
-   "cash": 81.1,
+   "cash": 80.9,
    "port": 23,
    "src": "showdown-sim",
    "opt_n": 2
-  },
-  {
-   "p": [
-    0,
-    37,
-    38,
-    41,
-    55,
-    69
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 235.19,
-   "ceil": 312.0,
-   "sal": 49900,
-   "own": 251.4,
-   "top1": 2.2,
-   "cash": 80.6,
-   "port": 24,
-   "src": "showdown-sim",
-   "opt_n": 1
   },
   {
    "p": [
@@ -2334,7 +2307,7 @@
    "own": 218.7,
    "top1": 2.2,
    "cash": 74.3,
-   "port": 25,
+   "port": 24,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -2361,7 +2334,7 @@
    "own": 211.7,
    "top1": 2.2,
    "cash": 66.7,
-   "port": 26,
+   "port": 25,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2388,7 +2361,7 @@
    "own": 230.4,
    "top1": 2.2,
    "cash": 60.7,
-   "port": 27,
+   "port": 26,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2415,7 +2388,7 @@
    "own": 231.7,
    "top1": 2.13,
    "cash": 63.5,
-   "port": 28,
+   "port": 27,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2442,7 +2415,7 @@
    "own": 231.0,
    "top1": 2.13,
    "cash": 61.5,
-   "port": 29,
+   "port": 28,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2469,7 +2442,7 @@
    "own": 213.5,
    "top1": 2.13,
    "cash": 58.9,
-   "port": 30,
+   "port": 29,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2496,7 +2469,7 @@
    "own": 201.7,
    "top1": 2.13,
    "cash": 49.3,
-   "port": 31,
+   "port": 30,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -2523,7 +2496,7 @@
    "own": 213.5,
    "top1": 2.07,
    "cash": 63.9,
-   "port": 32,
+   "port": 31,
    "src": "showdown-sim",
    "opt_n": 3
   },
@@ -2550,7 +2523,7 @@
    "own": 210.1,
    "top1": 2.07,
    "cash": 63.3,
-   "port": 33,
+   "port": 32,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2577,7 +2550,7 @@
    "own": 221.6,
    "top1": 2.07,
    "cash": 58.2,
-   "port": 34,
+   "port": 33,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2604,6 +2577,33 @@
    "own": 204.9,
    "top1": 2.07,
    "cash": 58.3,
+   "port": 34,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    38,
+    41,
+    55,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 235.19,
+   "ceil": 312.0,
+   "sal": 49900,
+   "own": 251.4,
+   "top1": 2.0,
+   "cash": 80.7,
    "port": 35,
    "src": "showdown-sim",
    "opt_n": 1
@@ -2853,6 +2853,33 @@
   },
   {
    "p": [
+    0,
+    37,
+    38,
+    41,
+    55,
+    65
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 235.78,
+   "ceil": 312.9,
+   "sal": 49900,
+   "own": 251.5,
+   "top1": 1.8,
+   "cash": 80.7,
+   "port": 45,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
     4,
     35,
     37,
@@ -2874,7 +2901,7 @@
    "own": 221.3,
    "top1": 1.8,
    "cash": 64.8,
-   "port": 45,
+   "port": 46,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2901,7 +2928,7 @@
    "own": 230.8,
    "top1": 1.8,
    "cash": 62.7,
-   "port": 46,
+   "port": 47,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2928,7 +2955,7 @@
    "own": 193.7,
    "top1": 1.8,
    "cash": 55.6,
-   "port": 47,
+   "port": 48,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2955,7 +2982,7 @@
    "own": 169.6,
    "top1": 1.8,
    "cash": 42.9,
-   "port": 48,
+   "port": 49,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -2982,7 +3009,7 @@
    "own": 215.8,
    "top1": 1.73,
    "cash": 65.1,
-   "port": 49,
+   "port": 50,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3009,7 +3036,7 @@
    "own": 228.6,
    "top1": 1.73,
    "cash": 61.8,
-   "port": 50,
+   "port": 51,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3036,7 +3063,7 @@
    "own": 231.0,
    "top1": 1.73,
    "cash": 60.2,
-   "port": 51,
+   "port": 52,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3063,7 +3090,7 @@
    "own": 229.3,
    "top1": 1.73,
    "cash": 58.2,
-   "port": 52,
+   "port": 53,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3090,7 +3117,7 @@
    "own": 278.4,
    "top1": 1.67,
    "cash": 74.1,
-   "port": 53,
+   "port": 54,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3117,7 +3144,7 @@
    "own": 235.1,
    "top1": 1.67,
    "cash": 72.5,
-   "port": 54,
+   "port": 55,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3144,7 +3171,7 @@
    "own": 227.5,
    "top1": 1.67,
    "cash": 58.5,
-   "port": 55,
+   "port": 56,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -3171,33 +3198,6 @@
    "own": 247.2,
    "top1": 1.6,
    "cash": 78.1,
-   "port": 56,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
-    0,
-    37,
-    38,
-    41,
-    55,
-    65
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 235.78,
-   "ceil": 312.9,
-   "sal": 49900,
-   "own": 251.5,
-   "top1": 1.6,
-   "cash": 80.5,
    "port": 57,
    "src": "showdown-sim",
    "opt_n": 1
@@ -3413,7 +3413,7 @@
    "sal": 49900,
    "own": 318.6,
    "top1": 1.53,
-   "cash": 79.9,
+   "cash": 79.7,
    "port": 65,
    "src": "showdown-sim",
    "opt_n": 2
@@ -3494,7 +3494,7 @@
    "sal": 49900,
    "own": 218.6,
    "top1": 1.53,
-   "cash": 65.9,
+   "cash": 66.1,
    "port": 68,
    "src": "showdown-sim",
    "opt_n": 1
@@ -3575,7 +3575,7 @@
    "sal": 49100,
    "own": 230.8,
    "top1": 1.47,
-   "cash": 66.0,
+   "cash": 65.9,
    "port": 71,
    "src": "showdown-sim",
    "opt_n": 1
@@ -4196,7 +4196,7 @@
    "sal": 49800,
    "own": 277.9,
    "top1": 1.33,
-   "cash": 69.6,
+   "cash": 69.7,
    "port": 94,
    "src": "showdown-sim",
    "opt_n": 2
@@ -5067,33 +5067,6 @@
   },
   {
    "p": [
-    0,
-    37,
-    39,
-    41,
-    52,
-    69
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 229.12,
-   "ceil": 304.8,
-   "sal": 49900,
-   "own": 228.1,
-   "top1": 1.2,
-   "cash": 66.0,
-   "port": 127,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
     14,
     35,
     37,
@@ -5115,7 +5088,7 @@
    "own": 262.2,
    "top1": 1.2,
    "cash": 60.5,
-   "port": 128,
+   "port": 127,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5142,7 +5115,7 @@
    "own": 289.4,
    "top1": 1.2,
    "cash": 60.1,
-   "port": 129,
+   "port": 128,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5169,7 +5142,7 @@
    "own": 228.4,
    "top1": 1.2,
    "cash": 58.5,
-   "port": 130,
+   "port": 129,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5196,7 +5169,7 @@
    "own": 222.0,
    "top1": 1.2,
    "cash": 52.9,
-   "port": 131,
+   "port": 130,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5223,7 +5196,7 @@
    "own": 215.9,
    "top1": 1.2,
    "cash": 50.6,
-   "port": 132,
+   "port": 131,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5250,34 +5223,7 @@
    "own": 264.2,
    "top1": 1.2,
    "cash": 35.5,
-   "port": 133,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
-    3,
-    35,
-    37,
-    39,
-    55,
-    65
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 234.72,
-   "ceil": 313.2,
-   "sal": 49500,
-   "own": 231.4,
-   "top1": 1.13,
-   "cash": 78.7,
-   "port": 134,
+   "port": 132,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5304,7 +5250,7 @@
    "own": 201.6,
    "top1": 1.13,
    "cash": 63.8,
-   "port": 135,
+   "port": 133,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5331,7 +5277,34 @@
    "own": 228.2,
    "top1": 1.13,
    "cash": 66.9,
-   "port": 136,
+   "port": 134,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    37,
+    39,
+    41,
+    52,
+    69
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 229.12,
+   "ceil": 304.8,
+   "sal": 49900,
+   "own": 228.1,
+   "top1": 1.13,
+   "cash": 66.0,
+   "port": 135,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5358,7 +5331,7 @@
    "own": 199.5,
    "top1": 1.13,
    "cash": 56.3,
-   "port": 137,
+   "port": 136,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5385,7 +5358,7 @@
    "own": 236.3,
    "top1": 1.13,
    "cash": 57.8,
-   "port": 138,
+   "port": 137,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5412,7 +5385,7 @@
    "own": 200.0,
    "top1": 1.13,
    "cash": 57.9,
-   "port": 139,
+   "port": 138,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5439,7 +5412,7 @@
    "own": 180.2,
    "top1": 1.13,
    "cash": 51.6,
-   "port": 140,
+   "port": 139,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5466,7 +5439,7 @@
    "own": 199.3,
    "top1": 1.13,
    "cash": 52.9,
-   "port": 141,
+   "port": 140,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5493,7 +5466,7 @@
    "own": 222.9,
    "top1": 1.13,
    "cash": 51.3,
-   "port": 142,
+   "port": 141,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -5520,7 +5493,7 @@
    "own": 248.3,
    "top1": 1.13,
    "cash": 47.9,
-   "port": 143,
+   "port": 142,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -5547,7 +5520,7 @@
    "own": 257.8,
    "top1": 1.13,
    "cash": 40.5,
-   "port": 144,
+   "port": 143,
    "src": "showdown-sim",
    "opt_n": 2
   },
@@ -5574,9 +5547,36 @@
    "own": 196.3,
    "top1": 1.13,
    "cash": 41.7,
-   "port": 145,
+   "port": 144,
    "src": "showdown-sim",
    "opt_n": 3
+  },
+  {
+   "p": [
+    3,
+    35,
+    37,
+    39,
+    55,
+    65
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 234.72,
+   "ceil": 313.2,
+   "sal": 49500,
+   "own": 231.4,
+   "top1": 1.07,
+   "cash": 78.7,
+   "port": 145,
+   "src": "showdown-sim",
+   "opt_n": 1
   },
   {
    "p": [
@@ -6005,7 +6005,7 @@
    "sal": 49600,
    "own": 247.6,
    "top1": 1.0,
-   "cash": 70.5,
+   "cash": 70.6,
    "port": 161,
    "src": "showdown-sim",
    "opt_n": 1
@@ -6707,7 +6707,7 @@
    "sal": 49600,
    "own": 204.3,
    "top1": 0.93,
-   "cash": 36.9,
+   "cash": 37.1,
    "port": 187,
    "src": "showdown-sim",
    "opt_n": 1
@@ -9434,7 +9434,7 @@
    "sal": 49900,
    "own": 215.9,
    "top1": 0.53,
-   "cash": 58.3,
+   "cash": 58.2,
    "port": 288,
    "src": "showdown-sim",
    "opt_n": 1
@@ -9549,33 +9549,6 @@
   },
   {
    "p": [
-    0,
-    39,
-    40,
-    41,
-    52,
-    59
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 222.53,
-   "ceil": 298.5,
-   "sal": 49700,
-   "own": 198.8,
-   "top1": 0.53,
-   "cash": 47.2,
-   "port": 293,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
     14,
     35,
     38,
@@ -9597,7 +9570,7 @@
    "own": 249.8,
    "top1": 0.53,
    "cash": 44.3,
-   "port": 294,
+   "port": 293,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9624,7 +9597,7 @@
    "own": 175.9,
    "top1": 0.53,
    "cash": 42.6,
-   "port": 295,
+   "port": 294,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9651,7 +9624,7 @@
    "own": 218.8,
    "top1": 0.53,
    "cash": 43.4,
-   "port": 296,
+   "port": 295,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9678,7 +9651,7 @@
    "own": 274.0,
    "top1": 0.53,
    "cash": 43.3,
-   "port": 297,
+   "port": 296,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9705,7 +9678,7 @@
    "own": 215.5,
    "top1": 0.53,
    "cash": 44.1,
-   "port": 298,
+   "port": 297,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9732,7 +9705,7 @@
    "own": 199.8,
    "top1": 0.53,
    "cash": 37.1,
-   "port": 299,
+   "port": 298,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9759,7 +9732,7 @@
    "own": 233.8,
    "top1": 0.53,
    "cash": 36.9,
-   "port": 300,
+   "port": 299,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9786,7 +9759,7 @@
    "own": 169.5,
    "top1": 0.53,
    "cash": 34.0,
-   "port": 301,
+   "port": 300,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9813,7 +9786,7 @@
    "own": 191.0,
    "top1": 0.53,
    "cash": 31.8,
-   "port": 302,
+   "port": 301,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9839,8 +9812,8 @@
    "sal": 49600,
    "own": 201.5,
    "top1": 0.53,
-   "cash": 32.7,
-   "port": 303,
+   "cash": 32.6,
+   "port": 302,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9867,7 +9840,7 @@
    "own": 168.6,
    "top1": 0.53,
    "cash": 32.2,
-   "port": 304,
+   "port": 303,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9894,7 +9867,7 @@
    "own": 220.6,
    "top1": 0.53,
    "cash": 30.5,
-   "port": 305,
+   "port": 304,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9921,7 +9894,7 @@
    "own": 181.5,
    "top1": 0.53,
    "cash": 28.1,
-   "port": 306,
+   "port": 305,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9947,8 +9920,8 @@
    "sal": 49900,
    "own": 318.6,
    "top1": 0.47,
-   "cash": 68.9,
-   "port": 307,
+   "cash": 69.1,
+   "port": 306,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -9975,7 +9948,7 @@
    "own": 198.9,
    "top1": 0.47,
    "cash": 56.3,
-   "port": 308,
+   "port": 307,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10002,7 +9975,7 @@
    "own": 206.7,
    "top1": 0.47,
    "cash": 53.5,
-   "port": 309,
+   "port": 308,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10029,7 +10002,7 @@
    "own": 221.2,
    "top1": 0.47,
    "cash": 53.4,
-   "port": 310,
+   "port": 309,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10056,7 +10029,7 @@
    "own": 200.3,
    "top1": 0.47,
    "cash": 52.4,
-   "port": 311,
+   "port": 310,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10083,6 +10056,33 @@
    "own": 194.7,
    "top1": 0.47,
    "cash": 48.7,
+   "port": 311,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
+    0,
+    39,
+    40,
+    41,
+    52,
+    59
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 222.53,
+   "ceil": 298.5,
+   "sal": 49700,
+   "own": 198.8,
+   "top1": 0.47,
+   "cash": 47.2,
    "port": 312,
    "src": "showdown-sim",
    "opt_n": 1
@@ -10352,7 +10352,7 @@
    "sal": 49100,
    "own": 238.5,
    "top1": 0.4,
-   "cash": 55.9,
+   "cash": 55.8,
    "port": 322,
    "src": "showdown-sim",
    "opt_n": 1
@@ -10494,6 +10494,33 @@
   },
   {
    "p": [
+    0,
+    39,
+    40,
+    41,
+    52,
+    61
+   ],
+   "s": [
+    "CPT",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL",
+    "UTIL"
+   ],
+   "proj": 220.98,
+   "ceil": 296.1,
+   "sal": 48900,
+   "own": 198.5,
+   "top1": 0.4,
+   "cash": 44.1,
+   "port": 328,
+   "src": "showdown-sim",
+   "opt_n": 1
+  },
+  {
+   "p": [
     3,
     35,
     37,
@@ -10515,7 +10542,7 @@
    "own": 191.4,
    "top1": 0.4,
    "cash": 40.5,
-   "port": 328,
+   "port": 329,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10542,7 +10569,7 @@
    "own": 198.2,
    "top1": 0.4,
    "cash": 40.9,
-   "port": 329,
+   "port": 330,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10569,7 +10596,7 @@
    "own": 176.4,
    "top1": 0.4,
    "cash": 38.6,
-   "port": 330,
+   "port": 331,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10596,7 +10623,7 @@
    "own": 179.5,
    "top1": 0.4,
    "cash": 38.1,
-   "port": 331,
+   "port": 332,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10623,7 +10650,7 @@
    "own": 218.7,
    "top1": 0.4,
    "cash": 33.7,
-   "port": 332,
+   "port": 333,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10650,7 +10677,7 @@
    "own": 183.9,
    "top1": 0.4,
    "cash": 33.7,
-   "port": 333,
+   "port": 334,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10677,7 +10704,7 @@
    "own": 154.5,
    "top1": 0.4,
    "cash": 27.3,
-   "port": 334,
+   "port": 335,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10704,7 +10731,7 @@
    "own": 150.8,
    "top1": 0.4,
    "cash": 23.7,
-   "port": 335,
+   "port": 336,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10731,7 +10758,7 @@
    "own": 161.4,
    "top1": 0.4,
    "cash": 25.0,
-   "port": 336,
+   "port": 337,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10758,7 +10785,7 @@
    "own": 150.9,
    "top1": 0.4,
    "cash": 21.8,
-   "port": 337,
+   "port": 338,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10785,7 +10812,7 @@
    "own": 202.7,
    "top1": 0.4,
    "cash": 18.5,
-   "port": 338,
+   "port": 339,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10812,7 +10839,7 @@
    "own": 245.1,
    "top1": 0.4,
    "cash": 22.2,
-   "port": 339,
+   "port": 340,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10839,7 +10866,7 @@
    "own": 219.1,
    "top1": 0.33,
    "cash": 66.1,
-   "port": 340,
+   "port": 341,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10866,7 +10893,7 @@
    "own": 266.7,
    "top1": 0.33,
    "cash": 55.9,
-   "port": 341,
+   "port": 342,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10893,7 +10920,7 @@
    "own": 179.3,
    "top1": 0.33,
    "cash": 51.7,
-   "port": 342,
+   "port": 343,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10919,8 +10946,8 @@
    "sal": 48300,
    "own": 196.8,
    "top1": 0.33,
-   "cash": 52.2,
-   "port": 343,
+   "cash": 52.1,
+   "port": 344,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10947,7 +10974,7 @@
    "own": 219.9,
    "top1": 0.33,
    "cash": 49.4,
-   "port": 344,
+   "port": 345,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -10974,7 +11001,7 @@
    "own": 178.1,
    "top1": 0.33,
    "cash": 48.5,
-   "port": 345,
+   "port": 346,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -11001,7 +11028,7 @@
    "own": 206.5,
    "top1": 0.33,
    "cash": 49.1,
-   "port": 346,
+   "port": 347,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -11028,7 +11055,7 @@
    "own": 218.1,
    "top1": 0.33,
    "cash": 51.2,
-   "port": 347,
+   "port": 348,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -11055,7 +11082,7 @@
    "own": 223.1,
    "top1": 0.33,
    "cash": 46.5,
-   "port": 348,
+   "port": 349,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -11082,7 +11109,7 @@
    "own": 221.2,
    "top1": 0.33,
    "cash": 46.8,
-   "port": 349,
+   "port": 350,
    "src": "showdown-sim",
    "opt_n": 1
   },
@@ -11109,33 +11136,6 @@
    "own": 273.5,
    "top1": 0.33,
    "cash": 44.4,
-   "port": 350,
-   "src": "showdown-sim",
-   "opt_n": 1
-  },
-  {
-   "p": [
-    0,
-    39,
-    40,
-    41,
-    52,
-    61
-   ],
-   "s": [
-    "CPT",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL",
-    "UTIL"
-   ],
-   "proj": 220.98,
-   "ceil": 296.1,
-   "sal": 48900,
-   "own": 198.5,
-   "top1": 0.33,
-   "cash": 44.1,
    "port": 351,
    "src": "showdown-sim",
    "opt_n": 1
@@ -11432,7 +11432,7 @@
    "sal": 49600,
    "own": 244.8,
    "top1": 0.27,
-   "cash": 62.2,
+   "cash": 62.1,
    "port": 362,
    "src": "showdown-sim",
    "opt_n": 1

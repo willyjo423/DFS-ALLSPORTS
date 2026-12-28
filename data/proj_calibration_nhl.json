@@ -1,52 +1,52 @@
 {
  "sport": "nhl",
- "fitted_through": "2026-12-19",
- "games": 18252,
+ "fitted_through": "2026-12-26",
+ "games": 19413,
  "features": "proj = a + b * salary/1000 + c * model median",
  "positions": {
   "C": {
-   "a": -0.3161,
-   "b": 0.9101,
-   "c": 0.7067,
-   "n": 4108
+   "a": -0.2853,
+   "b": 0.9672,
+   "c": 0.6579,
+   "n": 4370
   },
   "D": {
-   "a": -0.6261,
-   "b": 0.9253,
-   "c": 0.7169,
-   "n": 6228
+   "a": -0.6549,
+   "b": 0.9299,
+   "c": 0.7206,
+   "n": 6628
   },
   "W": {
-   "a": -0.3588,
-   "b": 0.6421,
-   "c": 0.8824,
-   "n": 7916
+   "a": -0.3506,
+   "b": 0.6647,
+   "c": 0.8637,
+   "n": 8415
   }
  },
  "holdout": {
   "C": {
-   "from": "2026-11-25",
-   "n": 1303,
-   "rho_model": 0.434,
-   "rho_calibrated": 0.455,
-   "bias_model": 1.79,
-   "bias_calibrated": 0.1
+   "from": "2026-11-28",
+   "n": 1337,
+   "rho_model": 0.416,
+   "rho_calibrated": 0.443,
+   "bias_model": 1.86,
+   "bias_calibrated": 0.15
   },
   "D": {
-   "from": "2026-11-25",
-   "n": 2007,
+   "from": "2026-11-28",
+   "n": 2063,
    "rho_model": 0.354,
-   "rho_calibrated": 0.376,
-   "bias_model": 1.08,
-   "bias_calibrated": 0.01
+   "rho_calibrated": 0.377,
+   "bias_model": 1.12,
+   "bias_calibrated": 0.04
   },
   "W": {
-   "from": "2026-11-25",
-   "n": 2541,
-   "rho_model": 0.417,
-   "rho_calibrated": 0.425,
-   "bias_model": 1.25,
-   "bias_calibrated": -0.33
+   "from": "2026-11-28",
+   "n": 2604,
+   "rho_model": 0.422,
+   "rho_calibrated": 0.429,
+   "bias_model": 1.26,
+   "bias_calibrated": -0.3
   }
  }
 }

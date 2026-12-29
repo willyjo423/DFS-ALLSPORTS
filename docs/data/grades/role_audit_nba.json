@@ -3967,16 +3967,56 @@
     "line": null,
     "news": "starting (expected); day-to-day"
    }
+  ],
+  "2026-12-28": [
+   {
+    "name": "Derrick Jones Jr.",
+    "team": "DEN",
+    "pos": "PF",
+    "salary": 4500,
+    "proj": 21.99,
+    "act": 6.75,
+    "reason": "minutes cut",
+    "role_proj": 27.3,
+    "role_act": 6.0,
+    "lineups": 25,
+    "of": 327,
+    "top13": 1,
+    "own": 0.09294,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected)"
+   },
+   {
+    "name": "Meleek Thomas",
+    "team": "CLE",
+    "pos": "SG/SF",
+    "salary": 3600,
+    "proj": 15.68,
+    "act": 7.5,
+    "reason": "minutes cut",
+    "role_proj": 20.7,
+    "role_act": 6.0,
+    "lineups": 19,
+    "of": 327,
+    "top13": 0,
+    "own": 0.02747,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": null
+   }
   ]
  },
  "summary": {
-  "nights": 36,
-  "misses_in_lineups": 184,
-  "blind": 48,
+  "nights": 37,
+  "misses_in_lineups": 186,
+  "blind": 50,
   "warned": 136,
   "by_reason": {
    "did not play": 136,
-   "minutes cut": 48
+   "minutes cut": 50
   },
   "warning_ignored": {
    "no props posted": 120,

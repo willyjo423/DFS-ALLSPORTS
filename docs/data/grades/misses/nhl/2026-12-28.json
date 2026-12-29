@@ -1,0 +1,79 @@
+{
+ "sport": "nhl",
+ "day": "2026-12-28",
+ "boards": [
+  {
+   "label": "12 teams \u00b7 7:00pm",
+   "draft_group": 158733,
+   "locks": "2026-12-29T00:00:00+00:00",
+   "matched": 237,
+   "priced": 301,
+   "findings": [
+    {
+     "kind": "status",
+     "name": "Dennis Hildeby",
+     "team": "TBL",
+     "actual": 9.1,
+     "note": "",
+     "msg": "marked OUT (no reason) but played and scored 9.1"
+    },
+    {
+     "kind": "boom",
+     "name": "Tage Thompson",
+     "team": "BUF",
+     "actual": 30.8,
+     "proj": 15.2,
+     "own": 21.0,
+     "in": 119,
+     "of": 1035,
+     "msg": "scored 30.8 on a 15.2 projection, in 119 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Alex Nedeljkovic",
+     "team": "SJS",
+     "actual": 30.3,
+     "proj": 11.2,
+     "own": 8.4,
+     "in": 87,
+     "of": 1035,
+     "msg": "scored 30.3 on a 11.2 projection, in 87 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Roman Josi",
+     "team": "NSH",
+     "actual": 27.4,
+     "proj": 12.4,
+     "own": 13.5,
+     "in": 80,
+     "of": 1035,
+     "msg": "scored 27.4 on a 12.4 projection, in 80 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Evan Bouchard",
+     "team": "EDM",
+     "actual": 26.6,
+     "proj": 12.2,
+     "own": 13.8,
+     "in": 98,
+     "of": 1035,
+     "msg": "scored 26.6 on a 12.2 projection, in 98 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    }
+   ],
+   "top_ids": [
+    4,
+    13,
+    23,
+    38,
+    40
+   ]
+  }
+ ],
+ "counts": {
+  "status": 1,
+  "nomatch": 0,
+  "boom": 4
+ }
+}

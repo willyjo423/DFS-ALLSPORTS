@@ -1,0 +1,49 @@
+{
+ "sport": "nhl",
+ "day": "2026-12-27",
+ "boards": [
+  {
+   "label": "12 teams \u00b7 5:00pm",
+   "draft_group": 158726,
+   "locks": "2026-12-27T22:00:00+00:00",
+   "matched": 235,
+   "priced": 306,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Wyatt Johnston",
+     "team": "DAL",
+     "actual": 31.8,
+     "proj": 12.9,
+     "own": 10.2,
+     "in": 136,
+     "of": 1001,
+     "msg": "scored 31.8 on a 12.9 projection, in 136 of 1001 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Leo Carlsson",
+     "team": "ANA",
+     "actual": 24.5,
+     "proj": 9.8,
+     "own": 4.5,
+     "in": 48,
+     "of": 1001,
+     "msg": "scored 24.5 on a 9.8 projection, in 48 of 1001 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    }
+   ],
+   "top_ids": [
+    0,
+    1,
+    25,
+    35,
+    48
+   ]
+  }
+ ],
+ "counts": {
+  "status": 0,
+  "nomatch": 0,
+  "boom": 2
+ }
+}

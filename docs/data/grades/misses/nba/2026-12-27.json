@@ -1,0 +1,236 @@
+{
+ "sport": "nba",
+ "day": "2026-12-27",
+ "boards": [
+  {
+   "label": "7:00pm \u00b7 340 contests",
+   "draft_group": 158912,
+   "locks": "2026-12-28T00:00:00+00:00",
+   "matched": 150,
+   "priced": 212,
+   "findings": [
+    {
+     "kind": "nomatch",
+     "name": "Luka Doncic",
+     "team": "LAL",
+     "proj": 32.5,
+     "msg": "projected 32.5 but no box-score line matched his name - a name mismatch (grading and history) or a late scratch; check which"
+    },
+    {
+     "kind": "status",
+     "name": "Joel Embiid",
+     "team": "PHI",
+     "actual": 34.0,
+     "note": "out",
+     "msg": "marked OUT (out) but played and scored 34.0"
+    },
+    {
+     "kind": "status",
+     "name": "Cody Williams",
+     "team": "MIN",
+     "actual": 15.2,
+     "note": "no NBA game in his team's last 6 - not projected",
+     "msg": "marked OUT (no NBA game in his team's last 6 - not projected) but played and scored 15.2"
+    },
+    {
+     "kind": "status",
+     "name": "Isaiah Evans",
+     "team": "MIN",
+     "actual": 20.2,
+     "note": "no NBA game in his team's last 6 - not projected",
+     "msg": "marked OUT (no NBA game in his team's last 6 - not projected) but played and scored 20.2"
+    },
+    {
+     "kind": "boom",
+     "name": "Tyrese Maxey",
+     "team": "PHI",
+     "actual": 67.8,
+     "proj": 42.2,
+     "own": 17.1,
+     "in": 28,
+     "of": 308,
+     "msg": "scored 67.8 on a 42.2 projection, in 28 of 308 lineups, not in the Single entry pick - Joel Embiid was out (41.5 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Yaxel Lendeborg",
+     "team": "GSW",
+     "actual": 53.8,
+     "proj": 37.4,
+     "own": 4.6,
+     "in": 35,
+     "of": 308,
+     "msg": "scored 53.8 on a 37.4 projection, in 35 of 308 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Stephen Curry",
+     "team": "GSW",
+     "actual": 48.5,
+     "proj": 26.4,
+     "own": 0.6,
+     "in": 6,
+     "of": 308,
+     "msg": "scored 48.5 on a 26.4 projection, in 6 of 308 lineups, not in the Single entry pick - De'Anthony Melton was out (23.9 avg) and the projection did not move enough; projected under his own 43.0 average"
+    },
+    {
+     "kind": "boom",
+     "name": "Toumani Camara",
+     "team": "POR",
+     "actual": 45.8,
+     "proj": 27.1,
+     "own": 3.5,
+     "in": 43,
+     "of": 308,
+     "msg": "scored 45.8 on a 27.1 projection, in 43 of 308 lineups, not in the Single entry pick - Damian Lillard was out (33.5 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    2,
+    5,
+    9,
+    10,
+    14,
+    15,
+    26,
+    27,
+    49,
+    76
+   ]
+  },
+  {
+   "label": "6:00pm (Early) \u00b7 191 contests",
+   "draft_group": 158910,
+   "locks": "2026-12-27T23:00:00+00:00",
+   "matched": 128,
+   "priced": 175,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Domantas Sabonis",
+     "team": "SAC",
+     "actual": 56.0,
+     "proj": 39.6,
+     "own": 9.2,
+     "in": 21,
+     "of": 306,
+     "msg": "scored 56.0 on a 39.6 projection, in 21 of 306 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Trae Young",
+     "team": "WAS",
+     "actual": 54.2,
+     "proj": 39.1,
+     "own": 9.3,
+     "in": 28,
+     "of": 306,
+     "msg": "scored 54.2 on a 39.1 projection, in 28 of 306 lineups, not in the Single entry pick - Kyshawn George was out (34.0 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Kevin Porter Jr.",
+     "team": "ORL",
+     "actual": 46.5,
+     "proj": 20.6,
+     "own": 3.2,
+     "in": 5,
+     "of": 306,
+     "msg": "scored 46.5 on a 20.6 projection, in 5 of 306 lineups, not in the Single entry pick - Franz Wagner was out (46.9 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    0,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    12,
+    22,
+    61
+   ]
+  },
+  {
+   "label": "8:00pm (Turbo) \u00b7 169 contests",
+   "draft_group": 158916,
+   "locks": "2026-12-28T01:00:00+00:00",
+   "matched": 51,
+   "priced": 71,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Gui Santos",
+     "team": "GSW",
+     "actual": 36.5,
+     "proj": 20.0,
+     "own": 10.5,
+     "in": 54,
+     "of": 393,
+     "msg": "scored 36.5 on a 20.0 projection, in 54 of 393 lineups, not in the Single entry pick - De'Anthony Melton was out (23.9 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Jay Huff",
+     "team": "IND",
+     "actual": 31.2,
+     "proj": 7.5,
+     "own": 0.4,
+     "in": 0,
+     "of": 393,
+     "msg": "scored 31.2 on a 7.5 projection, in 0 of 393 lineups, not in the Single entry pick - Tyrese Haliburton was out (39.7 avg) and the projection did not move enough; projected under his own 11.4 average"
+    }
+   ],
+   "top_ids": [
+    0,
+    2,
+    3,
+    4,
+    6,
+    8,
+    9,
+    13,
+    28,
+    46
+   ]
+  },
+  {
+   "label": "9:00pm (Night) \u00b7 181 contests",
+   "draft_group": 158917,
+   "locks": "2026-12-28T02:00:00+00:00",
+   "matched": 52,
+   "priced": 70,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Austin Reaves",
+     "team": "LAL",
+     "actual": 58.8,
+     "proj": 27.4,
+     "own": 1.8,
+     "in": 184,
+     "of": 375,
+     "msg": "scored 58.8 on a 27.4 projection, in 184 of 375 lineups, not in the Single entry pick - Luka Doncic was out (60.8 avg) and the projection did not move enough; projected under his own 40.1 average"
+    }
+   ],
+   "top_ids": [
+    1,
+    2,
+    3,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    36
+   ]
+  }
+ ],
+ "counts": {
+  "status": 3,
+  "nomatch": 1,
+  "boom": 10
+ }
+}

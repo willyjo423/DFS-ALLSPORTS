@@ -1,48 +1,48 @@
 {
  "sport": "nhl",
- "nights": 36,
- "props_nights": 35,
- "props_players": 5757,
- "props_weight": 0.617,
- "mae_model": 5.185,
- "mae_props": 5.262,
- "mae_final": 5.238,
- "pool_avg": 89.792,
+ "nights": 37,
+ "props_nights": 36,
+ "props_players": 6037,
+ "props_weight": 0.624,
+ "mae_model": 5.181,
+ "mae_props": 5.257,
+ "mae_final": 5.232,
+ "pool_avg": 89.832,
  "card": {
   "nights": 7,
-  "from": "2026-12-19",
-  "to": "2026-12-28",
-  "players": 1900,
-  "mae_ours": 4.46,
-  "mae_season_avg": 4.49,
-  "better_pct": 0.7,
-  "chalk_n": 7,
-  "chalk_bias": 2.98,
+  "from": "2026-12-20",
+  "to": "2026-12-29",
+  "players": 2092,
+  "mae_ours": 4.51,
+  "mae_season_avg": 4.57,
+  "better_pct": 1.4,
+  "chalk_n": 6,
+  "chalk_bias": 4.88,
   "late_scratches": 0,
   "worst": [
    [
-    "Alex Nedeljkovic",
-    11.2,
-    30.299999999999997
+    "Vladimir Tarasenko",
+    6.8,
+    31.0
    ],
    [
-    "Marco Kasper",
-    5.2,
-    21.5
+    "Wyatt Johnston",
+    11.7,
+    33.3
    ],
    [
-    "Tage Thompson",
-    15.2,
-    30.8
+    "Ryan Donato",
+    6.3,
+    27.5
    ]
   ]
  },
- "updated": "2026-12-29T21:23+00:00",
+ "updated": "2026-12-30T20:50+00:00",
  "ceiling": {
-  "n": 4704,
+  "n": 4965,
   "target": 0.030000000000000027,
-  "model_rate": 0.0281,
-  "props_rate": 0.0128,
+  "model_rate": 0.028,
+  "props_rate": 0.0129,
   "best_w": 0.0,
   "applied": true
  }

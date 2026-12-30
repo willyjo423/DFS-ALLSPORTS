@@ -1,99 +1,148 @@
 {
  "nba": {
   "sport": "nba",
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "boards": [
    {
-    "label": "7:30pm \u00b7 503 contests",
-    "draft_group": 158924,
-    "locks": "2026-12-29T00:30:00+00:00",
-    "matched": 104,
-    "priced": 139,
+    "label": "7:00pm \u00b7 483 contests",
+    "draft_group": 158696,
+    "locks": "2026-12-30T00:00:00+00:00",
+    "matched": 231,
+    "priced": 316,
     "findings": [
      {
-      "kind": "boom",
-      "name": "Paul George",
-      "team": "BOS",
-      "actual": 52.0,
-      "proj": 35.7,
-      "own": 9.3,
-      "in": 115,
-      "of": 327,
-      "msg": "scored 52.0 on a 35.7 projection, in 115 of 327 lineups, not in the Single entry pick - a big game the projection had no sign of"
+      "kind": "status",
+      "name": "Alex Karaban",
+      "team": "SAC",
+      "actual": 17.5,
+      "note": "no NBA game in his team's last 5 - not projected",
+      "msg": "marked OUT (no NBA game in his team's last 5 - not projected) but played and scored 17.5"
      },
      {
       "kind": "boom",
-      "name": "Brandon Williams",
-      "team": "GSW",
-      "actual": 48.2,
-      "proj": 20.5,
-      "own": 7.5,
+      "name": "Cooper Flagg",
+      "team": "DAL",
+      "actual": 86.8,
+      "proj": 63.2,
+      "own": 73.0,
       "in": 28,
-      "of": 327,
-      "msg": "scored 48.2 on a 20.5 projection, in 28 of 327 lineups, not in the Single entry pick - Stephen Curry at his position was out (43.3 avg) and the projection did not move enough"
+      "of": 332,
+      "msg": "scored 86.8 on a 63.2 projection, in 28 of 332 lineups, not in the Single entry pick - a big game the projection had no sign of"
      },
      {
       "kind": "boom",
-      "name": "Payton Pritchard",
-      "team": "BOS",
-      "actual": 43.2,
-      "proj": 26.4,
-      "own": 7.2,
-      "in": 46,
-      "of": 327,
-      "msg": "scored 43.2 on a 26.4 projection, in 46 of 327 lineups, not in the Single entry pick - a big game the projection had no sign of"
-     }
-    ],
-    "top_ids": [
-     0,
-     3,
-     7,
-     12,
-     16,
-     17,
-     22,
-     35,
-     36,
-     59
-    ]
-   },
-   {
-    "label": "9:00pm (Night) \u00b7 280 contests",
-    "draft_group": 158928,
-    "locks": "2026-12-29T02:00:00+00:00",
-    "matched": 50,
-    "priced": 70,
-    "findings": [
+      "name": "Luka Doncic",
+      "team": "LAL",
+      "actual": 66.8,
+      "proj": 35.5,
+      "own": 0.6,
+      "in": 3,
+      "of": 332,
+      "msg": "scored 66.8 on a 35.5 projection, in 3 of 332 lineups, not in the Single entry pick - projected under his own 60.8 average"
+     },
      {
       "kind": "boom",
-      "name": "Rudy Gobert",
-      "team": "MIN",
-      "actual": 53.5,
-      "proj": 35.7,
-      "own": 46.4,
-      "in": 128,
-      "of": 376,
-      "msg": "scored 53.5 on a 35.7 projection, in 128 of 376 lineups, not in the Single entry pick - Anthony Edwards was out (50.8 avg) and the projection did not move enough"
+      "name": "Dyson Daniels",
+      "team": "ATL",
+      "actual": 60.2,
+      "proj": 40.1,
+      "own": 11.5,
+      "in": 12,
+      "of": 332,
+      "msg": "scored 60.2 on a 40.1 projection, in 12 of 332 lineups, not in the Single entry pick - Jalen Johnson was out (42.2 avg) and the projection did not move enough"
+     },
+     {
+      "kind": "boom",
+      "name": "Victor Wembanyama",
+      "team": "SAS",
+      "actual": 55.8,
+      "proj": 39.4,
+      "own": 1.2,
+      "in": 11,
+      "of": 332,
+      "msg": "scored 55.8 on a 39.4 projection, in 11 of 332 lineups, not in the Single entry pick - projected under his own 62.9 average"
+     },
+     {
+      "kind": "boom",
+      "name": "LeBron James",
+      "team": "PHI",
+      "actual": 55.5,
+      "proj": 24.4,
+      "own": 0.5,
+      "in": 9,
+      "of": 332,
+      "msg": "scored 55.5 on a 24.4 projection, in 9 of 332 lineups, not in the Single entry pick - Jaylen Brown was out (35.0 avg) and the projection did not move enough; projected under his own 39.5 average"
+     },
+     {
+      "kind": "boom",
+      "name": "Naz Reid",
+      "team": "CHA",
+      "actual": 52.5,
+      "proj": 36.5,
+      "own": 11.9,
+      "in": 33,
+      "of": 332,
+      "msg": "scored 52.5 on a 36.5 projection, in 33 of 332 lineups, not in the Single entry pick - Coby White was out (29.6 avg) and the projection did not move enough"
      }
     ],
     "top_ids": [
      0,
      1,
+     2,
      4,
+     5,
+     6,
+     16,
+     20,
+     27,
+     38
+    ]
+   },
+   {
+    "label": "8:00pm (Turbo) \u00b7 244 contests",
+    "draft_group": 158939,
+    "locks": "2026-12-30T01:00:00+00:00",
+    "matched": 75,
+    "priced": 105,
+    "findings": [],
+    "top_ids": [
+     0,
+     1,
+     3,
+     4,
+     6,
+     8,
+     11,
+     13,
+     15,
+     19
+    ]
+   },
+   {
+    "label": "10:00pm (Night) \u00b7 298 contests",
+    "draft_group": 158940,
+    "locks": "2026-12-30T03:00:00+00:00",
+    "matched": 80,
+    "priced": 105,
+    "findings": [],
+    "top_ids": [
+     0,
+     1,
+     2,
      6,
      8,
      9,
      11,
-     17,
-     20,
-     31
+     14,
+     15,
+     16
     ]
    }
   ],
   "counts": {
-   "status": 0,
+   "status": 1,
    "nomatch": 0,
-   "boom": 4
+   "boom": 6
   }
  },
  "nfl": {
@@ -129,81 +178,100 @@
  },
  "nhl": {
   "sport": "nhl",
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "boards": [
    {
-    "label": "12 teams \u00b7 7:00pm",
-    "draft_group": 158733,
-    "locks": "2026-12-29T00:00:00+00:00",
-    "matched": 237,
-    "priced": 301,
+    "label": "22 teams \u00b7 7:00pm",
+    "draft_group": 158739,
+    "locks": "2026-12-30T00:00:00+00:00",
+    "matched": 432,
+    "priced": 574,
     "findings": [
      {
-      "kind": "status",
-      "name": "Dennis Hildeby",
-      "team": "TBL",
-      "actual": 9.1,
-      "note": "",
-      "msg": "marked OUT (no reason) but played and scored 9.1"
+      "kind": "boom",
+      "name": "Wyatt Johnston",
+      "team": "DAL",
+      "actual": 33.3,
+      "proj": 11.7,
+      "own": 4.3,
+      "in": 60,
+      "of": 1260,
+      "msg": "scored 33.3 on a 11.7 projection, in 60 of 1260 lineups, not in the Single entry pick - a big game the projection had no sign of"
      },
      {
       "kind": "boom",
-      "name": "Tage Thompson",
-      "team": "BUF",
-      "actual": 30.8,
-      "proj": 15.2,
-      "own": 21.0,
-      "in": 119,
-      "of": 1035,
-      "msg": "scored 30.8 on a 15.2 projection, in 119 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+      "name": "Vladimir Tarasenko",
+      "team": "NYR",
+      "actual": 31.0,
+      "proj": 6.8,
+      "own": 1.6,
+      "in": 12,
+      "of": 1260,
+      "msg": "scored 31.0 on a 6.8 projection, in 12 of 1260 lineups, not in the Single entry pick - a big game the projection had no sign of"
      },
      {
       "kind": "boom",
-      "name": "Alex Nedeljkovic",
-      "team": "SJS",
-      "actual": 30.3,
-      "proj": 11.2,
-      "own": 8.4,
-      "in": 87,
-      "of": 1035,
-      "msg": "scored 30.3 on a 11.2 projection, in 87 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
-     },
-     {
-      "kind": "boom",
-      "name": "Roman Josi",
+      "name": "Filip Forsberg",
       "team": "NSH",
-      "actual": 27.4,
-      "proj": 12.4,
-      "own": 13.5,
-      "in": 80,
-      "of": 1035,
-      "msg": "scored 27.4 on a 12.4 projection, in 80 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+      "actual": 30.9,
+      "proj": 12.0,
+      "own": 5.9,
+      "in": 48,
+      "of": 1260,
+      "msg": "scored 30.9 on a 12.0 projection, in 48 of 1260 lineups, not in the Single entry pick - a big game the projection had no sign of"
      },
      {
       "kind": "boom",
-      "name": "Evan Bouchard",
-      "team": "EDM",
-      "actual": 26.6,
-      "proj": 12.2,
-      "own": 13.8,
-      "in": 98,
-      "of": 1035,
-      "msg": "scored 26.6 on a 12.2 projection, in 98 of 1035 lineups, not in the Single entry pick - a big game the projection had no sign of"
+      "name": "Ryan Donato",
+      "team": "CHI",
+      "actual": 27.5,
+      "proj": 6.3,
+      "own": 1.6,
+      "in": 14,
+      "of": 1260,
+      "msg": "scored 27.5 on a 6.3 projection, in 14 of 1260 lineups, not in the Single entry pick - a big game the projection had no sign of"
      }
     ],
     "top_ids": [
-     4,
-     13,
-     23,
-     38,
-     40
+     28,
+     56,
+     128,
+     209,
+     291
+    ]
+   },
+   {
+    "label": "8 teams \u00b7 9:00pm \u00b7 (Late)",
+    "draft_group": 158744,
+    "locks": "2026-12-30T02:00:00+00:00",
+    "matched": 157,
+    "priced": 216,
+    "findings": [
+     {
+      "kind": "boom",
+      "name": "Easton Cowan",
+      "team": "TOR",
+      "actual": 22.8,
+      "proj": 6.1,
+      "own": 4.1,
+      "in": 19,
+      "of": 922,
+      "msg": "scored 22.8 on a 6.1 projection, in 19 of 922 lineups, not in the Single entry pick - a big game the projection had no sign of"
+     }
+    ],
+    "top_ids": [
+     16,
+     37,
+     45,
+     55,
+     94
     ]
    }
   ],
   "counts": {
-   "status": 1,
+   "status": 0,
    "nomatch": 0,
-   "boom": 4
+   "boom": 5
   }
  }
 }

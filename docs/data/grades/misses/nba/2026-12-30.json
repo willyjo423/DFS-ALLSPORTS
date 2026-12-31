@@ -1,0 +1,105 @@
+{
+ "sport": "nba",
+ "day": "2026-12-30",
+ "boards": [
+  {
+   "label": "7:00pm \u00b7 367 contests",
+   "draft_group": 159097,
+   "locks": "2026-12-31T00:00:00+00:00",
+   "matched": 127,
+   "priced": 176,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Jaylen Brown",
+     "team": "PHI",
+     "actual": 56.0,
+     "proj": 38.5,
+     "own": 15.1,
+     "in": 28,
+     "of": 308,
+     "msg": "scored 56.0 on a 38.5 projection, in 28 of 308 lineups, not in the Single entry pick - Joel Embiid was out (41.0 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Miles Bridges",
+     "team": "PHX",
+     "actual": 53.5,
+     "proj": 32.3,
+     "own": 9.6,
+     "in": 41,
+     "of": 308,
+     "msg": "scored 53.5 on a 32.3 projection, in 41 of 308 lineups, not in the Single entry pick - Dillon Brooks was out (26.5 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Derik Queen",
+     "team": "NOP",
+     "actual": 42.0,
+     "proj": 23.6,
+     "own": 5.6,
+     "in": 30,
+     "of": 308,
+     "msg": "scored 42.0 on a 23.6 projection, in 30 of 308 lineups, not in the Single entry pick - Michael Porter Jr. was out (34.0 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    14,
+    15,
+    27,
+    33,
+    58
+   ]
+  },
+  {
+   "label": "9:00pm (Night) \u00b7 177 contests",
+   "draft_group": 159102,
+   "locks": "2026-12-31T02:00:00+00:00",
+   "matched": 77,
+   "priced": 102,
+   "findings": [],
+   "top_ids": [
+    0,
+    2,
+    3,
+    5,
+    11,
+    12,
+    14,
+    17,
+    20,
+    21
+   ]
+  },
+  {
+   "label": "7:30pm (Turbo) \u00b7 174 contests",
+   "draft_group": 159101,
+   "locks": "2026-12-31T00:30:00+00:00",
+   "matched": 51,
+   "priced": 71,
+   "findings": [],
+   "top_ids": [
+    0,
+    2,
+    3,
+    4,
+    9,
+    10,
+    16,
+    17,
+    19,
+    25
+   ]
+  }
+ ],
+ "counts": {
+  "status": 0,
+  "nomatch": 0,
+  "boom": 3
+ }
+}

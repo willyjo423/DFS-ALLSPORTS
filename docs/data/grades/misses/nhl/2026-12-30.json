@@ -1,0 +1,60 @@
+{
+ "sport": "nhl",
+ "day": "2026-12-30",
+ "boards": [
+  {
+   "label": "8 teams \u00b7 7:00pm",
+   "draft_group": 158748,
+   "locks": "2026-12-31T00:00:00+00:00",
+   "matched": 157,
+   "priced": 202,
+   "findings": [
+    {
+     "kind": "nomatch",
+     "name": "Quinton Byfield",
+     "team": "LAK",
+     "proj": 10.3,
+     "msg": "projected 10.3 but no box-score line matched his name - a name mismatch (grading and history) or a late scratch; check which"
+    },
+    {
+     "kind": "boom",
+     "name": "Zach Benson",
+     "team": "BUF",
+     "actual": 24.0,
+     "proj": 9.9,
+     "own": 6.4,
+     "in": 101,
+     "of": 860,
+     "msg": "scored 24.0 on a 9.9 projection, in 101 of 860 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    }
+   ],
+   "top_ids": [
+    7,
+    11,
+    27,
+    30,
+    32
+   ]
+  },
+  {
+   "label": "4 teams \u00b7 9:30pm \u00b7 (Late)",
+   "draft_group": 158753,
+   "locks": "2026-12-31T02:30:00+00:00",
+   "matched": 78,
+   "priced": 103,
+   "findings": [],
+   "top_ids": [
+    0,
+    4,
+    10,
+    29,
+    37
+   ]
+  }
+ ],
+ "counts": {
+  "status": 0,
+  "nomatch": 1,
+  "boom": 1
+ }
+}

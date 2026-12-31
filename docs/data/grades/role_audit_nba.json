@@ -4193,22 +4193,131 @@
     "line": null,
     "news": "no props and a bench role - sits ~1 in 5 of these nights"
    }
+  ],
+  "2026-12-30": [
+   {
+    "name": "Yves Missi",
+    "team": "NOP",
+    "pos": "C",
+    "salary": 3700,
+    "proj": 15.28,
+    "act": 7.25,
+    "reason": "minutes cut",
+    "role_proj": 16.9,
+    "role_act": 7.0,
+    "lineups": 1,
+    "of": 308,
+    "top13": 0,
+    "own": 0.01528,
+    "signals": [
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+5%/min with teammates out"
+   },
+   {
+    "name": "Jordan Walsh",
+    "team": "BOS",
+    "pos": "SG",
+    "salary": 3600,
+    "proj": 13.52,
+    "act": 9.0,
+    "reason": "minutes cut",
+    "role_proj": 16.8,
+    "role_act": 7.0,
+    "lineups": 1,
+    "of": 308,
+    "top13": 0,
+    "own": 0.01264,
+    "signals": [],
+    "kind": "blind",
+    "line": null,
+    "news": "starting (expected)"
+   },
+   {
+    "name": "Jaylin Sellers",
+    "team": "CHI",
+    "pos": "PG",
+    "salary": 3200,
+    "proj": 10.03,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 13.1,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 308,
+    "top13": 0,
+    "own": 0.00428,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "no props and a bench role - sits ~1 in 5 of these nights"
+   },
+   {
+    "name": "Jaxson Hayes",
+    "team": "UTA",
+    "pos": "C",
+    "salary": 4600,
+    "proj": 13.24,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 24.1,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 308,
+    "top13": 0,
+    "own": 0.00366,
+    "signals": [
+     "chance to play 60%",
+     "doubtful tag",
+     "news: day-to-day"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "day-to-day"
+   },
+   {
+    "name": "Malachi Smith",
+    "team": "TOR",
+    "pos": "PG/SG",
+    "salary": 3000,
+    "proj": 7.37,
+    "act": 0.0,
+    "reason": "did not play",
+    "role_proj": 9.2,
+    "role_act": 0.0,
+    "lineups": 1,
+    "of": 308,
+    "top13": 0,
+    "own": 0.00118,
+    "signals": [
+     "chance to play 80%",
+     "no props posted"
+    ],
+    "kind": "warned",
+    "line": null,
+    "news": "+24%/min with teammates out; no props and a bench role - sits ~1 in 5 of these nights"
+   }
   ]
  },
  "summary": {
-  "nights": 38,
-  "misses_in_lineups": 195,
-  "blind": 54,
-  "warned": 141,
+  "nights": 39,
+  "misses_in_lineups": 200,
+  "blind": 55,
+  "warned": 145,
   "by_reason": {
-   "did not play": 138,
-   "minutes cut": 57
+   "did not play": 141,
+   "minutes cut": 59
   },
   "warning_ignored": {
-   "no props posted": 124,
-   "chance": 108,
-   "news: day-to-day": 22,
-   "doubtful tag": 21
+   "no props posted": 127,
+   "chance": 111,
+   "news: day-to-day": 23,
+   "doubtful tag": 22
   },
   "repeat_players": [
    "Alexandre Sarr",
@@ -4229,8 +4338,8 @@
    "CLE",
    "GSW",
    "PHI",
-   "DAL",
-   "CHA"
+   "BOS",
+   "CHI"
   ]
  }
 }

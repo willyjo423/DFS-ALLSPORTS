@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T20:28:51+00:00",
+ "updated_at": "2026-12-31T21:44:50+00:00",
  "slates": [
   {
    "sport": "cfb",
@@ -45,7 +45,7 @@
    "sport": "nba",
    "site": "dk",
    "kind": "classic",
-   "label": "8:00pm (Night) \u00b7 225 contests",
+   "label": "8:00pm (Night) \u00b7 221 contests",
    "file": "data/nba_dk_classic_159115.json",
    "locks": "2027-01-01T01:00:00+00:00"
   },
@@ -77,9 +77,17 @@
    "sport": "nba",
    "site": "dk",
    "kind": "showdown",
-   "label": "Showdown \u00b7 DEN@MIN \u00b7 thu 4:00pm \u00b7 (DEN @ MIN)",
+   "label": "Showdown \u00b7 ORL@DET \u00b7 fri 7:30pm \u00b7 (ORL @ DET)",
    "file": "data/nba_dk_showdown_159177.json",
-   "locks": "2026-12-31T21:00:00+00:00"
+   "locks": "2027-01-02T00:30:00+00:00"
+  },
+  {
+   "sport": "nba",
+   "site": "dk",
+   "kind": "showdown",
+   "label": "Showdown \u00b7 PHI@MIL \u00b7 fri 8:00pm \u00b7 (PHI @ MIL)",
+   "file": "data/nba_dk_showdown_159178.json",
+   "locks": "2027-01-02T01:00:00+00:00"
   },
   {
    "sport": "nfl",

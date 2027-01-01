@@ -1,0 +1,85 @@
+{
+ "sport": "nba",
+ "day": "2026-12-31",
+ "boards": [
+  {
+   "label": "3:00pm \u00b7 401 contests",
+   "draft_group": 159111,
+   "locks": "2026-12-31T20:00:00+00:00",
+   "matched": 100,
+   "priced": 139,
+   "findings": [
+    {
+     "kind": "boom",
+     "name": "Kel'el Ware",
+     "team": "MIL",
+     "actual": 59.8,
+     "proj": 40.7,
+     "own": 35.4,
+     "in": 62,
+     "of": 303,
+     "msg": "scored 59.8 on a 40.7 projection, in 62 of 303 lineups, not in the Single entry pick - a big game the projection had no sign of"
+    },
+    {
+     "kind": "boom",
+     "name": "Nickeil Alexander-Walker",
+     "team": "ATL",
+     "actual": 55.8,
+     "proj": 38.2,
+     "own": 12.4,
+     "in": 74,
+     "of": 303,
+     "msg": "scored 55.8 on a 38.2 projection, in 74 of 303 lineups, not in the Single entry pick - Jalen Johnson was out (42.2 avg) and the projection did not move enough"
+    },
+    {
+     "kind": "boom",
+     "name": "Cameron Johnson",
+     "team": "DEN",
+     "actual": 48.2,
+     "proj": 23.8,
+     "own": 5.7,
+     "in": 10,
+     "of": 303,
+     "msg": "scored 48.2 on a 23.8 projection, in 10 of 303 lineups, not in the Single entry pick - Rui Hachimura was out (26.8 avg) and the projection did not move enough"
+    }
+   ],
+   "top_ids": [
+    0,
+    2,
+    5,
+    7,
+    9,
+    11,
+    13,
+    20,
+    27,
+    45
+   ]
+  },
+  {
+   "label": "8:00pm (Night) \u00b7 215 contests",
+   "draft_group": 159115,
+   "locks": "2027-01-01T01:00:00+00:00",
+   "matched": 79,
+   "priced": 105,
+   "findings": [],
+   "top_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    13,
+    16,
+    28
+   ]
+  }
+ ],
+ "counts": {
+  "status": 0,
+  "nomatch": 0,
+  "boom": 3
+ }
+}
